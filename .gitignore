@@ -36,3 +36,12 @@ build/
 
 ### Mac OS ###
 .DS_Store
+# IntelliJ IDEA
+.idea/
+# SmartTomcat
+.smarttomcat/
+# Tomcat directories
+.tomcat/
+logs/
+work/
+temp/
