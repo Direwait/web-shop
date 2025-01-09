@@ -45,6 +45,7 @@ public class DeleteCartServlet extends HttpServlet {
         } else {
             request.setAttribute("error", "ID корзины не указан.");
         }
+
         response.sendRedirect(request.getContextPath() + INDEX);
     }
 }

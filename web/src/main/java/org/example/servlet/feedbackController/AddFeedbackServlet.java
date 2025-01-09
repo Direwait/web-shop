@@ -42,7 +42,7 @@ public class AddFeedbackServlet extends HttpServlet {
             int id = Integer.parseInt(feedbackIdStr);
             int clientIdValue = Integer.parseInt(clientIdStr);
             int feedbackRating = Integer.parseInt(feedbackIdStr);
-            Feedback newFeedback = new Feedback(1,clientIdValue,feedbackComment,feedbackRating,feedbackDate);
+            Feedback newFeedback = new Feedback(1,clientIdValue,feedbackComment,feedbackDate,feedbackRating);
             feedbackService.getFeedbackDAOImpl().create(newFeedback);
 
             response.setStatus(HttpServletResponse.SC_OK);

@@ -1,63 +1,37 @@
 package org.example.model;
 
 
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.io.Serializable;
 import java.sql.Date;
+import org.hibernate.annotations.Cache;
+import org.hibernate.annotations.CacheConcurrencyStrategy;
 
-public class Feedback {
+@Cacheable
+@Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+@Table
+@Entity
+
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Data
+public class Feedback implements Serializable {
+    @Id
+    @Column(name = "feedback_id")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int feedbackId;
+    @Column(name = "client_id")
     private int clientId;
+    @Column(name = "feedback_comment")
     private String feedbackComment;
+    @Column(name = "feedback_date")
     private Date feedbackDate;
+    @Column(name = "feedback_rating")
     private int feedbackRating;
-
-    public Feedback() {
-    }
-
-    public Feedback(int feedbackId, int feedbackClientId, String feedbackComment, int feedbackRating, Date feedbackDate) {
-        this.feedbackId = feedbackId;
-        this.clientId = feedbackClientId;
-        this.feedbackComment = feedbackComment;
-        this.feedbackRating = feedbackRating;
-        this.feedbackDate = feedbackDate;
-    }
-
-    public int getFeedbackRating() {
-        return feedbackRating;
-    }
-
-    public void setFeedbackRating(int feedbackRating) {
-        this.feedbackRating = feedbackRating;
-    }
-
-    public int getFeedbackId() {
-        return this.feedbackId;
-    }
-
-    public void setFeedbackId(int feedbackId) {
-        this.feedbackId = feedbackId;
-    }
-
-    public int getClientId() {
-        return this.clientId;
-    }
-
-    public void setClientId(int clientId) {
-        this.clientId = clientId;
-    }
-
-    public String getFeedbackComment() {
-        return this.feedbackComment;
-    }
-
-    public void setFeedbackComment(String feedbackComment) {
-        this.feedbackComment = feedbackComment;
-    }
-
-    public Date getFeedbackDate() {
-        return this.feedbackDate;
-    }
-
-    public void setFeedbackDate(Date feedbackDate) {
-        this.feedbackDate = feedbackDate;
-    }
 }

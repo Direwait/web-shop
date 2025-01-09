@@ -1,3 +1,4 @@
+
 package org.example.DAO;
 
 import org.example.model.ProductOrderComp;
@@ -6,7 +7,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 public interface ProductOrderCompDAO {
-    Boolean create(ProductOrderComp productOrderComp) throws SQLException;
+    ProductOrderComp create(ProductOrderComp productOrderComp) throws SQLException;
 
     ProductOrderComp getByOrderId(int OrderId);
 

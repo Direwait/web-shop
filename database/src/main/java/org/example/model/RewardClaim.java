@@ -5,54 +5,35 @@
 
 package org.example.model;
 
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.io.Serializable;
 import java.sql.Date;
+import org.hibernate.annotations.Cache;
+import org.hibernate.annotations.CacheConcurrencyStrategy;
 
-public class RewardClaim {
+@Cacheable
+@Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+@Table(name = "reward_claim")
+@Entity
+
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Data
+public class RewardClaim implements Serializable {
+    @Id
+    @Column(name = "reward_claim_id")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int rewardClaimId;
+    @Column(name = "client_id")
     private int clientId;
+    @Column(name = "reward_id")
     private int rewardId;
+    @Column(name = "reward_claim_date")
     private Date rewardClaimDate;
-
-    public RewardClaim() {
-
-    }
-
-    public RewardClaim(int rewardClaimId, int rewardClaimClientId, int rewardClaimRewardId, Date rewardClaimDate) {
-        this.rewardClaimId = rewardClaimId;
-        this.clientId = rewardClaimClientId;
-        this.rewardId = rewardClaimRewardId;
-        this.rewardClaimDate = rewardClaimDate;
-    }
-
-    public int getClientId() {
-        return this.clientId;
-    }
-
-    public void setClientId(int clientId) {
-        this.clientId = clientId;
-    }
-
-    public int getRewardClaimId() {
-        return this.rewardClaimId;
-    }
-
-    public void setRewardClaimId(int rewardClaimId) {
-        this.rewardClaimId = rewardClaimId;
-    }
-
-    public int getRewardId() {
-        return this.rewardId;
-    }
-
-    public void setRewardId(int rewardId) {
-        this.rewardId = rewardId;
-    }
-
-    public Date getRewardClaimDate() {
-        return this.rewardClaimDate;
-    }
-
-    public void setRewardClaimDate(Date rewardClaimDate) {
-        this.rewardClaimDate = rewardClaimDate;
-    }
 }

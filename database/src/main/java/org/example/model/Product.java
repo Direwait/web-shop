@@ -1,77 +1,36 @@
-//
-// Source code recreated from a .class file by IntelliJ IDEA
-// (powered by FernFlower decompiler)
-//
-
 package org.example.model;
 
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.hibernate.annotations.Cache;
+import org.hibernate.annotations.CacheConcurrencyStrategy;
 
-public class Product {
+import java.io.Serializable;
+
+@Cacheable
+@Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+@Table
+@Entity
+
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Data
+public class Product implements Serializable {
+    @Id
+    @Column(name = "product_id")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int productId;
+    @Column(name = "category_id")
     private int categoryId;
+    @Column(name = "product_name")
     private String productName;
+    @Column(name = "product_price")
     private int productPrice;
+    @Column(name = "product_img")
     private String productImg;
 
-    public Product() {
-    }
-
-    public Product(int productId, int categoryId, String productName, int productPrice, String productImg) {
-        this.productId = productId;
-        this.categoryId = categoryId;
-        this.productName = productName;
-        this.productPrice = productPrice;
-        this.productImg = productImg;
-    }
-
-    @Override
-    public String toString() {
-        return "Product{" +
-                "productId=" + productId +
-                ", categoryId=" + categoryId +
-                ", productName='" + productName + '\'' +
-                ", productPrice=" + productPrice +
-                ", productImg='" + productImg + '\'' +
-                '}';
-    }
-
-    public int getProductId() {
-        return this.productId;
-    }
-
-    public void setProductId(int productId) {
-        this.productId = productId;
-    }
-
-    public int getCategoryId() {
-        return this.categoryId;
-    }
-
-    public void setCategoryId(int categoryId) {
-        this.categoryId = categoryId;
-    }
-
-    public String getProductName() {
-        return this.productName;
-    }
-
-    public void setProductName(String productName) {
-        this.productName = productName;
-    }
-
-    public int getProductPrice() {
-        return this.productPrice;
-    }
-
-    public void setProductPrice(int productPrice) {
-        this.productPrice = productPrice;
-    }
-
-    public String getProductImg() {
-        return this.productImg;
-    }
-
-    public void setProductImg(String productImg) {
-        this.productImg = productImg;
-    }
 }

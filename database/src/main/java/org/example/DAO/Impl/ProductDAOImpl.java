@@ -1,140 +1,81 @@
-//
-// Source code recreated from a .class file by IntelliJ IDEA
-// (powered by FernFlower decompiler)
-//
-
 package org.example.DAO.Impl;
 
 import org.example.DAO.ProductDAO;
 import org.example.model.Product;
-import org.example.util.ConnectionManager;
+import org.example.util.HibernateUtil;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
 
 public class ProductDAOImpl implements ProductDAO {
-    private static final String SELECT_BY_ID = """
-            SELECT * FROM product WHERE product_id = ? ;
-            """;
-    private static final String SELECT_ALL_PRODUCT = """
-            SELECT * from product ;
-            """;
-    private static final String INSERT_INTO_PRODUCT = """
-            INSERT INTO product(
-            category_id,
-            product_name,
-            product_price,
-            product_img)
-            VALUES (?,?,?,?);
-            """;
-    private static final String UPDATE_PRODUCT_BY_ID = """
-            UPDATE product SET
-            category_id = ?,
-            product_name = ?,
-            product_price = ?,
-            product_img = ?
-            WHERE product_id = ?;
-            """;
-    private static final String DELETE_PRODUCT_BY_ID = """
-              DELETE FROM product WHERE product_id = ? ;
-            """;
-    private static final String PRODUCT_ID = "product_id";
-    private static final String CATEGORY_ID = "category_id";
-    private static final String PRODUCT_NAME = "product_name";
-    private static final String PRODUCT_PRICE = "product_price";
-    private static final String PRODUCT_IMG = "product_img";
-
     @Override
     public Product create(Product product) throws SQLException {
-        try (Connection connection = ConnectionManager.open();
-             PreparedStatement preparedStatement = connection.prepareStatement(INSERT_INTO_PRODUCT)
-        ) {
-            preparedStatement.setInt(1, product.getCategoryId());
-            preparedStatement.setString(2, product.getProductName());
-            preparedStatement.setInt(3, product.getProductPrice());
-            preparedStatement.setString(4, product.getProductImg());
-            preparedStatement.executeUpdate();
+        Transaction transaction = null;
+        try(Session session= HibernateUtil.getSessionFactory().openSession()) {
+            transaction = session.beginTransaction();
+            session.persist(product);
+            transaction.commit();
             return product;
-
-        } catch (SQLException e) {
-            throw new SQLException(e);
+        } catch (RuntimeException e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            throw new RuntimeException(e);
         }
     }
 
     @Override
     public Product getById(int productId) {
-        try (Connection connection = ConnectionManager.open();
-             PreparedStatement preparedStatement = connection.prepareStatement(SELECT_BY_ID);
-        ) {
-            preparedStatement.setInt(1, productId);
-            ResultSet resultSet = preparedStatement.executeQuery();
-            Product product = new Product();
-            while (resultSet.next()) {
-                product.setProductId(resultSet.getInt(PRODUCT_ID));
-                product.setCategoryId(resultSet.getInt(CATEGORY_ID));
-                product.setProductName(resultSet.getString(PRODUCT_NAME));
-                product.setProductPrice(resultSet.getInt(PRODUCT_PRICE));
-                product.setProductImg(resultSet.getString(PRODUCT_IMG));
-            }
-            return product;
-        } catch (SQLException e) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            return session.get(Product.class, productId);
+        } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
 
     @Override
     public List<Product> getAll() {
-        try (Connection connection = ConnectionManager.open();
-             PreparedStatement preparedStatement = connection.prepareStatement(SELECT_ALL_PRODUCT);
-             ResultSet resultSet = preparedStatement.executeQuery()
-        ) {
-            List<Product> products = new ArrayList<>();
-            while (resultSet.next()) {
-                Product product = new Product();
-                product.setProductId(resultSet.getInt(PRODUCT_ID));
-                product.setCategoryId(resultSet.getInt(CATEGORY_ID));
-                product.setProductName(resultSet.getString(PRODUCT_NAME));
-                product.setProductPrice(resultSet.getInt(PRODUCT_PRICE));
-                product.setProductImg(resultSet.getString(PRODUCT_IMG));
-                products.add(product);
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            return session.createQuery("FROM Product", Product.class).list(); // Получаем все объекты
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public Product update(Product product, int productId) {
+        Transaction transaction = null;
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            transaction = session.beginTransaction();
+            product.setProductId(productId);
+            session.merge(product);
+            transaction.commit();
+            return product;
+        } catch (Exception e) {
+            if (transaction != null){
+                transaction.rollback();
             }
-            return products;
-        } catch (SQLException e) {
             throw new RuntimeException(e);
         }
     }
 
     @Override
-    public Product update(Product product, int productId) throws SQLException {
-        try (Connection connection = ConnectionManager.open();
-             PreparedStatement preparedStatement = connection.prepareStatement(UPDATE_PRODUCT_BY_ID)
-        ) {
-            preparedStatement.setInt(1, product.getCategoryId());
-            preparedStatement.setString(2, product.getProductName());
-            preparedStatement.setInt(3, product.getProductPrice());
-            preparedStatement.setString(4, product.getProductImg());
-            preparedStatement.setInt(5, productId);
-            preparedStatement.executeUpdate();
+    public Product delete(int productId) {
+        Transaction transaction = null;
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            transaction = session.beginTransaction();
+            Product product = session.get(Product.class, productId);
+            if (product != null) {
+                session.evict(product);
+            }
+            transaction.commit();
             return product;
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @Override
-    public Product delete(int productId) throws SQLException {
-        Product product = this.getById(productId);
-        try (Connection connection = ConnectionManager.open();
-             PreparedStatement preparedStatementClient = connection.prepareStatement(DELETE_PRODUCT_BY_ID)
-        ) {
-            preparedStatementClient.setInt(1, productId);
-            preparedStatementClient.executeUpdate();
-            return product;
-        } catch (SQLException e) {
+        } catch (Exception e) {
+            if (transaction != null){
+                transaction.rollback();
+            }
             throw new RuntimeException(e);
         }
     }

@@ -5,50 +5,32 @@
 
 package org.example.model;
 
-public class Reward {
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.hibernate.annotations.Cache;
+import org.hibernate.annotations.CacheConcurrencyStrategy;
+
+import java.io.Serializable;
+
+@Cacheable
+@Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+@Table
+@Entity
+
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Data
+public class Reward implements Serializable {
+    @Id
+    @Column(name = "reward_id")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int rewardId;
+    @Column(name = "reward_description")
     private String rewardDescription;
+    @Column(name = "reward_points_required")
     private int RewardPointsRequired;
-
-    public Reward() {
-    }
-
-    public Reward(int rewardId, String rewardDescription, int RewardPointsRequired) {
-        this.rewardId = rewardId;
-        this.rewardDescription = rewardDescription;
-        this.RewardPointsRequired = RewardPointsRequired;
-    }
-
-    public int getRewardId() {
-        return rewardId;
-    }
-
-    public void setRewardId(int rewardId) {
-        this.rewardId = rewardId;
-    }
-
-    public String getRewardDescription() {
-        return rewardDescription;
-    }
-
-    public void setRewardDescription(String rewardDescription) {
-        this.rewardDescription = rewardDescription;
-    }
-
-    public int getRewardPointsRequired() {
-        return RewardPointsRequired;
-    }
-
-    public void setRewardPointsRequired(int RewardPointsRequired) {
-        this.RewardPointsRequired = RewardPointsRequired;
-    }
-
-    @Override
-    public String toString() {
-        return "Reward{" +
-                "rewardId=" + rewardId +
-                ", rewardDescription='" + rewardDescription + '\'' +
-                ", RewardPointsRequired=" + RewardPointsRequired +
-                '}';
-    }
 }

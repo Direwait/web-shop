@@ -1,84 +1,39 @@
 package org.example.model;
 
-public class Client {
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.hibernate.annotations.Cache;
+import org.hibernate.annotations.CacheConcurrencyStrategy;
+
+import java.io.Serializable;
+
+@Cacheable
+@Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+@Table
+@Entity
+
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Data
+public class Client implements Serializable {
+    @Id
+    @Column(name = "client_id")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int clientId;
+    @Column(name = "client_first_name")
     private String clientFirstName;
+    @Column(name = "client_last_name")
     private String clientLastName;
+    @Column(name = "client_mail")
     private String clientMail;
+    @Column(name = "client_password")
     private String clientPassword;
+    @Column(name = "client_address")
     private String clientAddress;
+    @Column(name = "client_points")
     private int clientPoints;
-
-    public Client() {
-    }
-
-    public Client(int clientId, String clientFirstName, String clientLastName, String clientMail, String clientPassword, String clientAddress, int clientPoints) {
-        this.clientId = clientId;
-        this.clientFirstName = clientFirstName;
-        this.clientLastName = clientLastName;
-        this.clientMail = clientMail;
-        this.clientPassword = clientPassword;
-        this.clientAddress = clientAddress;
-        this.clientPoints = clientPoints;
-    }
-
-    public int getClientId() {
-        return this.clientId;
-    }
-
-    public void setClientId(int clientId) {
-        this.clientId = clientId;
-    }
-
-    public String getClientFirstName() {
-        return this.clientFirstName;
-    }
-
-    public void setClientFirstName(String clientFirstName) {
-        this.clientFirstName = clientFirstName;
-    }
-
-    public String getClientLastName() {
-        return this.clientLastName;
-    }
-
-    public void setClientLastName(String clientLastName) {
-        this.clientLastName = clientLastName;
-    }
-
-    public String getClientMail() {
-        return this.clientMail;
-    }
-
-    public void setClientMail(String clientMail) {
-        this.clientMail = clientMail;
-    }
-
-    public String getClientPassword() {
-        return this.clientPassword;
-    }
-
-    public void setClientPassword(String clientPassword) {
-        this.clientPassword = clientPassword;
-    }
-
-    public String getClientAddress() {
-        return this.clientAddress;
-    }
-
-    public void setClientAddress(String clientAddress) {
-        this.clientAddress = clientAddress;
-    }
-
-    public int getClientPoints() {
-        return this.clientPoints;
-    }
-
-    public void setClientPoints(int clientPoints) {
-        this.clientPoints = clientPoints;
-    }
-
-    public String toString() {
-        return "Client{clientId=" + this.clientId + ", clientFirstName='" + this.clientFirstName + "', clientLastName='" + this.clientLastName + "', clientMail='" + this.clientMail + "', clientPassword='" + this.clientPassword + "', clientAdress='" + this.clientAddress + "', clientPoints=" + this.clientPoints + "}";
-    }
 }

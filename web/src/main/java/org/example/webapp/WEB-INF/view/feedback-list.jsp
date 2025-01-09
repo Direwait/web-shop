@@ -1,6 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="java.util.List" %>
-<%@ page import="model.Feedback" %>
+<%@ page import="org.example.model.Feedback" %>
 <html>
 <head>
     <title>Список коментариев</title>

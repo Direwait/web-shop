@@ -1,6 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="java.util.List" %>
-<%@ page import="model.CartItem" %>
+<%@ page import="org.example.model.CartItem" %>
 <html>
 <head>
     <title>Список cart item</title>

@@ -1,56 +1,29 @@
-//
-// Source code recreated from a .class file by IntelliJ IDEA
-// (powered by FernFlower decompiler)
-//
 
 package org.example.model;
 
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.hibernate.annotations.Cache;
+import org.hibernate.annotations.CacheConcurrencyStrategy;
+
+@Cacheable
+@Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+@Table(name = "product_order_comp")
+@Entity
+
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Data
 public class ProductOrderComp {
+    @Id
+    @Column(name = "product_id")
     private int productId;
+    @Column(name = "order_id")
     private int orderId;
+    @Column(name = "quantity")
     private int quantity;
-
-    public ProductOrderComp() {
-
-    }
-
-    public ProductOrderComp(int productOrderCompId, int orderId, int quantity) {
-        this.productId = productOrderCompId;
-        this.orderId = orderId;
-        this.quantity = quantity;
-    }
-
-    public int getProductId() {
-        return this.productId;
-    }
-
-    public void setProductId(int productId) {
-        this.productId = productId;
-    }
-
-    public int getOrderId() {
-        return this.orderId;
-    }
-
-    public void setOrderId(int orderId) {
-        this.orderId = orderId;
-    }
-
-    public int getQuantity() {
-        return this.quantity;
-    }
-
-    public void setQuantity(int quantity) {
-        this.quantity = quantity;
-    }
-
-    @Override
-    public String toString() {
-        return "ProductOrderComp{" +
-                "productOrderCompId=" + productId +
-                ", orderId=" + orderId +
-                ", quantity=" + quantity +
-                '}';
-    }
 }
-

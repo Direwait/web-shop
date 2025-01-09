@@ -46,10 +46,10 @@ public class UpdateFeedbackServlet extends HttpServlet {
                 int id = Integer.parseInt(feedbackIdStr);
                 int clientIdValue = Integer.parseInt(clientIdStr);
                 int feedbackRating = Integer.parseInt(feedbackRatingStr);
-                Feedback feedbackToUpdate = new Feedback(1,clientIdValue,feedbackComment,feedbackRating,feedbackDate);
+                Feedback feedbackToUpdate = new Feedback(1,clientIdValue,feedbackComment,feedbackDate,feedbackRating);
                 try {
                     feedbackService.getFeedbackDAOImpl().update(feedbackToUpdate,id);
-                } catch (SQLException e) {
+                } catch (Exception e) {
                     throw new RuntimeException(e);
                 }
 

@@ -1,6 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="java.util.List" %>
-<%@ page import="model.Reward" %>
+<%@ page import="org.example.model.Reward" %>
 <html>
 <head>
     <title>Список наград</title>
