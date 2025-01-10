@@ -9,6 +9,7 @@ import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 
 import java.io.Serializable;
+import java.util.List;
 
 @Cacheable
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)

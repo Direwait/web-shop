@@ -9,9 +9,8 @@ import java.sql.SQLException;
 
 public class Main {
     public static void main(String[] args) throws SQLException {
-        HazelcastInstance hazelcastInstance = Hazelcast.newHazelcastInstance();
+        HazelcastConfig.start();
         ClientDAOImpl a=new ClientDAOImpl();
         System.out.println(a.getAll());
-        hazelcastInstance.shutdown();
     }
 }

@@ -27,4 +27,8 @@ public class Order implements Serializable {
     @Column(name = "client_id")
     private int clientId;
 
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "client_id", referencedColumnName = "client_id", insertable = false, updatable = false)
+    private Client client;
+
 }

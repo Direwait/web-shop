@@ -44,7 +44,7 @@ public class AddRewardClaimServlet extends HttpServlet {
             int rewardIdValue = Integer.parseInt(rewardId);
             Date rewardClaimDateValue = Date.valueOf(rewardClaimDate); // Убедитесь, что дата в правильном формате
 
-            RewardClaim rewardClaim = new RewardClaim(1, clientIdValue, rewardIdValue, rewardClaimDateValue);
+            RewardClaim rewardClaim = new RewardClaim(1,clientIdValue,rewardIdValue,rewardClaimDateValue);
             rewardClaimService.getRewardClaimDAOImpl().create(rewardClaim);
             response.setStatus(HttpServletResponse.SC_OK);
 

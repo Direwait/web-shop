@@ -25,8 +25,12 @@ public class Cart implements Serializable {
     @Column(name = "cart_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int cartId;
+
     @Column(name = "client_id")
     private int clientId;
 
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "client_id", referencedColumnName = "client_id", insertable = false, updatable = false)
+    private Client client;
 }
 

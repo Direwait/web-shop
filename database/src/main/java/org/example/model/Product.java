@@ -33,4 +33,9 @@ public class Product implements Serializable {
     @Column(name = "product_img")
     private String productImg;
 
+
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "category_id", referencedColumnName = "category_id", insertable = false, updatable = false)
+    private Category category;
+
 }

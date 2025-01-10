@@ -11,6 +11,7 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
 
 import java.io.Serializable;
 import java.sql.Date;
+import java.util.List;
 
 
 @Cacheable
@@ -35,4 +36,8 @@ public class Transaction implements Serializable {
     private int transactionAmount;
     @Column(name = "transaction_points")
     private int transactionPoints;
+
+    @OneToMany(cascade = CascadeType.ALL)
+    @JoinColumn(name = "order_id", referencedColumnName = "order_id")
+    private List<Order> orders;
 }

@@ -9,6 +9,8 @@ import lombok.NoArgsConstructor;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 
+import java.util.List;
+
 @Cacheable
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
 @Table(name = "product_order_comp")
@@ -26,4 +28,16 @@ public class ProductOrderComp {
     private int orderId;
     @Column(name = "quantity")
     private int quantity;
+
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "product_id", referencedColumnName = "product_id",insertable=false, updatable=false)
+    private Product product;
+
+    @ManyToMany(cascade = CascadeType.ALL)
+    @JoinTable(
+            name = "orders",
+            joinColumns = @JoinColumn(name = "order_id",insertable=false, updatable=false),
+            inverseJoinColumns = @JoinColumn(name = "order_id",insertable=false, updatable=false)
+    )
+    private List<Order> orders;
 }
