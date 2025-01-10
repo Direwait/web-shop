@@ -40,8 +40,6 @@ public class DeleteCartItemServlet extends HttpServlet {
                     request.setAttribute("message", "Корзина успешно удалена.");
             } catch (NumberFormatException e) {
                 request.setAttribute("error", "Неверный формат ID.");
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
             }
         } else {
             request.setAttribute("error", "ID корзины не указан.");

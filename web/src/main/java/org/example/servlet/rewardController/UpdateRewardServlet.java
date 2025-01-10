@@ -42,11 +42,7 @@ public class UpdateRewardServlet extends HttpServlet {
             try {
                 int id = Integer.parseInt(rewardId);
                 Reward newReward = new Reward(1, rewardDescription, Integer.parseInt(rewardPointsReq));
-                try {
-                    rewardService.getRewardDAOImpl().update(newReward,id);
-                } catch (SQLException e) {
-                    throw new RuntimeException(e);
-                }
+                rewardService.getRewardDAOImpl().update(newReward,id);
 
                 request.setAttribute("message", "Награда успешна обновлен.");
             } catch (NumberFormatException e) {

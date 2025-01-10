@@ -70,7 +70,7 @@ public class TransactionDAOImpl implements TransactionDAO {
             transaction = session.beginTransaction();
             Transaction transactionEntity = session.get(Transaction.class, transactionId);
             if (transactionEntity != null) {
-                session.delete(transactionEntity);
+                session.evict(transactionEntity);
             }
             transaction.commit();
             return transactionEntity;

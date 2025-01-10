@@ -39,8 +39,6 @@ public class DeleteProductServlet extends HttpServlet {
                     request.setAttribute("message", "Продукт успешно удален.");
             } catch (NumberFormatException e) {
                 request.setAttribute("error", "Неверный формат ID.");
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
             }
         } else {
             request.setAttribute("error", "ID продукта не указан.");

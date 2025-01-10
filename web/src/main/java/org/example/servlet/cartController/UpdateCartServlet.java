@@ -41,13 +41,12 @@ public class UpdateCartServlet extends HttpServlet {
             try {
                 int id = Integer.parseInt(cartId);
                 int clientIdValue = Integer.parseInt(clientId);
-                Cart cartToUpdate = new Cart(id, clientIdValue);
+                Cart cartToUpdate = Cart.builder()
+                        .clientId(id)
+                        .clientId(clientIdValue)
+                        .build();
 
-                try {
-                    cartService.getCartDAOImpl().update(cartToUpdate,id);
-                } catch (SQLException e) {
-                    throw new RuntimeException(e);
-                }
+                cartService.getCartDAOImpl().update(cartToUpdate,id);
 
                 request.setAttribute("message", "Клиент успешно обновлен.");
             } catch (NumberFormatException e) {

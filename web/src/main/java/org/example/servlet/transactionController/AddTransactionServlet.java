@@ -46,7 +46,13 @@ public class AddTransactionServlet extends HttpServlet {
             int transactionAmount = Integer.parseInt(transactionAmountStr);
             int transactionPoints = Integer.parseInt(transactionPointsStr);
 
-            Transaction newTransaction = new Transaction(1, orderId, transactionDate, transactionAmount, transactionPoints);
+            Transaction newTransaction = Transaction.builder()
+                    .transactionId(1)
+                    .orderId(orderId)
+                    .transactionDate(transactionDate)
+                    .transactionAmount(transactionAmount)
+                    .transactionPoints(transactionPoints)
+                    .build();
             transactionService.getTransactionDAOImpl().create(newTransaction);
             response.setStatus(HttpServletResponse.SC_OK);
             response.getWriter().write("Транзакция успешно добавлена.");

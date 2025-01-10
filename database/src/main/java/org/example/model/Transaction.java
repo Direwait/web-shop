@@ -15,7 +15,7 @@ import java.util.List;
 
 
 @Cacheable
-@org.hibernate.annotations.Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+@org.hibernate.annotations.Cache(usage = CacheConcurrencyStrategy.READ_ONLY)
 @Table(name = "transactions")
 
 @NoArgsConstructor

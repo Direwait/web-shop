@@ -49,14 +49,18 @@ public class UpdateTransactionServlet extends HttpServlet {
                 int transactionAmount = Integer.parseInt(transactionAmountStr);
                 int transactionPoints = Integer.parseInt(transactionPointsStr);
 
-                Transaction newTransaction = new Transaction(1, orderId, transactionDate, transactionAmount, transactionPoints);
+                Transaction newTransaction = Transaction.builder()
+                        .transactionId(1)
+                        .orderId(orderId)
+                        .transactionDate(transactionDate)
+                        .transactionAmount(transactionAmount)
+                        .transactionPoints(transactionPoints)
+                        .build();
                 transactionService.getTransactionDAOImpl().update(newTransaction,transactionId);
 
                 request.setAttribute("message", "Транзакция успешно обновлена.");
             } catch (NumberFormatException e) {
                 request.setAttribute("error", "Неверный формат ID транзакции.");
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
             }
         } else {
             request.setAttribute("error", "ID транзакции не указан.");

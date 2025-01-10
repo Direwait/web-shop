@@ -46,14 +46,17 @@ public class UpdateRewardClaimServlet extends HttpServlet {
                 int rewardIdValue = Integer.parseInt(rewardId);
                 Date rewardClaimDateValue = Date.valueOf(rewardClaimDate); // Убедитесь, что дата в правильном формате
 
-                RewardClaim rewardClaim = new RewardClaim(1, clientIdValue, rewardIdValue, rewardClaimDateValue);
+                RewardClaim rewardClaim = RewardClaim.builder()
+                        .rewardClaimId(idValue)
+                        .clientId(clientIdValue)
+                        .rewardId(rewardIdValue)
+                        .rewardClaimDate(rewardClaimDateValue)
+                        .build();
                 rewardClaimService.getRewardClaimDAOImpl().update(rewardClaim, idValue);
 
                 request.setAttribute("message", "reward claim успешно обновлена.");
             } catch (NumberFormatException e) {
                 request.setAttribute("error", "Неверный формат ID reward claim.");
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
             }
         } else {
             request.setAttribute("error", "ID reward claim не указан.");

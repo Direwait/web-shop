@@ -20,4 +20,7 @@ public class HazelcastConfig {
 
         HazelcastInstance hazelcastInstance = Hazelcast.newHazelcastInstance(config);
     }
+    static {
+        start();
+    }
 }

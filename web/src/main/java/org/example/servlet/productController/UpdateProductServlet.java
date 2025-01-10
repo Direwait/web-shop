@@ -38,18 +38,19 @@ public class UpdateProductServlet extends HttpServlet {
         String categoryId = request.getParameter("categoryId");
         String productPrice = request.getParameter("productPrice");
         String productImg = request.getParameter("productImg");
-
+        int id = Integer.parseInt(productId);
+        int categoryIdValue = Integer.parseInt(categoryId);
+        int productPriceValue = Integer.parseInt(productPrice);
         if (productName != null && !productName.isEmpty()) {
             try {
-                int id = Integer.parseInt(productId);
-                int categoryIdValue = Integer.parseInt(categoryId);
-                int productPriceValue = Integer.parseInt(productPrice);
-                Product productToUpdate = new Product(id, categoryIdValue,productName,productPriceValue,productImg);
-                try {
-                    productService.getProductDAOImpl().update(productToUpdate,id);
-                } catch (SQLException e) {
-                    throw new RuntimeException(e);
-                }
+                Product productToUpdate = Product.builder()
+                        .productId(id)
+                        .productId(categoryIdValue)
+                        .productName(productName)
+                        .productPrice(productPriceValue)
+                        .productImg(productImg)
+                        .build();
+                productService.getProductDAOImpl().update(productToUpdate,id);
 
                 request.setAttribute("message", "Продукт успешно обновлен.");
             } catch (NumberFormatException e) {

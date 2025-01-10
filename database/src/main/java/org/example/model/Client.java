@@ -12,7 +12,7 @@ import java.io.Serializable;
 import java.util.List;
 
 @Cacheable
-@Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+@Cache(usage = CacheConcurrencyStrategy.READ_ONLY)
 @Table
 @Entity
 

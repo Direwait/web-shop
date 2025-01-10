@@ -40,8 +40,6 @@ public class DeleteRewardClaimServlet extends HttpServlet {
                     request.setAttribute("message", "Reward claim успешно удален.");
             } catch (NumberFormatException e) {
                 request.setAttribute("error", "Неверный формат ID.");
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
             }
         } else {
             request.setAttribute("error", "ID rewardclaim не указана.");

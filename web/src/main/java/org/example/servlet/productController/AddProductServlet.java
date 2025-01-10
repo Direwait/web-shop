@@ -37,9 +37,16 @@ public class AddProductServlet extends HttpServlet {
         String productName = request.getParameter("productName");
         String productPrice = request.getParameter("productPrice");
         String productImg = request.getParameter("productImg");
-
+        int categoryIdValue = Integer.parseInt(categoryId);
+        int productPriceValue = Integer.parseInt(productPrice);
         try {
-            Product newProduct = new Product(1, Integer.parseInt(categoryId),productName,Integer.parseInt(productPrice),productImg);
+            Product newProduct = Product.builder()
+                    .productId(1)
+                    .categoryId(categoryIdValue)
+                    .productName(productName)
+                    .productPrice(productPriceValue)
+                    .productImg(productImg)
+                    .build();
             productService.getProductDAOImpl().create(newProduct);
 
             response.setStatus(HttpServletResponse.SC_OK);

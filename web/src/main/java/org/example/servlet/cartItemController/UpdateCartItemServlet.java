@@ -42,11 +42,7 @@ public class UpdateCartItemServlet extends HttpServlet {
         if (cartId != null && !cartId.isEmpty()) {
             try {
                 CartItem newCartItem = new CartItem(1, Integer.parseInt(cartId), Integer.parseInt(productId), Integer.parseInt(quantity));
-                try {
-                    cartItemService.getCartItemDAOImpl().update(newCartItem,Integer.parseInt(id));
-                } catch (SQLException e) {
-                    throw new RuntimeException(e);
-                }
+                cartItemService.getCartItemDAOImpl().update(newCartItem,Integer.parseInt(id));
                 request.setAttribute("message", "Продукт в корзину успешно обновлен.");
             } catch (NumberFormatException e) {
                 request.setAttribute("error", "Неверный формат ID cart item или баллов.");

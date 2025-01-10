@@ -41,13 +41,12 @@ public class UpdateOrderServlet extends HttpServlet {
             try {
                 int id = Integer.parseInt(cartId);
                 int clientIdValue = Integer.parseInt(clientId);
-                Order orderToUpdate = new Order(id, clientIdValue);
+                Order orderToUpdate = Order.builder()
+                        .orderId(id)
+                        .clientId(clientIdValue)
+                        .build();
 
-                try {
-                    orderService.getOrderDAOImpl().update(orderToUpdate,id);
-                } catch (SQLException e) {
-                    throw new RuntimeException(e);
-                }
+                orderService.getOrderDAOImpl().update(orderToUpdate,id);
 
                 request.setAttribute("message", "Клиент успешно обновлен.");
             } catch (NumberFormatException e) {

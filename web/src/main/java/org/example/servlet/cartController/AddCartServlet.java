@@ -34,7 +34,10 @@ public class AddCartServlet extends HttpServlet {
 
         try {
             int clientIdValue = Integer.parseInt(clientdId);
-            Cart newCart = new Cart(1, clientIdValue);
+            Cart newCart = Cart.builder()
+                    .cartId(1)
+                    .clientId(clientIdValue)
+                    .build();
             cartService.getCartDAOImpl().create(newCart);
             response.setStatus(HttpServletResponse.SC_OK);
 

@@ -41,8 +41,6 @@ public class DeleteClientServlet extends HttpServlet {
                     request.setAttribute("message", "Клиент успешно удален.");
             } catch (NumberFormatException e) {
                 request.setAttribute("error", "Неверный формат ID клиента.");
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
             }
         } else {
             request.setAttribute("error", "ID клиента не указан.");

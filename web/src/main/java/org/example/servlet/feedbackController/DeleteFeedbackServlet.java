@@ -39,8 +39,6 @@ public class DeleteFeedbackServlet extends HttpServlet {
                     request.setAttribute("message", "Отзыв успешно удален.");
             } catch (NumberFormatException e) {
                 request.setAttribute("error", "Неверный формат ID.");
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
             }
         } else {
             request.setAttribute("error", "ID продукта не указан.");

@@ -47,11 +47,7 @@ public class UpdateClientServlet extends HttpServlet {
 
                 Client clientToUpdate = new Client(id, firstName, lastName, address, mail, password, Integer.parseInt(points));
 
-                try {
-                    clientService.getClientDAOImpl().update(clientToUpdate,id);
-                } catch (SQLException e) {
-                    throw new RuntimeException(e);
-                }
+                clientService.getClientDAOImpl().update(clientToUpdate,id);
 
                 request.setAttribute("message", "Клиент успешно обновлен.");
             } catch (NumberFormatException e) {

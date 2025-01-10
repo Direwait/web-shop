@@ -42,11 +42,7 @@ public class UpdateCategoryServlet extends HttpServlet {
                 int id = Integer.parseInt(categoryId);
                 Category categoryToUpdate = new Category(id, categoryName);
 
-                try {
-                    categoryService.getCategoryDAOImpl().update(categoryToUpdate,id);
-                } catch (SQLException e) {
-                    throw new RuntimeException(e);
-                }
+                categoryService.getCategoryDAOImpl().update(categoryToUpdate,id);
 
                 request.setAttribute("message", "Клиент успешно обновлен.");
             } catch (NumberFormatException e) {

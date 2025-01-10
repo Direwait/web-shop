@@ -35,7 +35,10 @@ public class AddOrderServlet extends HttpServlet {
 
         try {
             int clientIdValue = Integer.parseInt(clientdId);
-            Order newOrder = new Order(1, clientIdValue);
+            Order newOrder = Order.builder()
+                    .orderId(1)
+                    .clientId(clientIdValue)
+                    .build();
             orderService.getOrderDAOImpl().create(newOrder);
 
             response.setStatus(HttpServletResponse.SC_OK);
