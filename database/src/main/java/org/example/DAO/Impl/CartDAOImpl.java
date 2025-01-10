@@ -79,7 +79,6 @@ public class CartDAOImpl implements CartDAO {
             throw new RuntimeException(e);
         }
     }
-
     public CartDAOImpl() {
     }
 }
