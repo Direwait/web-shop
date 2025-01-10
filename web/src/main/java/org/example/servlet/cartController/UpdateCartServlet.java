@@ -42,7 +42,6 @@ public class UpdateCartServlet extends HttpServlet {
                 int id = Integer.parseInt(cartId);
                 int clientIdValue = Integer.parseInt(clientId);
                 Cart cartToUpdate = Cart.builder()
-                        .clientId(id)
                         .clientId(clientIdValue)
                         .build();
 

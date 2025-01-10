@@ -44,7 +44,6 @@ public class AddClientServlet extends HttpServlet {
             Client newClient = new Client(1, firstName, lastName, address, mail, password, pointsValue);
             clientService.getClientDAOImpl().create(newClient);
 
-            // Устанавливаем статус 200 и возвращаем сообщение
             response.setStatus(HttpServletResponse.SC_OK);
         } catch (Exception e) {
             throw new RuntimeException(e);

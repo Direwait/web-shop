@@ -8,6 +8,7 @@
         <artifactId>task_7</artifactId>
         <version>1.0-SNAPSHOT</version>
     </parent>
+    <packaging>war</packaging>
     <dependencies>
 
         <dependency>
