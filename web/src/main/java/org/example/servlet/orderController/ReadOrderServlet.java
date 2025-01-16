@@ -2,8 +2,9 @@ package org.example.servlet.orderController;
 
 
 import org.example.model.Order;
-import org.example.service.DI.DependencyInjector;
+
 import org.example.service.OrderService;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
@@ -16,16 +17,13 @@ import java.util.List;
 
 @WebServlet("/ReadOrderServlet")
 public class ReadOrderServlet extends HttpServlet {
-    private final OrderService cartService = new OrderService();
+    private OrderService orderService;
     private static final String INDEX = "/WEB-INF/view/order-list.jsp";
 
     @Override
     public void init() throws ServletException {
-        try {
-            DependencyInjector.inject(cartService);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
+        this.orderService = context.getBean(OrderService.class);
     }
 
     @Override
@@ -42,7 +40,7 @@ public class ReadOrderServlet extends HttpServlet {
     }
 
     private void refreshList(HttpServletRequest request) {
-        List<Order> orders = cartService.getOrderDAOImpl().getAll();
+        List<Order> orders = orderService.getOrderDAOImpl().getAll();
         request.setAttribute("listUser", orders);
     }
 }

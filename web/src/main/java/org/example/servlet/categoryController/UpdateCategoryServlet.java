@@ -4,7 +4,7 @@ package org.example.servlet.categoryController;
 
 import org.example.model.Category;
 import org.example.service.CategoryService;
-import org.example.service.DI.DependencyInjector;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -12,22 +12,18 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.sql.SQLException;
 
 
 @WebServlet("/UpdateCategory")
 public class UpdateCategoryServlet extends HttpServlet {
-    private final CategoryService categoryService = new CategoryService();
-    private final String INDEX="/ReadCategoryServlet";
+    private CategoryService categoryService;
+    private static final String INDEX="/ReadCategoryServlet";
 
 
     @Override
     public void init() throws ServletException {
-        try {
-            DependencyInjector.inject(categoryService);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
+        this.categoryService = context.getBean(CategoryService.class);
     }
 
     @Override
@@ -56,4 +52,3 @@ public class UpdateCategoryServlet extends HttpServlet {
         response.sendRedirect(request.getContextPath() + INDEX);
     }
 }
-

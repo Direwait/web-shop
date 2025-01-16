@@ -1,9 +1,7 @@
 package org.example.servlet.transactionController;
 
-
-
-import org.example.service.DI.DependencyInjector;
 import org.example.service.TransactionService;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -11,21 +9,17 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.sql.SQLException;
 
 @WebServlet("/DeleteTransaction")
 public class DeleteTransactionServlet extends HttpServlet {
-    private TransactionService transactionService = new TransactionService();
-    private final String INDEX="/ReadTransactionServlet";
+    private TransactionService transactionService;
+    private static final String INDEX="/ReadTransactionServlet";
 
 
     @Override
     public void init() throws ServletException{
-        try {
-            DependencyInjector.inject(transactionService);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
+        this.transactionService = context.getBean(TransactionService.class);
     }
 
     @Override

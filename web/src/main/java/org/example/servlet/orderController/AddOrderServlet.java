@@ -1,8 +1,8 @@
 package org.example.servlet.orderController;
 
 import org.example.model.Order;
-import org.example.service.DI.DependencyInjector;
 import org.example.service.OrderService;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -13,24 +13,19 @@ import java.io.IOException;
 
 @WebServlet("/AddOrder")
 public class AddOrderServlet extends HttpServlet {
-    private OrderService orderService = new OrderService();
-    private final String INDEX="/ReadOrderServlet";
+    private OrderService orderService;
+    private static final String INDEX="/ReadOrderServlet";
 
 
     @Override
     public void init() throws ServletException {
-        try {
-            DependencyInjector.inject(orderService);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
+        this.orderService = context.getBean(OrderService.class);
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-//        System.out.println("попал в пост");
-        String id=request.getParameter("id");
         String clientdId = request.getParameter("clientId");
 
         try {

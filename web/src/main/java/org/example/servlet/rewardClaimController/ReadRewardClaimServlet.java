@@ -2,8 +2,8 @@ package org.example.servlet.rewardClaimController;
 
 
 import org.example.model.RewardClaim;
-import org.example.service.DI.DependencyInjector;
 import org.example.service.RewardClaimService;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
@@ -16,16 +16,13 @@ import java.util.List;
 
 @WebServlet("/ReadRewardClaimServlet")
 public class ReadRewardClaimServlet extends HttpServlet {
-    private final RewardClaimService rewardClaimService = new RewardClaimService();
+    private RewardClaimService rewardClaimService;
     private static final String INDEX = "/WEB-INF/view/rewardclaim-list.jsp";
 
     @Override
     public void init() throws ServletException {
-        try {
-            DependencyInjector.inject(rewardClaimService);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
+        this.rewardClaimService = context.getBean(RewardClaimService.class);
     }
 
     @Override

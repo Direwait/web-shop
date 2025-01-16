@@ -3,7 +3,7 @@ package org.example.servlet.categoryController;
 
 import org.example.model.Category;
 import org.example.service.CategoryService;
-import org.example.service.DI.DependencyInjector;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
@@ -16,16 +16,13 @@ import java.util.List;
 
 @WebServlet("/ReadCategoryServlet")
 public class ReadCategoryServlet extends HttpServlet {
-    private final CategoryService categoryService = new CategoryService();
+    private CategoryService categoryService;
     private static final String INDEX = "/WEB-INF/view/category-list.jsp";
 
     @Override
     public void init() throws ServletException {
-        try {
-            DependencyInjector.inject(categoryService);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
+        this.categoryService = context.getBean(CategoryService.class);
     }
 
     @Override

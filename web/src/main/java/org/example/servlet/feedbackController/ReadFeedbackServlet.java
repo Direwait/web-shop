@@ -2,8 +2,8 @@ package org.example.servlet.feedbackController;
 
 
 import org.example.model.Feedback;
-import org.example.service.DI.DependencyInjector;
 import org.example.service.FeedbackService;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
@@ -16,16 +16,13 @@ import java.util.List;
 
 @WebServlet("/ReadFeedbackServlet")
 public class ReadFeedbackServlet extends HttpServlet {
-    private final FeedbackService feedbackService = new FeedbackService();
+    private FeedbackService feedbackService;
     private static final String INDEX = "/WEB-INF/view/feedback-list.jsp";
 
     @Override
     public void init() throws ServletException {
-        try {
-            DependencyInjector.inject(feedbackService);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
+        this.feedbackService = context.getBean(FeedbackService.class);
     }
 
     @Override

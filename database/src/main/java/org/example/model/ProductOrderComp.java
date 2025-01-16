@@ -33,11 +33,7 @@ public class ProductOrderComp {
     @JoinColumn(name = "product_id", referencedColumnName = "product_id",insertable=false, updatable=false)
     private Product product;
 
-    @ManyToMany(cascade = CascadeType.ALL)
-    @JoinTable(
-            name = "orders",
-            joinColumns = @JoinColumn(name = "order_id",insertable=false, updatable=false),
-            inverseJoinColumns = @JoinColumn(name = "order_id",insertable=false, updatable=false)
-    )
-    private List<Order> orders;
+    @ManyToOne
+    @JoinColumn(name = "order_id", referencedColumnName = "order_id", insertable = false, updatable = false)
+    private Order order; // Связь с Order
 }

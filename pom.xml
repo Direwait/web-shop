@@ -2,7 +2,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>org.example</groupId>
-    <artifactId>task_7</artifactId>
+    <artifactId>task_8</artifactId>
     <packaging>pom</packaging>
 
     <modules>
@@ -11,7 +11,7 @@
         <module>web</module>
     </modules>
     <version>1.0-SNAPSHOT</version>
-    <name>task_7 Maven Webapp</name>
+    <name>task_8 Maven Webapp</name>
     <url>https://maven.apache.org</url>
 
     <dependencyManagement>
@@ -27,12 +27,24 @@
     <dependencies>
 
         <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-core</artifactId>
+            <version>5.3.19</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
+            <version>5.3.19</version>
+        </dependency>
+
+        <dependency>
             <groupId>org.hibernate</groupId>
             <artifactId>hibernate-core</artifactId>
             <version>6.6.4.Final</version>
             <type>pom</type>
         </dependency>
-        <!-- Hibernate EHCache API -->
+
         <dependency>
             <groupId>org.hibernate</groupId>
             <artifactId>hibernate-jcache</artifactId>
@@ -58,13 +70,6 @@
         </dependency>
 
         <dependency>
-            <groupId>com.hazelcast</groupId>
-            <artifactId>hazelcast-client</artifactId>
-            <version>3.12.13</version>
-        </dependency>
-
-
-        <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <version>1.18.36</version>
@@ -87,7 +92,7 @@
     </dependencies>
 
     <build>
-        <finalName>task_7</finalName>
+        <finalName>task_8</finalName>
         <plugins>
 
             <plugin>

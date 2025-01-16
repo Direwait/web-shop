@@ -4,7 +4,7 @@ package org.example.servlet.clientController;
 
 import org.example.model.Client;
 import org.example.service.ClientService;
-import org.example.service.DI.DependencyInjector;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -12,27 +12,22 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.sql.SQLException;
 
-//@WebServlet("/SaveServlet")
 @WebServlet("/UpdateClient")
 public class UpdateClientServlet extends HttpServlet {
-    private final ClientService clientService = new ClientService();
-    private final String INDEX="/ReadClientServlet";
+    private ClientService clientService;
+    private static final String INDEX="/ReadClientServlet";
 
 
     @Override
     public void init() throws ServletException {
-        try {
-            DependencyInjector.inject(clientService);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
+        this.clientService = context.getBean(ClientService.class);
     }
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        // Извлечение параметров из запроса
+
         String clientId = request.getParameter("id");
         String firstName = request.getParameter("firstName");
         String lastName = request.getParameter("lastName");
@@ -59,4 +54,3 @@ public class UpdateClientServlet extends HttpServlet {
         response.sendRedirect(request.getContextPath() + INDEX);
     }
 }
-

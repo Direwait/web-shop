@@ -3,8 +3,8 @@ package org.example.servlet.rewardController;
 
 
 import org.example.model.Reward;
-import org.example.service.DI.DependencyInjector;
 import org.example.service.RewardService;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
@@ -17,16 +17,13 @@ import java.util.List;
 
 @WebServlet("/ReadRewardServlet")
 public class ReadRewardServlet extends HttpServlet {
-    private final RewardService rewardService = new RewardService();
+    private RewardService rewardService;
     private static final String INDEX = "/WEB-INF/view/reward-list.jsp";
 
     @Override
     public void init() throws ServletException {
-        try {
-            DependencyInjector.inject(rewardService);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
+        this.rewardService = context.getBean(RewardService.class);
     }
 
     @Override

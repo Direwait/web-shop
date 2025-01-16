@@ -3,8 +3,8 @@ package org.example.servlet.transactionController;
 
 
 import org.example.model.Transaction;
-import org.example.service.DI.DependencyInjector;
 import org.example.service.TransactionService;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -16,24 +16,20 @@ import java.sql.Date;
 
 @WebServlet("/AddTransaction")
 public class AddTransactionServlet extends HttpServlet {
-    private final TransactionService transactionService = new TransactionService();
-    private final String INDEX="/ReadTransactionServlet";
+    private TransactionService transactionService;
+    private static final String INDEX="/ReadTransactionServlet";
 
 
     @Override
     public void init() throws ServletException {
-        try {
-            DependencyInjector.inject(transactionService);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
+        this.transactionService = context.getBean(TransactionService.class);
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        String transactionIdStr = request.getParameter("id");
         String orderIdStr = request.getParameter("orderId");
         String transactionDateStr = request.getParameter("transactionDate"); // Формат даты должен быть корректным
         String transactionAmountStr = request.getParameter("transactionAmount");
@@ -47,7 +43,6 @@ public class AddTransactionServlet extends HttpServlet {
             int transactionPoints = Integer.parseInt(transactionPointsStr);
 
             Transaction newTransaction = Transaction.builder()
-                    .transactionId(1)
                     .orderId(orderId)
                     .transactionDate(transactionDate)
                     .transactionAmount(transactionAmount)

@@ -4,7 +4,7 @@ package org.example.servlet.clientController;
 
 import org.example.model.Client;
 import org.example.service.ClientService;
-import org.example.service.DI.DependencyInjector;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -15,23 +15,19 @@ import java.io.IOException;
 
 @WebServlet("/AddClient")
 public class AddClientServlet extends HttpServlet {
-    private ClientService clientService = new ClientService();
-    private final String INDEX="/ReadClientServlet";
+    private ClientService clientService;
+    private static final String INDEX="/ReadClientServlet";
 
 
     @Override
     public void init() throws ServletException {
-        try {
-            DependencyInjector.inject(clientService);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
+        this.clientService = context.getBean(ClientService.class);
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        String id=request.getParameter("id");
         String firstName = request.getParameter("firstName");
         String lastName = request.getParameter("lastName");
         String address = request.getParameter("address");

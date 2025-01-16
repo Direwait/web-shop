@@ -1,13 +1,20 @@
 package org.example.service;
 
+import lombok.Getter;
 import org.example.DAO.Impl.RewardDAOImpl;
-import org.example.service.DI.Inject;
 
+@Getter
 public class RewardService {
-    @Inject
     private RewardDAOImpl rewardDAOImpl;
 
-    public RewardDAOImpl getRewardDAOImpl() {
-        return rewardDAOImpl;
+    public RewardService (RewardDAOImpl rewardDAO) {
+        this.rewardDAOImpl = rewardDAO;
     }
+    public RewardService() {
+    }
+
+    public void getALL(){
+        rewardDAOImpl.getAll();
+    }
+
 }

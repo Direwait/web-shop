@@ -4,7 +4,7 @@ package org.example.servlet.cartItemController;
 
 import org.example.model.CartItem;
 import org.example.service.CartItemService;
-import org.example.service.DI.DependencyInjector;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -15,22 +15,18 @@ import java.io.IOException;
 
 @WebServlet("/AddCartItem")
 public class AddCartItemServlet extends HttpServlet {
-    private final CartItemService cartItemService = new CartItemService();
-    private final String INDEX="/ReadCartItemServlet";
+    private CartItemService cartItemService;
+    private static final String INDEX="/ReadCartItemServlet";
 
     @Override
     public void init() throws ServletException {
-        try {
-            DependencyInjector.inject(cartItemService);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
+        this.cartItemService = context.getBean(CartItemService.class);
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        String id=request.getParameter("id");
         String cartId = request.getParameter("cartId");
         String productId = request.getParameter("productId");
         String quantity = request.getParameter("cartItemQuantity");

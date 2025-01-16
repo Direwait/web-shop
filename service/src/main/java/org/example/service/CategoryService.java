@@ -1,13 +1,19 @@
 package org.example.service;
 
+import lombok.Getter;
 import org.example.DAO.Impl.CategoryDAOImpl;
-import org.example.service.DI.Inject;
 
+@Getter
 public class CategoryService {
-    @Inject
     private CategoryDAOImpl categoryDAOImpl;
 
-    public CategoryDAOImpl getCategoryDAOImpl() {
-        return categoryDAOImpl;
+    public CategoryService (CategoryDAOImpl categoryDAO) {
+        this.categoryDAOImpl = categoryDAO;
+    }
+    public CategoryService() {
+    }
+
+    public void getALL(){
+        categoryDAOImpl.getAll();
     }
 }

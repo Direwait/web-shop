@@ -3,7 +3,7 @@ package org.example.servlet.cartItemController;
 
 
 import org.example.service.CartItemService;
-import org.example.service.DI.DependencyInjector;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -11,21 +11,18 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.sql.SQLException;
+
 
 @WebServlet("/DeleteCartItem")
 public class DeleteCartItemServlet extends HttpServlet {
-    private final CartItemService cartItemService = new CartItemService();
-    private final String INDEX="/ReadCartItemServlet";
+    private CartItemService cartItemService;
+    private static final String INDEX="/ReadCartItemServlet";
 
 
     @Override
     public void init() throws ServletException{
-        try {
-            DependencyInjector.inject(cartItemService);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
+        this.cartItemService = context.getBean(CartItemService.class);
     }
 
     @Override

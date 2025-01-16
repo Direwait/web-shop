@@ -1,10 +1,8 @@
 package org.example.servlet.productController;
 
-
-
 import org.example.model.Product;
-import org.example.service.DI.DependencyInjector;
 import org.example.service.ProductService;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
@@ -17,16 +15,13 @@ import java.util.List;
 
 @WebServlet("/ReadProductServlet")
 public class ReadProductServlet extends HttpServlet {
-    private final ProductService productService = new ProductService();
+    private ProductService productService;
     private static final String INDEX = "/WEB-INF/view/product-list.jsp";
 
     @Override
     public void init() throws ServletException {
-        try {
-            DependencyInjector.inject(productService);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
+        this.productService = context.getBean(ProductService.class);
     }
 
     @Override

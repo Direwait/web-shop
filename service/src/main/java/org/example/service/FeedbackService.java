@@ -1,13 +1,21 @@
 package org.example.service;
 
+import lombok.Getter;
 import org.example.DAO.Impl.FeedbackDAOImpl;
-import org.example.service.DI.Inject;
 
+
+@Getter
 public class FeedbackService {
-    @Inject
+
     private FeedbackDAOImpl feedbackDAOImpl;
 
-    public FeedbackDAOImpl getFeedbackDAOImpl() {
-        return feedbackDAOImpl;
+    public FeedbackService (FeedbackDAOImpl feedbackDAO) {
+        this.feedbackDAOImpl = feedbackDAO;
+    }
+    public FeedbackService() {
+    }
+
+    public void getALL(){
+        feedbackDAOImpl.getAll();
     }
 }

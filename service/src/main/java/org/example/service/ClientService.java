@@ -1,13 +1,20 @@
 package org.example.service;
 
+import lombok.Getter;
 import org.example.DAO.Impl.ClientDAOImpl;
-import org.example.service.DI.Inject;
 
+@Getter
 public class ClientService {
-    @Inject
+
     private ClientDAOImpl clientDAOImpl;
 
-    public ClientDAOImpl getClientDAOImpl() {
-        return clientDAOImpl;
+    public ClientService (ClientDAOImpl clientDAO) {
+        this.clientDAOImpl = clientDAO;
+    }
+    public ClientService() {
+    }
+
+    public void getALL(){
+        clientDAOImpl.getAll();
     }
 }

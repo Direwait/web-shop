@@ -1,13 +1,20 @@
 package org.example.service;
 
+import lombok.Getter;
 import org.example.DAO.Impl.CartDAOImpl;
-import org.example.service.DI.Inject;
 
+@Getter
 public class CartService {
-    @Inject
+
     private CartDAOImpl cartDAOImpl;
 
-    public CartDAOImpl getCartDAOImpl() {
-        return cartDAOImpl;
+    public CartService (CartDAOImpl cartDAO) {
+        this.cartDAOImpl = cartDAO;
+    }
+    public CartService() {
+    }
+
+    public void getALL(){
+        cartDAOImpl.getAll();
     }
 }

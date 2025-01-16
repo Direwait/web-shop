@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+
+
+    <!--1-->
+    <bean id="clientRepository" class="org.example.DAO.Impl.ClientDAOImpl">
+    </bean>
+    <bean id="clientService" class="org.example.service.ClientService">
+        <constructor-arg ref="clientRepository"/>
+    </bean>
+    <bean class="org.example.controller.ClientController">
+        <constructor-arg ref="clientService"/>
+    </bean>
+
+    <!--2-->
+    <bean id="cartRepository" class="org.example.DAO.Impl.CartDAOImpl">
+    </bean>
+    <bean id="cartService" class="org.example.service.CartService">
+        <constructor-arg ref="cartRepository"/>
+    </bean>
+    <bean class="org.example.controller.CartController">
+        <constructor-arg ref="cartService"/>
+    </bean>
+
+    <!--3-->
+    <bean id="cartItemRepository" class="org.example.DAO.Impl.CartItemDAOImpl">
+    </bean>
+    <bean id="cartItemService" class="org.example.service.CartItemService">
+        <constructor-arg ref="cartItemRepository"/>
+    </bean>
+    <bean class="org.example.controller.CartItemController">
+        <constructor-arg ref="cartItemService"/>
+    </bean>
+
+    <!--4-->
+    <bean id="categoryRepository" class="org.example.DAO.Impl.CategoryDAOImpl">
+    </bean>
+    <bean id="categoryService" class="org.example.service.CategoryService">
+        <constructor-arg ref="categoryRepository"/>
+    </bean>
+    <bean class="org.example.controller.CategoryController">
+        <constructor-arg ref="categoryService"/>
+    </bean>
+
+    <!--5-->
+    <bean id="feedbackRepository" class="org.example.DAO.Impl.FeedbackDAOImpl">
+    </bean>
+    <bean id="feedbackService" class="org.example.service.FeedbackService">
+        <constructor-arg ref="feedbackRepository"/>
+    </bean>
+    <bean class="org.example.controller.FeedbackController">
+        <constructor-arg ref="feedbackService"/>
+    </bean>
+
+    <!--6-->
+    <bean id="orderRepository" class="org.example.DAO.Impl.OrderDAOImpl">
+    </bean>
+    <bean id="orderService" class="org.example.service.OrderService">
+        <constructor-arg ref="orderRepository"/>
+    </bean>
+    <bean class="org.example.controller.OrderController">
+        <constructor-arg ref="orderService"/>
+    </bean>
+
+    <!--7-->
+    <bean id="productRepository" class="org.example.DAO.Impl.ProductDAOImpl">
+    </bean>
+    <bean id="productService" class="org.example.service.ProductService">
+        <constructor-arg ref="productRepository"/>
+    </bean>
+    <bean class="org.example.controller.ProductController">
+        <constructor-arg ref="productService"/>
+    </bean>
+
+    <!--8-->
+    <bean id="rewardRepository" class="org.example.DAO.Impl.RewardDAOImpl">
+    </bean>
+    <bean id="rewardService" class="org.example.service.RewardService">
+        <constructor-arg ref="rewardRepository"/>
+    </bean>
+    <bean class="org.example.controller.RewardController">
+        <constructor-arg ref="rewardService"/>
+    </bean>
+
+    <!--9-->
+    <bean id="RewardClaimRepository" class="org.example.DAO.Impl.RewardClaimDAOImpl">
+    </bean>
+    <bean id="RewardClaimService" class="org.example.service.RewardClaimService">
+        <constructor-arg ref="RewardClaimRepository"/>
+    </bean>
+    <bean class="org.example.controller.RewardClaimController">
+        <constructor-arg ref="RewardClaimService"/>
+    </bean>
+
+    <!--10-->
+    <bean id="TransactionRepository" class="org.example.DAO.Impl.TransactionDAOImpl">
+    </bean>
+    <bean id="TransactionService" class="org.example.service.TransactionService">
+        <constructor-arg ref="TransactionRepository"/>
+    </bean>
+    <bean class="org.example.controller.TransactionController">
+        <constructor-arg ref="TransactionService"/>
+    </bean>
+
+    <!--11-->
+    <bean id="ProductOrderRepository" class="org.example.DAO.Impl.ProductOrderCompDAOImpl">
+    </bean>
+    <bean id="ProductOrderService" class="org.example.service.ProductOrderCompService">
+        <constructor-arg ref="ProductOrderRepository"/>
+    </bean>
+    <bean class="org.example.controller.ProductOrderCompController">
+        <constructor-arg ref="ProductOrderService"/>
+    </bean>
+
+</beans>

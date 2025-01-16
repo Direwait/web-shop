@@ -3,8 +3,8 @@ package org.example.servlet.productController;
 
 
 import org.example.model.Product;
-import org.example.service.DI.DependencyInjector;
 import org.example.service.ProductService;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -15,24 +15,19 @@ import java.io.IOException;
 
 @WebServlet("/AddProduct")
 public class AddProductServlet extends HttpServlet {
-    private final ProductService productService = new ProductService();
-    private final String INDEX="/ReadProductServlet";
+    private ProductService productService;
+    private static final String INDEX="/ReadProductServlet";
 
 
     @Override
     public void init() throws ServletException {
-        try {
-            DependencyInjector.inject(productService);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
+        this.productService = context.getBean(ProductService.class);
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-//        System.out.println("попал в пост");
-        String id=request.getParameter("id");
         String categoryId=request.getParameter("categoryId");
         String productName = request.getParameter("productName");
         String productPrice = request.getParameter("productPrice");
@@ -41,7 +36,6 @@ public class AddProductServlet extends HttpServlet {
         int productPriceValue = Integer.parseInt(productPrice);
         try {
             Product newProduct = Product.builder()
-                    .productId(1)
                     .categoryId(categoryIdValue)
                     .productName(productName)
                     .productPrice(productPriceValue)
