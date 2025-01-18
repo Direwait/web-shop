@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd">
+    <!--1-->
+    <bean id="ClientService" class="org.example.service.ClientService">
+        <constructor-arg ref="ClientRepository"/>
+    </bean>
+    <!--2-->
+    <bean id="cartService" class="org.example.service.CartService">
+        <constructor-arg ref="cartRepository"/>
+    </bean>
+    <!--3-->
+    <bean id="cartItemService" class="org.example.service.CartItemService">
+        <constructor-arg ref="cartItemRepository"/>
+    </bean>
+    <!--4-->
+    <bean id="categoryService" class="org.example.service.CategoryService">
+        <constructor-arg ref="categoryRepository"/>
+    </bean>
+    <!--5-->
+    <bean id="feedbackService" class="org.example.service.FeedbackService">
+        <constructor-arg ref="feedbackRepository"/>
+    </bean>
+    <!--6-->
+    <bean id="orderService" class="org.example.service.OrderService">
+        <constructor-arg ref="orderRepository"/>
+    </bean>
+    <!--7-->
+    <bean id="productService" class="org.example.service.ProductService">
+        <constructor-arg ref="productRepository"/>
+    </bean>
+    <!--8-->
+    <bean id="rewardService" class="org.example.service.RewardService">
+        <constructor-arg ref="rewardRepository"/>
+    </bean>
+    <!--9-->
+    <bean id="RewardClaimService" class="org.example.service.RewardClaimService">
+        <constructor-arg ref="RewardClaimRepository"/>
+    </bean>
+    <!--10-->
+    <bean id="TransactionService" class="org.example.service.TransactionService">
+        <constructor-arg ref="TransactionRepository"/>
+    </bean>
+    <!--11-->
+    <bean id="ProductOrderService" class="org.example.service.ProductOrderCompService">
+        <constructor-arg ref="ProductOrderRepository"/>
+    </bean>
+</beans>

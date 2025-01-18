@@ -1,10 +1,10 @@
 package org.example.servlet.rewardController;
 
 
-
 import org.example.model.Reward;
 import org.example.service.RewardService;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.web.context.WebApplicationContext;
+import org.springframework.web.context.support.WebApplicationContextUtils;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -18,11 +18,11 @@ public class AddRewardServlet extends HttpServlet {
     private RewardService rewardService;
     private static final String INDEX="/ReadRewardServlet";
 
-
     @Override
     public void init() throws ServletException {
-        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
-        this.rewardService = context.getBean(RewardService.class);
+        super.init();
+        WebApplicationContext webContext = WebApplicationContextUtils.getWebApplicationContext(getServletContext());
+        this.rewardService = webContext.getBean(RewardService.class);
     }
 
     @Override

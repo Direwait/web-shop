@@ -1,10 +1,11 @@
 package org.example.servlet.cartItemController;
 
 
-
+import lombok.Setter;
 import org.example.model.CartItem;
 import org.example.service.CartItemService;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.web.context.WebApplicationContext;
+import org.springframework.web.context.support.WebApplicationContextUtils;
 
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
@@ -15,6 +16,7 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
+@Setter
 @WebServlet("/ReadCartItemServlet")
 public class ReadCartItemServlet extends HttpServlet {
     private CartItemService cartItemService;
@@ -22,8 +24,9 @@ public class ReadCartItemServlet extends HttpServlet {
 
     @Override
     public void init() throws ServletException {
-        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
-        this.cartItemService = context.getBean(CartItemService.class);
+        super.init();
+        WebApplicationContext webContext = WebApplicationContextUtils.getWebApplicationContext(getServletContext());
+        this.cartItemService = webContext.getBean(CartItemService.class);
     }
 
     @Override

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd">
+    <!--1-->
+    <bean id="ClientRepository" class="org.example.DAO.Impl.ClientDAOImpl">
+    </bean>
+    <!--2-->
+    <bean id="cartRepository" class="org.example.DAO.Impl.CartDAOImpl" >
+    </bean>
+    <!--3-->
+    <bean id="cartItemRepository" class="org.example.DAO.Impl.CartItemDAOImpl">
+    </bean>
+    <!--4-->
+    <bean id="categoryRepository" class="org.example.DAO.Impl.CategoryDAOImpl">
+    </bean>
+    <!--5-->
+    <bean id="feedbackRepository" class="org.example.DAO.Impl.FeedbackDAOImpl">
+    </bean>
+    <!--6-->
+    <bean id="orderRepository" class="org.example.DAO.Impl.OrderDAOImpl">
+    </bean>
+    <!--7-->
+    <bean id="productRepository" class="org.example.DAO.Impl.ProductDAOImpl">
+    </bean>
+    <!--8-->
+    <bean id="rewardRepository" class="org.example.DAO.Impl.RewardDAOImpl">
+    </bean>
+    <!--9-->
+    <bean id="RewardClaimRepository" class="org.example.DAO.Impl.RewardClaimDAOImpl">
+    </bean>
+    <!--10-->
+    <bean id="TransactionRepository" class="org.example.DAO.Impl.TransactionDAOImpl">
+    </bean>
+    <!--11-->
+    <bean id="ProductOrderRepository" class="org.example.DAO.Impl.ProductOrderCompDAOImpl">
+    </bean>
+</beans>

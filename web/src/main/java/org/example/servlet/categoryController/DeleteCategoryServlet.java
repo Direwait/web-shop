@@ -1,7 +1,8 @@
 package org.example.servlet.categoryController;
 
 import org.example.service.CategoryService;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.web.context.WebApplicationContext;
+import org.springframework.web.context.support.WebApplicationContextUtils;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -15,11 +16,11 @@ public class DeleteCategoryServlet extends HttpServlet {
     private CategoryService categoryService;
     private static final String INDEX="/ReadCategoryServlet";
 
-
     @Override
-    public void init() throws ServletException{
-        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
-        this.categoryService = context.getBean(CategoryService.class);
+    public void init() throws ServletException {
+        super.init();
+        WebApplicationContext webContext = WebApplicationContextUtils.getWebApplicationContext(getServletContext());
+        this.categoryService = webContext.getBean(CategoryService.class);
     }
 
     @Override

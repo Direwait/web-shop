@@ -2,7 +2,8 @@ package org.example.servlet.transactionController;
 
 import org.example.model.Transaction;
 import org.example.service.TransactionService;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.web.context.WebApplicationContext;
+import org.springframework.web.context.support.WebApplicationContextUtils;
 
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
@@ -20,8 +21,9 @@ public class ReadTransactionServlet extends HttpServlet {
 
     @Override
     public void init() throws ServletException {
-        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
-        this.transactionService = context.getBean(TransactionService.class);
+        super.init();
+        WebApplicationContext webContext = WebApplicationContextUtils.getWebApplicationContext(getServletContext());
+        this.transactionService = webContext.getBean(TransactionService.class);
     }
 
     @Override

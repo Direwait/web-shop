@@ -4,7 +4,8 @@ package org.example.servlet.cartItemController;
 
 import org.example.model.CartItem;
 import org.example.service.CartItemService;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.web.context.WebApplicationContext;
+import org.springframework.web.context.support.WebApplicationContextUtils;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -22,8 +23,13 @@ public class UpdateCartItemServlet extends HttpServlet {
 
     @Override
     public void init() throws ServletException {
-        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
-        this.cartItemService = context.getBean(CartItemService.class);
+        super.init();
+        WebApplicationContext webContext = WebApplicationContextUtils.getWebApplicationContext(getServletContext());
+        this.cartItemService = webContext.getBean(CartItemService.class);
+    }
+
+    public void setCartItemService(CartItemService cartItemService) {
+        this.cartItemService = cartItemService;
     }
 
     @Override

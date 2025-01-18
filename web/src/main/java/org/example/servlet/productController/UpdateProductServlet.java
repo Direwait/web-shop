@@ -1,10 +1,10 @@
 package org.example.servlet.productController;
 
 
-
 import org.example.model.Product;
 import org.example.service.ProductService;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.web.context.WebApplicationContext;
+import org.springframework.web.context.support.WebApplicationContextUtils;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -21,8 +21,9 @@ public class UpdateProductServlet extends HttpServlet {
 
     @Override
     public void init() throws ServletException {
-        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
-        this.productService = context.getBean(ProductService.class);
+        super.init();
+        WebApplicationContext webContext = WebApplicationContextUtils.getWebApplicationContext(getServletContext());
+        this.productService = webContext.getBean(ProductService.class);
     }
 
     @Override

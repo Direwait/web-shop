@@ -1,8 +1,8 @@
 package org.example.servlet.cartController;
 
 import org.example.service.CartService;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
-
+import org.springframework.web.context.WebApplicationContext;
+import org.springframework.web.context.support.WebApplicationContextUtils;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -16,11 +16,11 @@ public class DeleteCartServlet extends HttpServlet {
     private CartService cartService;
     private static final String INDEX="/ReadCartServlet";
 
-
     @Override
-    public void init() throws ServletException{
-        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
-        this.cartService = context.getBean(CartService.class);
+    public void init() throws ServletException {
+        super.init();
+        WebApplicationContext webContext = WebApplicationContextUtils.getWebApplicationContext(getServletContext());
+        this.cartService = webContext.getBean(CartService.class);
     }
 
     @Override

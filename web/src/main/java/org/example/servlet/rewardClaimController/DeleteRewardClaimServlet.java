@@ -1,7 +1,8 @@
 package org.example.servlet.rewardClaimController;
 
 import org.example.service.RewardClaimService;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.web.context.WebApplicationContext;
+import org.springframework.web.context.support.WebApplicationContextUtils;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -15,11 +16,11 @@ public class DeleteRewardClaimServlet extends HttpServlet {
     private RewardClaimService rewardClaimService;
     private static final String INDEX="/ReadRewardClaimServlet";
 
-
     @Override
-    public void init() throws ServletException{
-        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application.xml");
-        this.rewardClaimService = context.getBean(RewardClaimService.class);
+    public void init() throws ServletException {
+        super.init();
+        WebApplicationContext webContext = WebApplicationContextUtils.getWebApplicationContext(getServletContext());
+        this.rewardClaimService = webContext.getBean(RewardClaimService.class);
     }
 
     @Override
