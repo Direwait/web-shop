@@ -5,12 +5,14 @@ import org.example.DAO.TransactionDAO;
 import org.example.model.Transaction;
 import org.example.util.HibernateUtil;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 
 import java.sql.SQLException;
 
 import java.util.List;
 
+@Repository
 public class TransactionDAOImpl implements TransactionDAO {
     @Override
     public Transaction create(Transaction transactionEntity) throws SQLException {
@@ -70,7 +72,7 @@ public class TransactionDAOImpl implements TransactionDAO {
             transaction = session.beginTransaction();
             Transaction transactionEntity = session.get(Transaction.class, transactionId);
             if (transactionEntity != null) {
-                session.evict(transactionEntity);
+                session.delete(transactionEntity);
             }
             transaction.commit();
             return transactionEntity;

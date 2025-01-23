@@ -1,10 +1,9 @@
 package org.example.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Positive;
+import lombok.*;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 
@@ -19,6 +18,8 @@ import java.io.Serializable;
 @AllArgsConstructor
 @Builder
 @Data
+@Setter
+@Getter
 public class Cart implements Serializable {
 
     @Id
@@ -27,6 +28,8 @@ public class Cart implements Serializable {
     private int cartId;
 
     @Column(name = "client_id")
+    @NotEmpty(message = "Client ID cannot be empty")
+    @Positive(message = "Client ID must be a positive number")
     private int clientId;
 
     @OneToOne(cascade = CascadeType.ALL)

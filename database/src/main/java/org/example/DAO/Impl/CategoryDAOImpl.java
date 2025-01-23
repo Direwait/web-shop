@@ -5,10 +5,12 @@ import org.example.model.Category;
 import org.example.util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.springframework.stereotype.Repository;
 
 import java.sql.SQLException;
 import java.util.List;
 
+@Repository
 public class CategoryDAOImpl implements CategoryDAO {
     @Override
     public Category create(Category category) throws SQLException {
@@ -68,7 +70,7 @@ public class CategoryDAOImpl implements CategoryDAO {
             transaction = session.beginTransaction();
             Category category = session.get(Category.class, categoryId);
             if (category != null) {
-                session.evict(category);
+                session.delete(category);
             }
             transaction.commit();
             return category;

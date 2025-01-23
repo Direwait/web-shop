@@ -6,15 +6,18 @@ import org.example.model.Client;
 import org.example.util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.springframework.stereotype.Repository;
+
 import java.sql.SQLException;
 import java.util.List;
 
+@Repository
 public class ClientDAOImpl implements ClientDAO {
 
     @Override
     public Client create(Client client) throws SQLException {
         Transaction transaction = null;
-        try(Session session= HibernateUtil.getSessionFactory().openSession()) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             transaction = session.beginTransaction();
             session.persist(client);
             transaction.commit();
@@ -23,9 +26,10 @@ public class ClientDAOImpl implements ClientDAO {
             if (transaction != null && transaction.isActive()) {
                 transaction.rollback();
             }
-            throw new RuntimeException(e);
+            throw new RuntimeException("Error creating client", e);
         }
     }
+
 
     @Override
     public Client getById(int clientId) {
@@ -69,7 +73,7 @@ public class ClientDAOImpl implements ClientDAO {
             transaction = session.beginTransaction();
             Client client = session.get(Client.class, clientId);
             if (client != null) {
-                session.evict(client);
+                session.delete(client);
             }
             transaction.commit();
             return client;

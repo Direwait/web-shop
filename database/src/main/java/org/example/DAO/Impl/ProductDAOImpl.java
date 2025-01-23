@@ -5,10 +5,12 @@ import org.example.model.Product;
 import org.example.util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.springframework.stereotype.Repository;
 
 import java.sql.SQLException;
 import java.util.List;
 
+@Repository
 public class ProductDAOImpl implements ProductDAO {
     @Override
     public Product create(Product product) throws SQLException {
@@ -68,7 +70,7 @@ public class ProductDAOImpl implements ProductDAO {
             transaction = session.beginTransaction();
             Product product = session.get(Product.class, productId);
             if (product != null) {
-                session.evict(product);
+                session.delete(product);
             }
             transaction.commit();
             return product;

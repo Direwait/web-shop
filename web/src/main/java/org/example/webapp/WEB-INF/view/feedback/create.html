@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создать отзыв</title>
+</head>
+<body>
+<h1>Создать отзыв</h1>
+<form action="/feedback/create" method="POST">
+    <label for="clientId">Client Id:</label>
+    <input type="number" id="clientId" name="clientId" required>
+    <br>
+
+    <label for="feedbackComment">Комментарий отзыва:</label>
+    <textarea id="feedbackComment" name="feedbackComment" required></textarea>
+    <br>
+
+    <label for="feedbackDate">Дата отзыва:</label>
+    <input type="date" id="feedbackDate" name="feedbackDate" required>
+    <br>
+
+    <label for="feedbackRating">Рейтинг отзыва:</label>
+    <input type="number" id="feedbackRating" name="feedbackRating" required min="1" max="5">
+    <br>
+
+    <button type="submit">Создать отзыв</button>
+</form>
+
+<a href="/feedback">Назад к списку отзывов</a>
+</body>
+</html>

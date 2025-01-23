@@ -3,10 +3,8 @@
 package org.example.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.NotEmpty;
+import lombok.*;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 
 import java.io.Serializable;
@@ -23,18 +21,28 @@ import java.util.List;
 @Builder
 @Data
 @Entity
+@Setter
+@Getter
 public class Transaction implements Serializable {
     @Id
     @Column(name = "transaction_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int transactionId;
+
     @Column(name = "order_id")
+    @NotEmpty(message = "orderId cannot be empty")
     private int orderId;
+
     @Column(name = "transaction_date")
+    @NotEmpty(message = "transactionDate cannot be empty")
     private Date transactionDate;
+
     @Column(name = "transaction_amount")
+    @NotEmpty(message = "transactionAmount cannot be empty")
     private int transactionAmount;
+
     @Column(name = "transaction_points")
+    @NotEmpty(message = "transactionPoints cannot be empty")
     private int transactionPoints;
 
     @OneToMany(cascade = CascadeType.ALL)

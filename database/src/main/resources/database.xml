@@ -4,8 +4,9 @@
        xmlns:context="http://www.springframework.org/schema/context"
        xsi:schemaLocation="http://www.springframework.org/schema/beans
                            http://www.springframework.org/schema/beans/spring-beans.xsd">
+    <context:component-scan base-package="org.example"/>
     <!--1-->
-    <bean id="ClientRepository" class="org.example.DAO.Impl.ClientDAOImpl">
+    <bean id="clientRepository" class="org.example.DAO.Impl.ClientDAOImpl">
     </bean>
     <!--2-->
     <bean id="cartRepository" class="org.example.DAO.Impl.CartDAOImpl" >
@@ -29,12 +30,12 @@
     <bean id="rewardRepository" class="org.example.DAO.Impl.RewardDAOImpl">
     </bean>
     <!--9-->
-    <bean id="RewardClaimRepository" class="org.example.DAO.Impl.RewardClaimDAOImpl">
+    <bean id="rewardClaimRepository" class="org.example.DAO.Impl.RewardClaimDAOImpl">
     </bean>
     <!--10-->
-    <bean id="TransactionRepository" class="org.example.DAO.Impl.TransactionDAOImpl">
+    <bean id="transactionRepository" class="org.example.DAO.Impl.TransactionDAOImpl">
     </bean>
     <!--11-->
-    <bean id="ProductOrderRepository" class="org.example.DAO.Impl.ProductOrderCompDAOImpl">
+    <bean id="productOrderRepository" class="org.example.DAO.Impl.ProductOrderCompDAOImpl">
     </bean>
 </beans>

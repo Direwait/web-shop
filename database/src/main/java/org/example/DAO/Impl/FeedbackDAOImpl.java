@@ -5,9 +5,12 @@ import org.example.model.Feedback;
 import org.example.util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.springframework.stereotype.Repository;
+
 import java.sql.SQLException;
 import java.util.List;
 
+@Repository
 public class FeedbackDAOImpl implements FeedbackDAO {
     @Override
     public Feedback create(Feedback feedback) throws SQLException {

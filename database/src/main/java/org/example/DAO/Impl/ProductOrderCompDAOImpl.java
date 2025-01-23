@@ -7,9 +7,12 @@ import org.example.model.ProductOrderComp;
 import org.example.util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.springframework.stereotype.Repository;
+
 import java.sql.SQLException;
 import java.util.List;
 
+@Repository
 public class ProductOrderCompDAOImpl implements ProductOrderCompDAO {
 
 
@@ -97,7 +100,7 @@ public class ProductOrderCompDAOImpl implements ProductOrderCompDAO {
             transaction = session.beginTransaction();
             ProductOrderComp productOrderComp = session.get(ProductOrderComp.class, orderId);
             if (productOrderComp != null) {
-                session.evict(productOrderComp);
+                session.delete(productOrderComp);
             }
             transaction.commit();
             return productOrderComp;
@@ -116,7 +119,7 @@ public class ProductOrderCompDAOImpl implements ProductOrderCompDAO {
             transaction = session.beginTransaction();
             ProductOrderComp productOrderComp = session.get(ProductOrderComp.class, clientId);
             if (productOrderComp != null) {
-                session.evict(productOrderComp);
+                session.delete(productOrderComp);
             }
             transaction.commit();
             return productOrderComp;

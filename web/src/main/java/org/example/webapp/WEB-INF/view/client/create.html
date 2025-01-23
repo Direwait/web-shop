@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создать клиента</title>
+</head>
+<body>
+<h1>Создать нового клиента</h1>
+
+<form method="post" th:action="@{/clients/create}">
+    <label for="clientFirstName">Имя:</label>
+    <input type="text" id="clientFirstName" name="clientFirstName" required/>
+
+    <label for="clientLastName">Фамилия:</label>
+    <input type="text" id="clientLastName" name="clientLastName" required/>
+
+    <label for="clientMail">Email:</label>
+    <input type="email" id="clientMail" name="clientMail" required/>
+
+    <label for="clientPassword">Пароль:</label>
+    <input type="password" id="clientPassword" name="clientPassword" required/>
+
+    <label for="clientAddress">Адрес:</label>
+    <input type="text" id="clientAddress" name="clientAddress" required/>
+
+    <label for="clientPoints">Баллы:</label>
+    <input type="number" id="clientPoints" name="clientPoints" required/>
+
+    <button type="submit">Создать</button>
+</form>
+
+<a href="/clients">Назад к списку клиентов</a>
+
+</body>
+</html>
+

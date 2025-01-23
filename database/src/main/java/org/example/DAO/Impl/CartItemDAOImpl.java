@@ -4,9 +4,12 @@ import org.example.model.CartItem;
 import org.example.util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.springframework.stereotype.Repository;
+
 import java.sql.SQLException;
 import java.util.List;
 
+@Repository
 public class CartItemDAOImpl implements CartItemDAO {
     @Override
     public CartItem create(CartItem cartItem) throws SQLException {
@@ -66,7 +69,7 @@ public class CartItemDAOImpl implements CartItemDAO {
             transaction = session.beginTransaction();
             CartItem cartItem = session.get(CartItem.class, cartItemId);
             if (cartItem != null) {
-                session.evict(cartItem);
+                session.delete(cartItem);
             }
             transaction.commit();
             return cartItem;

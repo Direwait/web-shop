@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактировать транзакцию</title>
+</head>
+<body>
+<h1>Редактировать транзакцию</h1>
+<form action="/transactions/edit/${transactionId}" method="POST">
+    <input type="hidden" name="_method" value="PUT">
+
+    <label for="orderId">Order ID:</label>
+    <input type="number" id="orderId" name="orderId" value="${orderId}" required>
+    <br>
+
+    <label for="transactionDate">Дата транзакции:</label>
+    <input type="date" id="transactionDate" name="transactionDate" value="${transactionDate}" required>
+    <br>
+
+    <label for="transactionAmount">Сумма транзакции:</label>
+    <input type="number" id="transactionAmount" name="transactionAmount" value="${transactionAmount}" required>
+    <br>
+
+    <label for="transactionPoints">Очки транзакции:</label>
+    <input type="number" id="transactionPoints" name="transactionPoints" value="${transactionPoints}" required>
+    <br>
+
+    <button type="submit">Сохранить изменения</button>
+</form>
+
+<a href="/transactions">Назад к списку транзакций</a>
+</body>
+</html>

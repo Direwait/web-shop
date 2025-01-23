@@ -6,10 +6,8 @@
 package org.example.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.NotEmpty;
+import lombok.*;
 
 import java.io.Serializable;
 import java.sql.Date;
@@ -27,16 +25,24 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
 @AllArgsConstructor
 @Builder
 @Data
+@Setter
+@Getter
 public class RewardClaim implements Serializable {
     @Id
     @Column(name = "reward_claim_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int rewardClaimId;
+
     @Column(name = "client_id")
+    @NotEmpty(message = "clientId cannot be empty")
     private int clientId;
+
     @Column(name = "reward_id")
+    @NotEmpty(message = "rewardId cannot be empty")
     private int rewardId;
+
     @Column(name = "reward_claim_date")
+    @NotEmpty(message = "rewardClaimDate cannot be empty")
     private Date rewardClaimDate;
 
     @OneToOne(cascade = CascadeType.ALL)

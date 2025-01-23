@@ -6,10 +6,12 @@ import org.example.model.RewardClaim;
 import org.example.util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.springframework.stereotype.Repository;
 
 import java.sql.SQLException;
 import java.util.List;
 
+@Repository
 public class RewardClaimDAOImpl implements RewardClaimDAO {
     @Override
     public RewardClaim create(RewardClaim rewardClaim) throws SQLException {
@@ -69,7 +71,7 @@ public class RewardClaimDAOImpl implements RewardClaimDAO {
             transaction = session.beginTransaction();
             RewardClaim rewardClaim = session.get(RewardClaim.class, rewardClaimId);
             if (rewardClaim != null) {
-                session.evict(rewardClaim);
+                session.delete(rewardClaim);
             }
             transaction.commit();
             return rewardClaim;

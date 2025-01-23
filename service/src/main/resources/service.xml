@@ -4,8 +4,10 @@
        xmlns:context="http://www.springframework.org/schema/context"
        xsi:schemaLocation="http://www.springframework.org/schema/beans
                            http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <context:component-scan base-package="org.example"/>
     <!--1-->
-    <bean id="ClientService" class="org.example.service.ClientService">
+    <bean id="clientService" class="org.example.service.ClientService">
         <constructor-arg ref="ClientRepository"/>
     </bean>
     <!--2-->
@@ -14,7 +16,7 @@
     </bean>
     <!--3-->
     <bean id="cartItemService" class="org.example.service.CartItemService">
-        <constructor-arg ref="cartItemRepository"/>
+        <property name="cartItemDAOImpl" ref="cartItemRepository"/>
     </bean>
     <!--4-->
     <bean id="categoryService" class="org.example.service.CategoryService">
@@ -37,15 +39,16 @@
         <constructor-arg ref="rewardRepository"/>
     </bean>
     <!--9-->
-    <bean id="RewardClaimService" class="org.example.service.RewardClaimService">
-        <constructor-arg ref="RewardClaimRepository"/>
+    <bean id="rewardClaimService" class="org.example.service.RewardClaimService">
+        <constructor-arg ref="rewardClaimRepository"/>
     </bean>
     <!--10-->
-    <bean id="TransactionService" class="org.example.service.TransactionService">
-        <constructor-arg ref="TransactionRepository"/>
+    <bean id="transactionService" class="org.example.service.TransactionService">
+        <constructor-arg ref="transactionRepository"/>
     </bean>
     <!--11-->
-    <bean id="ProductOrderService" class="org.example.service.ProductOrderCompService">
-        <constructor-arg ref="ProductOrderRepository"/>
+    <bean id="productOrderService" class="org.example.service.ProductOrderCompService">
+        <constructor-arg ref="productOrderRepository"/>
     </bean>
+
 </beans>

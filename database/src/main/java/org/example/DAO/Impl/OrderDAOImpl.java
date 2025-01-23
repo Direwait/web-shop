@@ -6,10 +6,12 @@ import org.example.model.Order;
 import org.example.util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.springframework.stereotype.Repository;
 
 import java.sql.SQLException;
 import java.util.List;
 
+@Repository
 public class OrderDAOImpl implements OrderDAO {
     @Override
     public Order create(Order order) throws SQLException {
@@ -69,7 +71,7 @@ public class OrderDAOImpl implements OrderDAO {
             transaction = session.beginTransaction();
             Order order = session.get(Order.class, orderId);
             if (order != null) {
-                session.evict(order);
+                session.delete(order);
             }
             transaction.commit();
             return order;

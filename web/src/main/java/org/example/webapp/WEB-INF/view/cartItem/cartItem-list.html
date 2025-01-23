@@ -1,0 +1,25 @@
+cart-list.jsp<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Car list</title>
+</head>
+<body>
+<h1>Cart list</h1>
+<table border="1">
+    <tr>
+        <th>Cart ID</th>
+        <th>Client ID</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="cart : ${listUser}">
+        <td th:text="${cart.cartId}"></td>
+        <td th:text="${cart.clientId}"></td>
+        <td>
+            <a href="openEditForm(${cart.cartId}, ${cart.clientId})">Edit</a>
+            <a onclick="deleteRow(${cart.cartId})">Delete</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

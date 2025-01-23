@@ -2,10 +2,8 @@
 package org.example.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.NotEmpty;
+import lombok.*;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 
@@ -20,13 +18,20 @@ import java.util.List;
 @AllArgsConstructor
 @Builder
 @Data
+@Setter
+@Getter
 public class ProductOrderComp {
     @Id
     @Column(name = "product_id")
+    @NotEmpty(message = "productId cannot be empty")
     private int productId;
+
     @Column(name = "order_id")
+    @NotEmpty(message = "orderId cannot be empty")
     private int orderId;
+
     @Column(name = "quantity")
+    @NotEmpty(message = "quantity cannot be empty")
     private int quantity;
 
     @ManyToOne(cascade = CascadeType.ALL)

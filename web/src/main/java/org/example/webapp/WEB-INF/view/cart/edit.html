@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Cart</title>
+</head>
+<body>
+<h1>Edit Cart</h1>
+<form th:action="@{/carts/readCart/edit/{id}(id=${cart.cartId})}" method="post" th:object="${cart}">
+    <input type="hidden" name="_method" value="PATCH" /> <!-- Указываем метод PATCH -->
+    <input type="hidden" name="cartId" th:value="${cart.cartId}" />
+    <label for="clientId">Client ID:</label>
+    <input type="text" id="clientId" th:field="*{clientId}" /> <!-- Используем th:field -->
+    <button type="submit">Update</button>
+    <a href="/carts/readCart">Cancel</a>
+</form>
+</body>
+</html>

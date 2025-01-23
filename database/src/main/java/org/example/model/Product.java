@@ -1,10 +1,9 @@
 package org.example.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Positive;
+import lombok.*;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 
@@ -19,18 +18,30 @@ import java.io.Serializable;
 @AllArgsConstructor
 @Builder
 @Data
+@Setter
+@Getter
 public class Product implements Serializable {
     @Id
     @Column(name = "product_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int productId;
+
+
     @Column(name = "category_id")
+    @NotEmpty(message = "Category Id cannot be empty")
+    @Positive(message = "Category Id must be a positive number")
     private int categoryId;
+
     @Column(name = "product_name")
+    @NotEmpty(message = "product Name cannot be empty")
     private String productName;
+
     @Column(name = "product_price")
+    @NotEmpty(message = "Client Id client cannot be empty")
     private int productPrice;
+
     @Column(name = "product_img")
+    @NotEmpty(message = "Client Id client cannot be empty")
     private String productImg;
 
 

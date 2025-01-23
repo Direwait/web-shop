@@ -6,14 +6,18 @@ import org.example.model.Cart;
 import org.example.util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.springframework.stereotype.Repository;
+
 import java.sql.SQLException;
 import java.util.List;
 
+@Repository
 public class CartDAOImpl implements CartDAO {
     @Override
     public Cart create(Cart cart) throws SQLException {
         Transaction transaction = null;
-        try(Session session= HibernateUtil.getSessionFactory().openSession()) {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        try {
             transaction = session.beginTransaction();
             session.persist(cart);
             transaction.commit();
@@ -23,8 +27,12 @@ public class CartDAOImpl implements CartDAO {
                 transaction.rollback();
             }
             throw new RuntimeException(e);
+        } finally {
+            session.close();
         }
     }
+
+
 
     @Override
     public Cart getById(int cartId) {
@@ -49,8 +57,10 @@ public class CartDAOImpl implements CartDAO {
         Transaction transaction = null;
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             transaction = session.beginTransaction();
-            cart.setClientId(cartId);
-            session.merge(cart);
+            Cart existingCart = session.get(Cart.class, cartId);
+
+            existingCart.setClientId(cart.getClientId());
+            session.update(existingCart);
             transaction.commit();
             return cart;
         } catch (Exception e) {
@@ -68,7 +78,7 @@ public class CartDAOImpl implements CartDAO {
             transaction = session.beginTransaction();
             Cart cart = session.get(Cart.class, cartId);
             if (cart != null) {
-                session.evict(cart);
+                session.delete(cart);
             }
             transaction.commit();
             return cart;
