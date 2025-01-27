@@ -1,11 +1,14 @@
 
 package org.example.DAO.Impl;
 
+import jakarta.persistence.EntityNotFoundException;
 import org.example.DAO.CartDAO;
 import org.example.model.Cart;
+import org.example.model.Client;
 import org.example.util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.sql.SQLException;
@@ -13,26 +16,22 @@ import java.util.List;
 
 @Repository
 public class CartDAOImpl implements CartDAO {
+
     @Override
     public Cart create(Cart cart) throws SQLException {
         Transaction transaction = null;
-        Session session = HibernateUtil.getSessionFactory().openSession();
-        try {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             transaction = session.beginTransaction();
             session.persist(cart);
             transaction.commit();
             return cart;
         } catch (RuntimeException e) {
-            if (transaction != null) {
+            if (transaction != null && transaction.isActive()) {
                 transaction.rollback();
             }
-            throw new RuntimeException(e);
-        } finally {
-            session.close();
+            throw new RuntimeException();
         }
     }
-
-
 
     @Override
     public Cart getById(int cartId) {

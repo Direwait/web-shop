@@ -3,9 +3,9 @@
 package org.example.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotEmpty;
 import lombok.*;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
+import org.hibernate.validator.constraints.NotEmpty;
 
 import java.io.Serializable;
 import java.sql.Date;
@@ -45,7 +45,8 @@ public class Transaction implements Serializable {
     @NotEmpty(message = "transactionPoints cannot be empty")
     private int transactionPoints;
 
-    @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "order_id", referencedColumnName = "order_id")
-    private List<Order> orders;
+    @ManyToOne
+    @JoinColumn(name = "order_id", nullable = false, insertable = false, updatable = false)
+    private Order order; // Связь с заказом
+
 }

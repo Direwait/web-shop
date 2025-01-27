@@ -12,12 +12,16 @@
         <th>Client ID</th>
         <th>Actions</th>
     </tr>
-    <tr th:each="cart : ${listUser}">
-        <td th:text="${cart.cartId}"></td>
-        <td th:text="${cart.clientId}"></td>
+    <tr th:each="category : ${listUser}">
+        <td th:text="${category.categoryId}"></td>
+        <td th:text="${category.name}"></td>
         <td>
-            <a href="openEditForm(${cart.cartId}, ${cart.clientId})">Edit</a>
-            <a onclick="deleteRow(${cart.cartId})">Delete</a>
+            <form th:action="@{/category/edit/{id}(id=${category.categoryId})}" th:method="GET">
+                <input type="submit" value="Edit">
+            </form>
+            <form th:method="POST" th:action="@{/category/delete/{id}(id=${category.categoryId})}">
+                <input type="submit" value="Delete">
+            </form>
         </td>
     </tr>
 </table>

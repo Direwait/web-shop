@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,16 +7,14 @@
 </head>
 <body>
 <h1>Редактировать заказ</h1>
-<form action="/orders/edit/${orderId}" method="POST">
+<form th:action="@{/order/edit/{id}(id=${order.orderId})}" method="POST" th:object="${order}">
     <input type="hidden" name="_method" value="PUT">
 
     <label for="clientId">Client Id:</label>
-    <input type="number" id="clientId" name="clientId" value="${clientId}" required>
-    <br>
+    <input type="number" id="clientId" name="clientId" th:field="*{clientId}" required>
+    <div th:if="${#fields.hasErrors('clientId')}" th:errors="*{clientId}">Name</div>
 
     <button type="submit">Сохранить изменения</button>
 </form>
-
-<a href="/orders">Назад к списку заказов</a>
 </body>
 </html>

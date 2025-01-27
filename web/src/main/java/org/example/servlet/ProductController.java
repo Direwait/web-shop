@@ -1,14 +1,15 @@
 package org.example.servlet;
 
-import jakarta.validation.Valid;
 import org.example.model.Client;
 import org.example.model.Product;
 import org.example.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -18,42 +19,51 @@ public class ProductController {
     @Autowired
     private ProductService productService;
 
-    @RequestMapping("/readProduct")
+    @RequestMapping("/read")
     public String displayList(Model model) {
         refreshList(model);
-        return "product/product-list"; // Имя JSP без расширения
+        return "product/product-list";
     }
+
     private void refreshList(Model model) {
         List<Product> list = productService.getProductDAOImpl().getAll();
         model.addAttribute("listUser", list);
     }
-    @GetMapping("/readClient/create")
-    public String create(@Valid @ModelAttribute("product") Product product) throws SQLException {
+
+    @PostMapping("/create")
+    public String create(@Valid @ModelAttribute("product") Product product, BindingResult bindingResult) throws SQLException {
+        if(bindingResult.hasFieldErrors()) {
+            return "product/create";
+        }
         productService.getProductDAOImpl().create(product);
         return "product/product-list";
     }
-    @PostMapping
+
+    @GetMapping("/create")
     public String createProduct(Model model){
-        model.addAttribute("client", new Client());
+        model.addAttribute("client", new Product());
         return "product/create";
     }
 
-    @PostMapping("/readProduct/edit/{id}")
-    public String update(@Valid @ModelAttribute("product") Product product, @PathVariable("id") int id) {
+    @PostMapping("/edit/{id}")
+    public String update(@Valid @ModelAttribute("product") Product product, BindingResult bindingResult, @PathVariable("id") int id) {
+        if(bindingResult.hasFieldErrors()) {
+            return "product/edit";
+        }
         productService.getProductDAOImpl().update(product,id);
-        return "product/product-list";
+        return "redirect:/product/read";
     }
 
-    @GetMapping("/readProduct/edit/{id}")
-    public String editCart(@PathVariable("id") int id, Model model) {
+    @GetMapping("/edit/{id}")
+    public String editProduct(@PathVariable("id") int id, Model model) {
         Product product = productService.getProductDAOImpl().getById(id);
         model.addAttribute("product", product);
         return "product/edit";
     }
 
-    @PostMapping("readProduct/delete/{id}")
-    public String deleteCart(@PathVariable("id") int id) {
+    @PostMapping("/delete/{id}")
+    public String deleteProduct(@PathVariable("id") int id) {
         productService.getProductDAOImpl().delete(id);
-        return "product/product-list";
+        return "redirect:/product/read";
     }
 }

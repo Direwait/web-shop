@@ -2,14 +2,16 @@ package org.example.model;
 
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.Positive;
+
 import lombok.*;
 
 import java.io.Serializable;
 import java.sql.Date;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
+import org.hibernate.validator.constraints.NotEmpty;
+
+import javax.validation.constraints.Positive;
 
 @Cacheable
 @Cache(usage = CacheConcurrencyStrategy.READ_ONLY)

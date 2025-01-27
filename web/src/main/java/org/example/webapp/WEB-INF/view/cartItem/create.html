@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,22 +7,21 @@
 </head>
 <body>
 <h1>Создать элемент корзины</h1>
-<form action="/cart-items/create" method="POST">
+<form th:action="create" method="POST" modelAttribute="cartItem" th:object="${cartItem}">
     <label for="cartId">Cart ID:</label>
     <input type="number" id="cartId" name="cartId" required>
-    <br>
+    <div th:if="${#fields.hasErrors('orderId')}" th:errors="*{cartId}">Name</div>
 
     <label for="productId">Product ID:</label>
     <input type="number" id="productId" name="productId" required>
-    <br>
+    <div th:if="${#fields.hasErrors('productId')}" th:errors="*{productId}">Name</div>
 
     <label for="cartItemQuantity">Количество:</label>
     <input type="number" id="cartItemQuantity" name="cartItemQuantity" required>
-    <br>
+    <div th:if="${#fields.hasErrors('orderId')}" th:errors="*{cartItemQuantity}">Name</div>
 
-    <button type="submit">Создать элемент корзины</button>
+    <button type="submit">Create cart item</button>
 </form>
 
-<a href="/cart-items">Назад к списку элементов корзины</a>
 </body>
 </html>

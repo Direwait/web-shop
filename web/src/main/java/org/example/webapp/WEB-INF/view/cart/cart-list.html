@@ -16,11 +16,11 @@
         <td th:text="${cart.cartId}"></td>
         <td th:text="${cart.clientId}"></td>
        <td>
-           <form th:method="POST" th:action="@{/carts/readCart/delete/{id}(id=${cart.cartId})}">
-               <input type="submit" value="Delete">
-           </form>
-           <form th:action="@{/carts/readCart/edit/{id}(id=${cart.cartId})}" th:method="GET">
+           <form th:action="@{/cart/edit/{id}(id=${cart.cartId})}" th:method="GET">
                <input type="submit" value="Update">
+           </form>
+           <form th:method="POST" th:action="@{/cart/delete/{id}(id=${cart.cartId})}">
+               <input type="submit" value="Delete">
            </form>
        </td>
     </tr>

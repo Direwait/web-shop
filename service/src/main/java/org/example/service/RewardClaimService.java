@@ -11,7 +11,4 @@ public class RewardClaimService {
     @Autowired
     private RewardClaimDAOImpl rewardClaimDAOImpl;
 
-    public void getALL(){
-        rewardClaimDAOImpl.getAll();
-    }
 }

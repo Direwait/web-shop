@@ -1,14 +1,14 @@
 package org.example.servlet;
 
-import jakarta.validation.Valid;
-import org.example.model.Client;
 import org.example.model.Transaction;
 import org.example.service.TransactionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -18,7 +18,7 @@ public class TransactionController {
     @Autowired
     private TransactionService transactionService;
 
-    @RequestMapping("/readTransaction")
+    @RequestMapping("/read")
     public String displayList(Model model) {
         refreshList(model);
         return "transaction/transaction-list";
@@ -27,32 +27,41 @@ public class TransactionController {
         List<Transaction> list = transactionService.getTransactionDAOImpl().getAll();
         model.addAttribute("listUser", list);
     }
-    @GetMapping("/readTransaction/create")
-    public String create(@Valid @ModelAttribute("transaction") Transaction transaction) throws SQLException {
+
+    @PostMapping("/create")
+    public String create(@Valid @ModelAttribute("transaction") Transaction transaction, BindingResult bindingResult) throws SQLException {
+        if(bindingResult.hasFieldErrors()) {
+            return "transaction/create";
+        }
         transactionService.getTransactionDAOImpl().create(transaction);
-        return "transaction/transaction-list";
+        return "redirect:read";
     }
-    @PostMapping
+
+    @GetMapping("/create")
     public String createTransaction(Model model){
         model.addAttribute("transaction", new Transaction());
         return "transaction/create";
     }
 
-    @PostMapping("/readTransaction/edit/{id}")
-    public String update(@Valid @ModelAttribute("transaction") Transaction transaction, @PathVariable("id") int id) {
+    @PostMapping("/edit/{id}")
+    public String update(@Valid @ModelAttribute("transaction") Transaction transaction, BindingResult bindingResult, @PathVariable("id") int id) {
+        if(bindingResult.hasFieldErrors()) {
+            return "transaction/edit";
+        }
         transactionService.getTransactionDAOImpl().update(transaction,id);
-        return "transaction/transaction-list";
+        return "redirect:/transaction/read";
     }
 
-    @GetMapping("/readTransaction/edit/{id}")
+    @GetMapping("/edit/{id}")
     public String editCart(@PathVariable("id") int id, Model model) {
         Transaction transaction = transactionService.getTransactionDAOImpl().getById(id);
         model.addAttribute("transaction", transaction);
         return "transaction/edit";
     }
-    @PostMapping("/readTransaction/delete/{id}")
+
+    @PostMapping("/delete/{id}")
     public String deleteCart(@PathVariable("id") int id) {
         transactionService.getTransactionDAOImpl().delete(id);
-        return "transaction/transaction-list";
+        return "redirect:/transaction/read";
     }
 }

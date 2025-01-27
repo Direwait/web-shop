@@ -12,19 +12,23 @@ import java.util.List;
 
 @Repository
 public class CategoryDAOImpl implements CategoryDAO {
+
     @Override
     public Category create(Category category) throws SQLException {
         Transaction transaction = null;
-        try(Session session= HibernateUtil.getSessionFactory().openSession()) {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        try {
             transaction = session.beginTransaction();
             session.persist(category);
             transaction.commit();
             return category;
         } catch (RuntimeException e) {
-            if (transaction != null) {
+            if (transaction != null && transaction.isActive()) {
                 transaction.rollback();
             }
-            throw new RuntimeException(e);
+            throw new RuntimeException("Error creating client", e);
+        }finally {
+            session.close();
         }
     }
 

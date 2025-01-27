@@ -1,24 +1,23 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Создать вознаграждение</title>
+    <title>Create reward</title>
 </head>
 <body>
-<h1>Создать вознаграждение</h1>
-<form action="/rewards/create" method="POST">
-    <label for="rewardDescription">Описание вознаграждения:</label>
+<h1>Create reward</h1>
+<form th:action="create" method="POST" modelAttribute="reward" th:object="${reward}">
+
+    <label for="rewardDescription">Description</label>
     <input type="text" id="rewardDescription" name="rewardDescription" required>
-    <br>
+    <div th:if="${#fields.hasErrors('rewardDescription')}" th:errors="*{rewardDescription}">Name</div>
 
-    <label for="rewardPointsRequired">Необходимые очки:</label>
+    <label for="rewardPointsRequired">Required points</label>
     <input type="number" id="rewardPointsRequired" name="rewardPointsRequired" required>
-    <br>
+    <div th:if="${#fields.hasErrors('rewardPointsRequired')}" th:errors="*{rewardPointsRequired}">Name</div>
 
-    <button type="submit">Создать вознаграждение</button>
+    <button type="submit">Create</button>
 </form>
-
-<a href="/rewards">Назад к списку вознаграждений</a>
 </body>
 </html>

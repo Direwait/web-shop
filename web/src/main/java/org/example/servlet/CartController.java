@@ -1,59 +1,67 @@
 package org.example.servlet;
 
-import jakarta.validation.Valid;
 import org.example.model.Cart;
 import org.example.service.CartService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.sql.SQLException;
 import java.util.List;
 
-@RequestMapping("/carts")
+@RequestMapping("/cart")
 @Controller
 public class CartController {
     @Autowired
     private CartService cartService;
 
-    @RequestMapping("/readCart")
+    @GetMapping("/read")
     public String displayList(Model model) {
         refreshList(model);
-        return "cart/cart-list"; // Имя JSP без расширения
+        return "cart/cart-list";
     }
-
     private void refreshList(Model model) {
         List<Cart> carts = cartService.getCartDAOImpl().getAll();
         model.addAttribute("listUser", carts);
     }
 
-    @GetMapping("/readCart/create")
-    public String create(@Valid @ModelAttribute("cart") Cart cart) throws SQLException {
-        cartService.getCartDAOImpl().create(cart);
-        return "cart/cart-list";
-    }
-    @PostMapping
-    public String createCart(Model model){
+    @GetMapping("/create")
+    public String create(Model model){
         model.addAttribute("cart", new Cart());
         return "cart/create";
     }
 
-    @PostMapping("/readCart/edit/{id}")
-    public String update(@Valid @ModelAttribute("cart") Cart cart, @PathVariable("id") int id) {
-        cartService.getCartDAOImpl().update(cart,id);
-        return "cart/cart-list";
+    @PostMapping("/create")
+    public String createCart(@ModelAttribute("cart") Cart cart, BindingResult bindingResult) throws SQLException {
+        if(bindingResult.hasFieldErrors()) {
+            return "cart/create";
+        }
+        cartService.getCartDAOImpl().create(cart);
+        return "redirect:read";
     }
 
-    @GetMapping("/readCart/edit/{id}")
+    @PostMapping("/edit/{id}")
+    public String update(@Valid @ModelAttribute("cart") Cart cart, BindingResult bindingResult, @PathVariable("id") int id) {
+        if(bindingResult.hasFieldErrors()) {
+            return "cart/edit";
+        }
+        cartService.getCartDAOImpl().update(cart,id);
+        return "redirect:/cart/read";
+    }
+
+    @GetMapping("/edit/{id}")
     public String editCart(@PathVariable("id") int id, Model model) {
         Cart cart = cartService.getCartDAOImpl().getById(id);
         model.addAttribute("cart", cart);
         return "cart/edit";
     }
-    @PostMapping("readCart/delete/{id}")
+
+    @PostMapping("/delete/{id}")
     public String deleteCart(@PathVariable("id") int id) {
         cartService.getCartDAOImpl().delete(id);
-        return "cart/cart-list";
+        return "redirect:/cart/read";
     }
 }

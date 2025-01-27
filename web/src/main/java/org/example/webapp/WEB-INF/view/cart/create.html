@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Создать корзину</title>
+    <title>Create cart</title>
 </head>
 <body>
-<h1>Создать новую корзину</h1>
+<h1>Create cart</h1>
 
-<form method="post" th:action="@{/carts/readCart/create}">
-    <label for="clientId">ID клиента:</label>
-    <input type="text" id="clientId" name="clientId" required/>
-    <button type="submit">Создать</button>
+<form method="POST" th:action="create" modelAttribute="cart" th:object="${cart}">
+    <label for="clientId">ID client:</label>
+    <input type="number" id="clientId" name="clientId"/>
+    <div th:if="${#fields.hasErrors('clientId')}" th:errors="*{clientId}">Name</div>
+    <br>
+
+     <button type="submit">create</button>
 </form>
-
-<a href="/carts/readCart">Назад к списку корзин</a>
-
 </body>
 </html>

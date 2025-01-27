@@ -1,32 +1,34 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Создать транзакцию</title>
+    <title>Create transaction</title>
 </head>
 <body>
 <h1>Создать транзакцию</h1>
-<form action="/transactions/create" method="POST">
+<form th:action="create" method="POST" th:object="${transaction}" modelAttribute="transaction">
     <label for="orderId">Order ID:</label>
     <input type="number" id="orderId" name="orderId" required>
+    <div th:if="${#fields.hasErrors('orderId')}" th:errors="*{orderId}">Name</div>
     <br>
 
-    <label for="transactionDate">Дата транзакции:</label>
+    <label for="transactionDate">Date:</label>
     <input type="date" id="transactionDate" name="transactionDate" required>
+    <div th:if="${#fields.hasErrors('transactionDate')}" th:errors="*{transactionDate}">Name</div>
     <br>
 
-    <label for="transactionAmount">Сумма транзакции:</label>
+    <label for="transactionAmount">Amount:</label>
     <input type="number" id="transactionAmount" name="transactionAmount" required>
+    <div th:if="${#fields.hasErrors('transactionAmount')}" th:errors="*{transactionAmount}">Name</div>
     <br>
 
-    <label for="transactionPoints">Очки транзакции:</label>
+    <label for="transactionPoints">Points:</label>
     <input type="number" id="transactionPoints" name="transactionPoints" required>
+    <div th:if="${#fields.hasErrors('transactionPoints')}" th:errors="*{transactionPoints}">Name</div>
     <br>
 
-    <button type="submit">Создать транзакцию</button>
+    <button type="submit">Create</button>
 </form>
-
-<a href="/transactions">Назад к списку транзакций</a>
 </body>
 </html>

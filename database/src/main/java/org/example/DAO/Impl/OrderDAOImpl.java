@@ -16,9 +16,10 @@ public class OrderDAOImpl implements OrderDAO {
     @Override
     public Order create(Order order) throws SQLException {
         Transaction transaction = null;
-        try(Session session= HibernateUtil.getSessionFactory().openSession()) {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        try {
             transaction = session.beginTransaction();
-            session.persist(order);
+            session.save(order);
             transaction.commit();
             return order;
         } catch (RuntimeException e) {
@@ -26,6 +27,8 @@ public class OrderDAOImpl implements OrderDAO {
                 transaction.rollback();
             }
             throw new RuntimeException(e);
+        } finally {
+            session.close();
         }
     }
 
@@ -71,7 +74,7 @@ public class OrderDAOImpl implements OrderDAO {
             transaction = session.beginTransaction();
             Order order = session.get(Order.class, orderId);
             if (order != null) {
-                session.delete(order);
+                session.remove(order);
             }
             transaction.commit();
             return order;

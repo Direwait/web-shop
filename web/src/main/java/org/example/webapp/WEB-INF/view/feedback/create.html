@@ -1,32 +1,31 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Создать отзыв</title>
+    <title>Create feedback</title>
 </head>
 <body>
-<h1>Создать отзыв</h1>
-<form action="/feedback/create" method="POST">
-    <label for="clientId">Client Id:</label>
-    <input type="number" id="clientId" name="clientId" required>
-    <br>
+<h1>Create feedback</h1>
+<form method="POST" th:action="create" modelAttribute="feedback" th:object="${feedback}">
 
-    <label for="feedbackComment">Комментарий отзыва:</label>
-    <textarea id="feedbackComment" name="feedbackComment" required></textarea>
-    <br>
+    <label for="clientId">Client id:</label>
+    <input type="number" min="1" id="clientId" name="clientId" required/>
+    <div th:if="${#fields.hasErrors('clientId')}" th:errors="*{clientId}">Name</div>
 
-    <label for="feedbackDate">Дата отзыва:</label>
-    <input type="date" id="feedbackDate" name="feedbackDate" required>
-    <br>
+    <label for="feedbackComment">Comment:</label>
+    <input type="text" id="feedbackComment" name="feedbackComment" required/>
+    <div th:if="${#fields.hasErrors('feedbackComment')}" th:errors="*{feedbackComment}">Name</div>
 
-    <label for="feedbackRating">Рейтинг отзыва:</label>
-    <input type="number" id="feedbackRating" name="feedbackRating" required min="1" max="5">
-    <br>
+    <label for="feedbackDate">Date:</label>
+    <input type="date" id="feedbackDate" name="feedbackDate" required/>
+    <div th:if="${#fields.hasErrors('feedbackDate')}" th:errors="*{feedbackDate}">Name</div>
 
-    <button type="submit">Создать отзыв</button>
+    <label for="feedbackRating">Rate:</label>
+    <input type="number" min="1" max="5" id="feedbackRating" name="feedbackRating"  required/>
+    <div th:if="${#fields.hasErrors('feedbackRating')}" th:errors="*{feedbackRating}">Name</div>
+
+    <button type="submit">Create</button>
 </form>
-
-<a href="/feedback">Назад к списку отзывов</a>
 </body>
 </html>

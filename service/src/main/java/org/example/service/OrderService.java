@@ -12,7 +12,4 @@ public class OrderService {
     @Autowired
     private OrderDAOImpl orderDAOImpl;
 
-    public void getALL(){
-        orderDAOImpl.getAll();
-    }
 }

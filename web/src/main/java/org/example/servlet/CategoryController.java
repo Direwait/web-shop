@@ -1,15 +1,15 @@
 package org.example.servlet;
 
-import jakarta.validation.Valid;
-import org.example.model.CartItem;
+
 import org.example.model.Category;
-import org.example.model.Client;
 import org.example.service.CategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -19,10 +19,10 @@ public class CategoryController {
     @Autowired
     private CategoryService categoryService;
 
-    @RequestMapping("/readCategory")
+    @RequestMapping("/read")
     public String displayList(Model model) {
         refreshList(model);
-        return "category/category-list"; // Имя JSP без расширения
+        return "category/category-list";
     }
 
     private void refreshList(Model model) {
@@ -30,33 +30,40 @@ public class CategoryController {
         model.addAttribute("listUser", list);
     }
 
-    @GetMapping("/readCategory/create")
-    public String create(@Valid @ModelAttribute("category") Category category) throws SQLException {
+    @PostMapping("/create")
+    public String create(@Valid @ModelAttribute("category") Category category, BindingResult bindingResult) throws SQLException {
+        if(bindingResult.hasFieldErrors()) {
+            return "category/create";
+        }
         categoryService.getCategoryDAOImpl().create(category);
-        return "category/category-list";
+        return "redirect:read";
     }
 
-    @PostMapping
+    @GetMapping("/create")
     public String createClient(Model model){
-        model.addAttribute("client", new Client());
+        model.addAttribute("category", new Category());
         return "category/create";
     }
 
-    @PostMapping("/readCategory/edit/{id}")
-    public String update(@Valid @ModelAttribute("cart") Category category, @PathVariable("id") int id) {
+    @PostMapping("/edit/{id}")
+    public String update(@Valid @ModelAttribute("category") Category category, BindingResult bindingResult, @PathVariable("id") int id) {
+        if(bindingResult.hasFieldErrors()) {
+            return "category/edit";
+        }
         categoryService.getCategoryDAOImpl().update(category,id);
-        return "category/category-list";
+        return "redirect:/category/read";
     }
 
-    @GetMapping("/readCategory/edit/{id}")
+    @GetMapping("/edit/{id}")
     public String editCart(@PathVariable("id") int id, Model model) {
         Category category = categoryService.getCategoryDAOImpl().getById(id);
         model.addAttribute("category", category);
         return "category/edit";
     }
-    @PostMapping("readCart/delete/{id}")
+
+    @PostMapping("/delete/{id}")
     public String deleteCart(@PathVariable("id") int id) {
         categoryService.getCategoryDAOImpl().delete(id);
-        return "category/category-list";
+        return "redirect:/category/read";
     }
 }

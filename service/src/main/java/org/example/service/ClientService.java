@@ -11,7 +11,4 @@ public class ClientService {
     @Autowired
     private ClientDAOImpl clientDAOImpl;
 
-    public void getALL(){
-        clientDAOImpl.getAll();
-    }
 }

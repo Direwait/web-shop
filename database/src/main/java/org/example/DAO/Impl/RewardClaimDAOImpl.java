@@ -1,6 +1,7 @@
 
 package org.example.DAO.Impl;
 
+import jakarta.transaction.Transactional;
 import org.example.DAO.RewardClaimDAO;
 import org.example.model.RewardClaim;
 import org.example.util.HibernateUtil;
@@ -18,7 +19,7 @@ public class RewardClaimDAOImpl implements RewardClaimDAO {
         Transaction transaction = null;
         try(Session session= HibernateUtil.getSessionFactory().openSession()) {
             transaction = session.beginTransaction();
-            session.persist(rewardClaim);
+            session.save(rewardClaim);
             transaction.commit();
             return rewardClaim;
         } catch (RuntimeException e) {
@@ -71,7 +72,7 @@ public class RewardClaimDAOImpl implements RewardClaimDAO {
             transaction = session.beginTransaction();
             RewardClaim rewardClaim = session.get(RewardClaim.class, rewardClaimId);
             if (rewardClaim != null) {
-                session.delete(rewardClaim);
+                session.remove(rewardClaim);
             }
             transaction.commit();
             return rewardClaim;

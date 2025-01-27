@@ -2,22 +2,32 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Car list</title>
+    <title>Feedback list</title>
 </head>
 <body>
-<h1>Cart list</h1>
+<h1>Feedback list</h1>
 <table border="1">
     <tr>
-        <th>Cart ID</th>
+        <th>Feedback ID</th>
         <th>Client ID</th>
-        <th>Actions</th>
+        <th>Comment</th>
+        <th>Date</th>
+        <th>Rate</th>
+        <td>Action</td>
     </tr>
-    <tr th:each="cart : ${listUser}">
-        <td th:text="${cart.cartId}"></td>
-        <td th:text="${cart.clientId}"></td>
+    <tr th:each="feedback : ${listUser}">
+        <td th:text="${feedback.feedbackId}"></td>
+        <td th:text="${feedback.clientId}"></td>
+        <td th:text="${feedback.feedbackComment}"></td>
+        <td th:text="${feedback.feedbackDate}"></td>
+        <td th:text="${feedback.feedbackRating}"></td>
         <td>
-            <a href="openEditForm(${cart.cartId}, ${cart.clientId})">Edit</a>
-            <a onclick="deleteRow(${cart.cartId})">Delete</a>
+            <form th:method="GET" th:action="@{/feedback/edit/{id}(id=${feedback.feedbackId})}">
+                <input type="submit" value="Edit">
+            </form>
+            <form th:method="POST" th:action="@{/feedback/delete/{id}(id=${feedback.feedbackId})}">
+                <input type="submit" value="Delete">
+            </form>
         </td>
     </tr>
 </table>

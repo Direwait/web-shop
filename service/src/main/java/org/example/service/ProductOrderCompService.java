@@ -10,9 +10,4 @@ import org.springframework.stereotype.Service;
 public class ProductOrderCompService {
     @Autowired
     private ProductOrderCompDAOImpl productOrderCompDAOImpl;
-
-    public void getALL(){
-        productOrderCompDAOImpl.getAll();
-    }
-
 }

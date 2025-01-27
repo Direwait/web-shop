@@ -8,16 +8,22 @@
 <h1>Cart list</h1>
 <table border="1">
     <tr>
-        <th>Cart ID</th>
-        <th>Client ID</th>
-        <th>Actions</th>
+        <th>Reward ID</th>
+        <th>Reward description</th>
+        <th>Reward points required</th>
+        <th>Action</th>
     </tr>
-    <tr th:each="cart : ${listUser}">
-        <td th:text="${cart.cartId}"></td>
-        <td th:text="${cart.clientId}"></td>
+    <tr th:each="reward : ${listUser}">
+        <td th:text="${reward.rewardId}"></td>
+        <td th:text="${reward.rewardDescription}"></td>
+        <td th:text="${reward.rewardPointsRequired}"></td>
         <td>
-            <a href="openEditForm(${cart.cartId}, ${cart.clientId})">Edit</a>
-            <a onclick="deleteRow(${cart.cartId})">Delete</a>
+            <form th:method="GET" th:action="@{/reward/edit/{id}(id=${reward.rewardId})}">
+                <input type="submit" value="Edit">
+            </form>
+            <form th:method="POST" th:action="@{/reward/delete/{id}(id=${reward.rewardId})}">
+                <input type="submit" value="Delete">
+            </form>
         </td>
     </tr>
 </table>

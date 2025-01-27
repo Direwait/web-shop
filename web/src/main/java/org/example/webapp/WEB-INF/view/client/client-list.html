@@ -2,10 +2,10 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Список клиентов</title>
+    <title>Client list</title>
 </head>
 <body>
-<h1>Список клиентов</h1>
+<h1>Client list</h1>
 <table border="1">
     <tr>
         <th>Client ID</th>
@@ -24,10 +24,10 @@
         <td th:text="${client.clientAddress}"></td>
         <td th:text="${client.clientPoints}"></td>
         <td>
-            <form th:method="POST" th:action="@{/clients/edit/{id}(id=${client.clientId})}">
-            <input type="submit" value="Edit">
+            <form th:method="GET" th:action="@{/client/edit/{id}(id=${client.clientId})}">
+            <input type="submit" value="Update">
             </form>
-            <form th:method="POST" th:action="@{/clients/readClient/delete/{id}(id=${client.clientId})}">
+            <form th:method="POST" th:action="@{/client/delete/{id}(id=${client.clientId})}">
                   <input type="submit" value="Delete">
             </form>
         </td>

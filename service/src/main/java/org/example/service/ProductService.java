@@ -11,8 +11,5 @@ public class ProductService {
     @Autowired
     private ProductDAOImpl productDAOImpl;
 
-    public void getALL(){
-        productDAOImpl.getAll();
-    }
 
 }

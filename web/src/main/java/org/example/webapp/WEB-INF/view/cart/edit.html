@@ -5,13 +5,15 @@
 </head>
 <body>
 <h1>Edit Cart</h1>
-<form th:action="@{/carts/readCart/edit/{id}(id=${cart.cartId})}" method="post" th:object="${cart}">
+<form th:action="@{/cart/edit/{id}(id=${cart.cartId})}" method="post" th:object="${cart}">
     <input type="hidden" name="_method" value="PATCH" /> <!-- Указываем метод PATCH -->
-    <input type="hidden" name="cartId" th:value="${cart.cartId}" />
+    <input type="hidden" name="cartId" th:field="${cart.cartId}" />
+
     <label for="clientId">Client ID:</label>
-    <input type="text" id="clientId" th:field="*{clientId}" /> <!-- Используем th:field -->
-    <button type="submit">Update</button>
-    <a href="/carts/readCart">Cancel</a>
+    <input type="text" id="clientId" th:field="*{clientId}" />
+    <div th:if="${#fields.hasErrors('clientId')}" th:errors="*{clientId}">Name</div>
+    <button type="submit">Edit</button>
+    <a href="/cart/readCart">Cancel</a>
 </form>
 </body>
 </html>

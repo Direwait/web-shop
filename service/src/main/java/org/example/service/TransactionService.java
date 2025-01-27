@@ -12,8 +12,4 @@ public class TransactionService {
     @Autowired
     private TransactionDAOImpl transactionDAOImpl;
 
-    public void getALL(){
-        transactionDAOImpl.getAll();
-    }
-
 }

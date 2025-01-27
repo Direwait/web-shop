@@ -1,34 +1,32 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Редактировать отзыв</title>
+    <title>Edit feedback</title>
 </head>
 <body>
-<h1>Редактировать отзыв</h1>
-<form action="/feedback/edit/${feedbackId}" method="POST">
-    <input type="hidden" name="_method" value="PUT">
+<h1>Edit feedback</h1>
+<form th:action="@{/feedback/edit/{id}(id=${feedback.feedbackId})}" method="POST" th:object="${feedback}">
+ <input type="hidden" name="_method" value="PATCH" /> <!-- Указываем метод PATCH -->
 
     <label for="clientId">Client Id:</label>
-    <input type="number" id="clientId" name="clientId" value="${clientId}" required>
-    <br>
+    <input type="number" id="clientId" name="clientId" th:field="*{clientId}" required>
+    <div th:if="${#fields.hasErrors('clientId')}" th:errors="*{clientId}">Name</div>
 
-    <label for="feedbackComment">Комментарий отзыва:</label>
-    <textarea id="feedbackComment" name="feedbackComment" required>${feedbackComment}</textarea>
-    <br>
+    <label for="feedbackComment">Comment:</label>
+    <textarea id="feedbackComment" name="feedbackComment" th:field="*{feedbackComment}" required> </textarea>
+    <div th:if="${#fields.hasErrors('feedbackComment')}" th:errors="*{feedbackComment}">Name</div>
 
-    <label for="feedbackDate">Дата отзыва:</label>
-    <input type="date" id="feedbackDate" name="feedbackDate" value="${feedbackDate}" required>
-    <br>
+    <label for="feedbackDate">Date:</label>
+    <input type="date" id="feedbackDate" name="feedbackDate" th:field="*{feedbackDate}" required>
+    <div th:if="${#fields.hasErrors('feedbackDate')}" th:errors="*{feedbackDate}">Name</div>
 
-    <label for="feedbackRating">Рейтинг отзыва:</label>
-    <input type="number" id="feedbackRating" name="feedbackRating" value="${feedbackRating}" required min="1" max="5">
-    <br>
+    <label for="feedbackRating">Rate:</label>
+    <input type="number" id="feedbackRating" name="feedbackRating" th:field="*{feedbackRating}" required min="1" max="5">
+    <div th:if="${#fields.hasErrors('feedbackRating')}" th:errors="*{feedbackRating}">Name</div>
 
-    <button type="submit">Сохранить изменения</button>
+    <button type="submit">edit</button>
 </form>
-
-<a href="/feedback">Назад к списку отзывов</a>
 </body>
 </html>

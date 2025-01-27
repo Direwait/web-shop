@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reward claim</title>
+</head>
+<body>
+<h1>Reward claim</h1>
+<form th:action="@{/rewardClaim/edit/{id}(id=${rewardClaim.rewardClaimId})}" method="post" th:object="${rewardClaim}">
+    <input type="hidden" name="_method" value="PUT">
+
+    <label for="clientId">Client ID:</label>
+    <input type="number" id="clientId" name="clientId" th:field="*{clientId}" required>
+    <div th:if="${#fields.hasErrors('clientId')}" th:errors="*{clientId}">Name</div>
+    <br>
+
+    <label for="rewardId">Reward ID:</label>
+    <input type="number" id="rewardId" name="rewardId" th:field="*{rewardId}" required>
+    <div th:if="${#fields.hasErrors('rewardId')}" th:errors="*{rewardId}">Name</div>
+    <br>
+
+    <label for="rewardClaimDate">Date of reward claim</label>
+    <input type="date" id="rewardClaimDate" name="rewardClaimDate" th:field="*{rewardClaimDate}" required>
+    <div th:if="${#fields.hasErrors('rewardClaimDate')}" th:errors="*{rewardClaimDate}">Name</div>
+    <br>
+
+    <button type="submit">Edit</button>
+</form>
+</body>
+</html>

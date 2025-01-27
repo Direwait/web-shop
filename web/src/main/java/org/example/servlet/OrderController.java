@@ -1,12 +1,14 @@
 package org.example.servlet;
 
-import jakarta.validation.Valid;
 import org.example.model.Order;
 import org.example.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -16,7 +18,7 @@ public class OrderController {
     @Autowired
     private OrderService orderService;
 
-    @RequestMapping("/readOrder")
+    @RequestMapping("/read")
     public String displayList(Model model) {
         refreshList(model);
         return "order/order-list"; // Имя JSP без расширения
@@ -27,34 +29,41 @@ public class OrderController {
         model.addAttribute("listUser", list);
     }
 
-    @GetMapping("/readOrder/create")
-    public String create(@Valid @ModelAttribute("order") Order order) throws SQLException {
+    @PostMapping("/create")
+    public String create(@Valid @ModelAttribute("order") Order order, BindingResult bindingResult) throws SQLException {
+        if(bindingResult.hasFieldErrors()) {
+            return "order/create";
+        }
         orderService.getOrderDAOImpl().create(order);
-        return "order/order-list";
+        return "redirect:read";
     }
 
-    @PostMapping
+    @GetMapping("/create")
     public String createClient(Model model){
-        model.addAttribute("order", new Order());
+        Order order = new Order();
+        model.addAttribute("order", order);
         return "order/create";
     }
 
-    @PostMapping("/readOrder/edit/{id}")
-    public String update(@Valid @ModelAttribute("order") Order order, @PathVariable("id") int id) {
+    @PostMapping("/edit/{id}")
+    public String update(@Valid @ModelAttribute("order") Order order, BindingResult bindingResult, @PathVariable("id") int id) {
+        if(bindingResult.hasFieldErrors()) {
+            return "order/edit";
+        }
         orderService.getOrderDAOImpl().update(order,id);
-        return "order/order-list";
+        return "redirect:/order/read";
     }
 
-    @GetMapping("/readOrder/edit/{id}")
+    @GetMapping("/edit/{id}")
     public String editCart(@PathVariable("id") int id, Model model) {
         Order order = orderService.getOrderDAOImpl().getById(id);
         model.addAttribute("order", order);
         return "order/edit";
     }
 
-    @PostMapping("readOrder/delete/{id}")
+    @PostMapping("/delete/{id}")
     public String deleteCart(@PathVariable("id") int id) {
         orderService.getOrderDAOImpl().delete(id);
-        return "order/order-list";
+        return "redirect:/order/read";
     }
 }

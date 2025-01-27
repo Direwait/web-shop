@@ -11,7 +11,4 @@ public class CartItemService {
     @Autowired
     private CartItemDAOImpl cartItemDAOImpl;
 
-    public void getALL(){
-        cartItemDAOImpl.getAll();
-    }
 }

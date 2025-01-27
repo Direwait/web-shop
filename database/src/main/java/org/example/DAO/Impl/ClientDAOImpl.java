@@ -2,6 +2,7 @@
 package org.example.DAO.Impl;
 
 import org.example.DAO.ClientDAO;
+import org.example.model.Cart;
 import org.example.model.Client;
 import org.example.util.HibernateUtil;
 import org.hibernate.Session;
@@ -17,7 +18,8 @@ public class ClientDAOImpl implements ClientDAO {
     @Override
     public Client create(Client client) throws SQLException {
         Transaction transaction = null;
-        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        try {
             transaction = session.beginTransaction();
             session.persist(client);
             transaction.commit();
@@ -27,6 +29,8 @@ public class ClientDAOImpl implements ClientDAO {
                 transaction.rollback();
             }
             throw new RuntimeException("Error creating client", e);
+        } finally {
+            session.close();
         }
     }
 
@@ -65,6 +69,7 @@ public class ClientDAOImpl implements ClientDAO {
             throw new RuntimeException(e);
         }
     }
+
 
     @Override
     public Client delete(int clientId) {

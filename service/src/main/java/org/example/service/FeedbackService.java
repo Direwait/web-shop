@@ -13,7 +13,4 @@ public class FeedbackService {
     @Autowired
     private FeedbackDAOImpl feedbackDAOImpl;
 
-    public void getALL(){
-        feedbackDAOImpl.getAll();
-    }
 }

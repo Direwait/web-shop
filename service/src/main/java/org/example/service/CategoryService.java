@@ -12,7 +12,4 @@ public class CategoryService {
     private CategoryDAOImpl categoryDAOImpl;
 
 
-    public void getALL(){
-        categoryDAOImpl.getAll();
-    }
 }

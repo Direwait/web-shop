@@ -1,20 +1,22 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Создать категорию</title>
+    <title>Create category</title>
 </head>
 <body>
-<h1>Создать категорию</h1>
-<form action="/category/create" method="POST">
-    <label for="name">Название категории:</label>
-    <input type="text" id="name" name="name" required>
+<h1>Create category</h1>
+
+<form method="POST" th:action="create" modelAttribute="category" th:object="${category}">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required/>
+    <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Name</div>
     <br>
 
-    <button type="submit">Создать категорию</button>
+    <button type="submit">Create</button>
 </form>
 
-<a href="/categories">Назад к списку категорий</a>
 </body>
 </html>
+

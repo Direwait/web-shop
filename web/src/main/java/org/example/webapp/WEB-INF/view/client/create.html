@@ -3,35 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Создать клиента</title>
+    <title>Create client</title>
 </head>
 <body>
-<h1>Создать нового клиента</h1>
+<h1>Create client</h1>
 
-<form method="post" th:action="@{/clients/create}">
-    <label for="clientFirstName">Имя:</label>
-    <input type="text" id="clientFirstName" name="clientFirstName" required/>
+<form th:method="POST" th:action="create" modelAttribute="client" th:object="${client}">
 
-    <label for="clientLastName">Фамилия:</label>
-    <input type="text" id="clientLastName" name="clientLastName" required/>
+    <label for="clientFirstName">Name:</label>
+    <input type="text" id="clientFirstName" name="clientFirstName" th:field="*{clientFirstName}"/>
+    <div th:if="${#fields.hasErrors('clientFirstName')}" th:errors="*{clientFirstName}">Name</div>
+    <br>
+
+    <label for="clientLastName">Surname:</label>
+    <input type="text" id="clientLastName" name="clientLastName"/>
+    <div th:if="${#fields.hasErrors('clientLastName')}" th:errors="*{clientLastName}">Name</div>
+    <br>
+
 
     <label for="clientMail">Email:</label>
-    <input type="email" id="clientMail" name="clientMail" required/>
+    <input type="email" id="clientMail" name="clientMail"/>
+    <div th:if="${#fields.hasErrors('clientMail')}" th:errors="*{clientMail}">Name</div>
+    <br>
 
-    <label for="clientPassword">Пароль:</label>
-    <input type="password" id="clientPassword" name="clientPassword" required/>
+    <label for="clientPassword">Password:</label>
+    <input type="password" id="clientPassword" name="clientPassword"/>
+    <div th:if="${#fields.hasErrors('clientPassword')}" th:errors="*{clientPassword}">Name</div>
+    <br>
 
-    <label for="clientAddress">Адрес:</label>
-    <input type="text" id="clientAddress" name="clientAddress" required/>
+    <label for="clientAddress">Address:</label>
+    <input type="text" id="clientAddress" name="clientAddress"/>
+    <div th:if="${#fields.hasErrors('clientAddress')}" th:errors="*{clientAddress}">Name</div>
+    <br>
 
-    <label for="clientPoints">Баллы:</label>
-    <input type="number" id="clientPoints" name="clientPoints" required/>
+    <label for="clientPoints">Points:</label>
+    <input type="number" id="clientPoints" name="clientPoints" />
+    <div th:if="${#fields.hasErrors('clientPoints')}" th:errors="*{clientPoints}">Name</div>
+    <br>
 
-    <button type="submit">Создать</button>
+    <button type="submit">Create</button>
 </form>
-
-<a href="/clients">Назад к списку клиентов</a>
 
 </body>
 </html>
-

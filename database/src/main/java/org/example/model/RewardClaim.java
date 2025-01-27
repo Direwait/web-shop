@@ -6,7 +6,6 @@
 package org.example.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotEmpty;
 import lombok.*;
 
 import java.io.Serializable;
@@ -15,6 +14,7 @@ import java.util.List;
 
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
+import org.hibernate.validator.constraints.NotEmpty;
 
 @Cacheable
 @Cache(usage = CacheConcurrencyStrategy.READ_ONLY)
@@ -45,11 +45,11 @@ public class RewardClaim implements Serializable {
     @NotEmpty(message = "rewardClaimDate cannot be empty")
     private Date rewardClaimDate;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne(cascade = CascadeType.DETACH)
     @JoinColumn(name = "reward_id", referencedColumnName = "reward_id", insertable = false, updatable = false)
     private Reward reward;
 
-    @OneToMany(cascade = CascadeType.ALL)
+    @OneToMany(cascade = CascadeType.DETACH)
     @JoinColumn(name="client_id", referencedColumnName = "client_id", insertable = false, updatable = false)
     private List<Client> client;
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,24 +7,19 @@
 </head>
 <body>
 <h1>Редактировать элемент корзины</h1>
-<form action="/cart-items/edit/${cartItemId}" method="POST">
-    <input type="hidden" name="_method" value="PUT">
+<form th:object="${cartItem}" th:action="@{/cartItem/edit/{id}(id=${cartItem.cartItemId})}" method="POST">
+    <input type="hidden" name="_method" value="PATCH">
 
     <label for="cartId">Cart ID:</label>
-    <input type="number" id="cartId" name="cartId" value="${cartId}" required>
-    <br>
+    <input type="number" id="cartId" name="cartId" th:field="*{cartId}" required>
 
     <label for="productId">Product ID:</label>
-    <input type="number" id="productId" name="productId" value="${productId}" required>
-    <br>
+    <input type="number" id="productId" name="productId" th:field="*{productId}" required>
 
-    <label for="cartItemQuantity">Количество:</label>
-    <input type="number" id="cartItemQuantity" name="cartItemQuantity" value="${cartItemQuantity}" required>
-    <br>
+    <label for="cartItemQuantity">Quantity:</label>
+    <input type="number" id="cartItemQuantity" name="cartItemQuantity" th:field="*{cartItemQuantity}" required>
 
-    <button type="submit">Сохранить изменения</button>
+    <button type="submit">Edit</button>
 </form>
-
-<a href="/cart-items">Назад к списку элементов корзины</a>
 </body>
 </html>

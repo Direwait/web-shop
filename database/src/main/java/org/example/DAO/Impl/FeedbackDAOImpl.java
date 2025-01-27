@@ -1,6 +1,7 @@
 package org.example.DAO.Impl;
 
 import org.example.DAO.FeedbackDAO;
+import org.example.model.Client;
 import org.example.model.Feedback;
 import org.example.util.HibernateUtil;
 import org.hibernate.Session;
@@ -15,7 +16,7 @@ public class FeedbackDAOImpl implements FeedbackDAO {
     @Override
     public Feedback create(Feedback feedback) throws SQLException {
         Transaction transaction = null;
-        try(Session session= HibernateUtil.getSessionFactory().openSession()) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             transaction = session.beginTransaction();
             session.persist(feedback);
             transaction.commit();
@@ -52,7 +53,7 @@ public class FeedbackDAOImpl implements FeedbackDAO {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             transaction = session.beginTransaction();
             feedback.setFeedbackId(feedbackId);
-            session.merge(feedback);
+            session.update(feedback);
             transaction.commit();
             return feedback;
         } catch (Exception e) {
@@ -63,6 +64,7 @@ public class FeedbackDAOImpl implements FeedbackDAO {
         }
     }
 
+
     @Override
     public Feedback delete(int feedbackId) {
         Transaction transaction = null;
@@ -70,7 +72,7 @@ public class FeedbackDAOImpl implements FeedbackDAO {
             transaction = session.beginTransaction();
             Feedback feedback = session.get(Feedback.class, feedbackId);
             if (feedback != null) {
-                session.evict(feedback);
+                session.remove(feedback);
             }
             transaction.commit();
             return feedback;

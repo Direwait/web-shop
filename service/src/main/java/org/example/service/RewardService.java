@@ -11,8 +11,5 @@ public class RewardService {
     @Autowired
     private RewardDAOImpl rewardDAOImpl;
 
-    public void getALL(){
-        rewardDAOImpl.getAll();
-    }
 
 }

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create reward claim</title>
+</head>
+<body>
+<h1>Create reward claim</h1>
+<form th:action="create" method="POST" modelAttribute="rewardClaim" th:object="${rewardClaim}">
+
+    <label for="clientId">Client ID:</label>
+    <input type="number" id="clientId" name="clientId" required>
+    <div th:if="${#fields.hasErrors('clientId')}" th:errors="*{clientId}">Name</div>
+
+    <label for="rewardId">Reward ID:</label>
+    <input type="number" id="rewardId" name="rewardId" required>
+    <div th:if="${#fields.hasErrors('rewardId')}" th:errors="*{rewardId}">Name</div>
+
+    <label for="rewardClaimDate">Date:</label>
+    <input type="date" id="rewardClaimDate" name="rewardClaimDate" required>
+    <div th:if="${#fields.hasErrors('rewardPointsRequired')}" th:errors="*{rewardPointsRequired}">Name</div>
+
+    <button type="submit">Create</button>
+</form>
+</body>
+</html>

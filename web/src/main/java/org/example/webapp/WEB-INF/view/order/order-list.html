@@ -2,22 +2,26 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Car list</title>
+    <title>Order list</title>
 </head>
 <body>
-<h1>Cart list</h1>
+<h1>Order list</h1>
 <table border="1">
     <tr>
-        <th>Cart ID</th>
+        <th>Order ID</th>
         <th>Client ID</th>
         <th>Actions</th>
     </tr>
-    <tr th:each="cart : ${listUser}">
-        <td th:text="${cart.cartId}"></td>
-        <td th:text="${cart.clientId}"></td>
+    <tr th:each="order : ${listUser}">
+        <td th:text="${order.orderId}"></td>
+        <td th:text="${order.clientId}"></td>
         <td>
-            <a href="openEditForm(${cart.cartId}, ${cart.clientId})">Edit</a>
-            <a onclick="deleteRow(${cart.cartId})">Delete</a>
+            <form th:method="GET" th:action="@{/order/edit/{id}(id=${order.orderId})}">
+                <input type="submit" value="Edit">
+            </form>
+            <form th:method="POST" th:action="@{/order/delete/{id}(id=${order.orderId})}">
+                <input type="submit" value="Delete">
+            </form>
         </td>
     </tr>
 </table>

@@ -28,7 +28,7 @@
     <bean id="feedbackController" class="org.example.servlet.FeedbackController">
         <property name="feedbackService" ref="feedbackService"/>
     </bean>
-    <bean id="ProductController" class="org.example.servlet.ProductController">
+    <bean id="productController" class="org.example.servlet.ProductController">
         <property name="productService" ref="productService"/>
     </bean>
     <bean id="rewardClaimController" class="org.example.servlet.RewardClaimController">
