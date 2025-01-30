@@ -2,12 +2,10 @@ package org.example.model;
 
 import jakarta.persistence.*;
 
+import jakarta.validation.constraints.Positive;
 import lombok.*;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
-import org.hibernate.validator.constraints.NotEmpty;
-
-import javax.validation.constraints.Positive;
 import java.io.Serializable;
 import java.util.List;
 
@@ -29,7 +27,6 @@ public class Order implements Serializable {
     private int orderId;
 
     @Column(name = "client_id")
-    @NotEmpty(message = "Client Id client cannot be empty")
     @Positive(message = "Client Id must be a positive number")
     private int clientId;
 

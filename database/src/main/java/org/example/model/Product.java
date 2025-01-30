@@ -1,12 +1,12 @@
 package org.example.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Positive;
 import lombok.*;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 import org.hibernate.validator.constraints.NotEmpty;
 
-import javax.validation.constraints.Positive;
 import java.io.Serializable;
 
 @Cacheable
@@ -28,7 +28,6 @@ public class Product implements Serializable {
 
 
     @Column(name = "category_id")
-    @NotEmpty(message = "Category Id cannot be empty")
     @Positive(message = "Category Id must be a positive number")
     private int categoryId;
 
@@ -37,7 +36,7 @@ public class Product implements Serializable {
     private String productName;
 
     @Column(name = "product_price")
-    @NotEmpty(message = "Client Id client cannot be empty")
+    @Positive(message = "Price cannot be negative")
     private int productPrice;
 
     @Column(name = "product_img")

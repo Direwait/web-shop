@@ -3,15 +3,15 @@ package org.example.model;
 
 import jakarta.persistence.*;
 
+import jakarta.validation.constraints.Future;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Positive;
 import lombok.*;
 
 import java.io.Serializable;
 import java.sql.Date;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
-import org.hibernate.validator.constraints.NotEmpty;
-
-import javax.validation.constraints.Positive;
 
 @Cacheable
 @Cache(usage = CacheConcurrencyStrategy.READ_ONLY)
@@ -31,7 +31,6 @@ public class Feedback implements Serializable {
     private int feedbackId;
 
     @Column(name = "client_id")
-    @NotEmpty(message = "Client Id cannot be empty")
     @Positive(message = "Client Id must be a positive number")
     private int clientId;
 
@@ -40,10 +39,10 @@ public class Feedback implements Serializable {
     private String feedbackComment;
 
     @Column(name = "feedback_date")
-    @NotEmpty(message = "FeedbackDate cannot be empty")
+    @Future(message = "Date cannot be future")
     private Date feedbackDate;
 
     @Column(name = "feedback_rating")
-    @NotEmpty(message = "Client Id client cannot be empty")
+    @Positive(message = "Client Id client cannot be empty")
     private int feedbackRating;
 }

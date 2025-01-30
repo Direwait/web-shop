@@ -3,11 +3,11 @@
 package org.example.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Positive;
 import lombok.*;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 import org.hibernate.validator.constraints.NotEmpty;
-
 import java.io.Serializable;
 
 @Cacheable
@@ -32,6 +32,6 @@ public class Reward implements Serializable {
     private String rewardDescription;
 
     @Column(name = "reward_points_required")
-    @NotEmpty(message = "RewardPointsRequired cannot be empty")
+    @Positive(message = "RewardPointsRequired cannot be negative")
     private int RewardPointsRequired;
 }

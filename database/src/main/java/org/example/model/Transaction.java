@@ -9,7 +9,7 @@ import org.hibernate.validator.constraints.NotEmpty;
 
 import java.io.Serializable;
 import java.sql.Date;
-import java.util.List;
+
 
 
 @Cacheable
@@ -21,8 +21,6 @@ import java.util.List;
 @Builder
 @Data
 @Entity
-@Setter
-@Getter
 public class Transaction implements Serializable {
     @Id
     @Column(name = "transaction_id")

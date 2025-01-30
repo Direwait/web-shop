@@ -1,69 +1,40 @@
 package org.example.servlet;
 
-import org.example.model.Order;
+import org.example.DAO.dto.OrderDTO;
 import org.example.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
-import javax.validation.Valid;
-import java.sql.SQLException;
 import java.util.List;
 
-@RequestMapping("/order")
-@Controller
+@RequestMapping("/orders")
+@RestController
 public class OrderController {
     @Autowired
     private OrderService orderService;
 
-    @RequestMapping("/read")
-    public String displayList(Model model) {
-        refreshList(model);
-        return "order/order-list"; // Имя JSP без расширения
+    @GetMapping
+    public List<OrderDTO> getAll() {
+        return orderService.getAll();
     }
 
-    private void refreshList(Model model) {
-        List<Order> list = orderService.getOrderDAOImpl().getAll();
-        model.addAttribute("listUser", list);
+    @GetMapping("/{id}")
+    public OrderDTO getById(@PathVariable Integer id) {
+        return orderService.getById(id);
     }
 
-    @PostMapping("/create")
-    public String create(@Valid @ModelAttribute("order") Order order, BindingResult bindingResult) throws SQLException {
-        if(bindingResult.hasFieldErrors()) {
-            return "order/create";
-        }
-        orderService.getOrderDAOImpl().create(order);
-        return "redirect:read";
+    @PostMapping
+    public OrderDTO createOrder(@RequestBody OrderDTO cartDTO) {
+        return orderService.createDto(cartDTO);
     }
 
-    @GetMapping("/create")
-    public String createClient(Model model){
-        Order order = new Order();
-        model.addAttribute("order", order);
-        return "order/create";
+    @PutMapping("/{id}")
+    public OrderDTO updateOrder(@PathVariable Integer id, @RequestBody OrderDTO orderDTO) {
+        return orderService.updateDto(id, orderDTO);
     }
 
-    @PostMapping("/edit/{id}")
-    public String update(@Valid @ModelAttribute("order") Order order, BindingResult bindingResult, @PathVariable("id") int id) {
-        if(bindingResult.hasFieldErrors()) {
-            return "order/edit";
-        }
-        orderService.getOrderDAOImpl().update(order,id);
-        return "redirect:/order/read";
-    }
-
-    @GetMapping("/edit/{id}")
-    public String editCart(@PathVariable("id") int id, Model model) {
-        Order order = orderService.getOrderDAOImpl().getById(id);
-        model.addAttribute("order", order);
-        return "order/edit";
-    }
-
-    @PostMapping("/delete/{id}")
-    public String deleteCart(@PathVariable("id") int id) {
-        orderService.getOrderDAOImpl().delete(id);
-        return "redirect:/order/read";
+    @DeleteMapping("/{id}")
+    public void deleteOrder(@PathVariable Integer id) {
+        orderService.deleteById(id);
     }
 }

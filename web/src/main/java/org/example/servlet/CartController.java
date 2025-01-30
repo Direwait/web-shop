@@ -1,67 +1,43 @@
 package org.example.servlet;
 
-import org.example.model.Cart;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.example.DAO.dto.CartDTO;
 import org.example.service.CartService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
-import javax.validation.Valid;
-import java.sql.SQLException;
 import java.util.List;
 
-@RequestMapping("/cart")
-@Controller
+@RequestMapping("/carts")
+@RestController
 public class CartController {
     @Autowired
     private CartService cartService;
 
-    @GetMapping("/read")
-    public String displayList(Model model) {
-        refreshList(model);
-        return "cart/cart-list";
-    }
-    private void refreshList(Model model) {
-        List<Cart> carts = cartService.getCartDAOImpl().getAll();
-        model.addAttribute("listUser", carts);
+
+    @GetMapping
+    public List<CartDTO> getAll() {
+        return cartService.getAll();
     }
 
-    @GetMapping("/create")
-    public String create(Model model){
-        model.addAttribute("cart", new Cart());
-        return "cart/create";
+    @GetMapping("/{id}")
+    public CartDTO getById(@PathVariable Integer id) {
+        return cartService.getById(id);
     }
 
-    @PostMapping("/create")
-    public String createCart(@ModelAttribute("cart") Cart cart, BindingResult bindingResult) throws SQLException {
-        if(bindingResult.hasFieldErrors()) {
-            return "cart/create";
-        }
-        cartService.getCartDAOImpl().create(cart);
-        return "redirect:read";
+    @PostMapping
+    public CartDTO createCart(@RequestBody CartDTO cartDTO) {
+        return cartService.createDto(cartDTO);
     }
 
-    @PostMapping("/edit/{id}")
-    public String update(@Valid @ModelAttribute("cart") Cart cart, BindingResult bindingResult, @PathVariable("id") int id) {
-        if(bindingResult.hasFieldErrors()) {
-            return "cart/edit";
-        }
-        cartService.getCartDAOImpl().update(cart,id);
-        return "redirect:/cart/read";
+    @PutMapping("/{id}")
+    public CartDTO updateCart(@PathVariable Integer id, @RequestBody CartDTO cartDTO) {
+        return cartService.updateDto(id, cartDTO);
     }
 
-    @GetMapping("/edit/{id}")
-    public String editCart(@PathVariable("id") int id, Model model) {
-        Cart cart = cartService.getCartDAOImpl().getById(id);
-        model.addAttribute("cart", cart);
-        return "cart/edit";
-    }
-
-    @PostMapping("/delete/{id}")
-    public String deleteCart(@PathVariable("id") int id) {
-        cartService.getCartDAOImpl().delete(id);
-        return "redirect:/cart/read";
+    @DeleteMapping("/{id}")
+    public void deleteUser(@PathVariable Integer id) {
+        cartService.deleteById(id);
     }
 }

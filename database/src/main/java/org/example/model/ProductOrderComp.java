@@ -2,12 +2,10 @@
 package org.example.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Positive;
 import lombok.*;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
-import org.hibernate.validator.constraints.NotEmpty;
-
-import java.util.List;
 
 @Cacheable
 @Cache(usage = CacheConcurrencyStrategy.READ_ONLY)
@@ -23,15 +21,15 @@ import java.util.List;
 public class ProductOrderComp {
     @Id
     @Column(name = "product_id")
-    @NotEmpty(message = "productId cannot be empty")
+    @Positive(message = "productId cannot be empty")
     private int productId;
 
     @Column(name = "order_id")
-    @NotEmpty(message = "orderId cannot be empty")
+    @Positive(message = "orderId cannot be empty")
     private int orderId;
 
     @Column(name = "quantity")
-    @NotEmpty(message = "quantity cannot be empty")
+    @Positive(message = "quantity cannot be empty")
     private int quantity;
 
     @ManyToOne(cascade = CascadeType.ALL)
