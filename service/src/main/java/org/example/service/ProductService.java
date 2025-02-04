@@ -2,12 +2,7 @@ package org.example.service;
 
 import lombok.Getter;
 import org.example.DAO.Impl.ProductDAOImpl;
-import org.example.DAO.dto.CartItemDTO;
-import org.example.DAO.dto.ClientDTO;
 import org.example.DAO.dto.ProductDTO;
-import org.example.DAO.dto.ProductOrderCompDTO;
-import org.example.model.CartItem;
-import org.example.model.Client;
 import org.example.model.Product;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
@@ -26,16 +21,12 @@ public class ProductService {
     private ModelMapper modelMapper;
 
     private ProductDTO convertEntityToDto(Product entity){
-        ProductDTO objectDTO = ProductDTO.builder().build();
-        objectDTO = modelMapper.map(entity, ProductDTO.class);
-        return objectDTO;
+        return modelMapper.map(entity, ProductDTO.class);
     }
 
     private Product convertDtoToEntity(ProductDTO objectDTO) {
         modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
-        Product entity = Product.builder().build();
-        entity = modelMapper.map(objectDTO, Product.class);
-        return entity;
+        return modelMapper.map(objectDTO, Product.class);
     }
 
     public ProductDTO getById(Integer id) {

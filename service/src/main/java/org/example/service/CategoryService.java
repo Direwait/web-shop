@@ -2,9 +2,7 @@ package org.example.service;
 
 import lombok.Getter;
 import org.example.DAO.Impl.CategoryDAOImpl;
-import org.example.DAO.dto.CartItemDTO;
 import org.example.DAO.dto.CategoryDTO;
-import org.example.model.CartItem;
 import org.example.model.Category;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
@@ -23,16 +21,12 @@ public class CategoryService {
     private ModelMapper modelMapper;
 
     private CategoryDTO convertEntityToDto(Category entity){
-        CategoryDTO objectDTO = CategoryDTO.builder().build();
-        objectDTO = modelMapper.map(entity, CategoryDTO.class);
-        return objectDTO;
+        return modelMapper.map(entity, CategoryDTO.class);
     }
 
     private Category convertDtoToEntity(CategoryDTO objectDTO) {
         modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
-        Category entity = Category.builder().build();
-        entity = modelMapper.map(objectDTO, Category.class);
-        return entity;
+        return modelMapper.map(objectDTO, Category.class);
     }
 
     public CategoryDTO getById(Integer id) {
@@ -41,7 +35,9 @@ public class CategoryService {
     }
     public List<CategoryDTO> getAll() {
         List<Category> all = categoryDAOImpl.findAll();
-        return all.stream().map(this::convertEntityToDto).collect(Collectors.toList());
+        return all.stream()
+                .map(this::convertEntityToDto)
+                .collect(Collectors.toList());
     }
     public void deleteById(Integer id) {
         categoryDAOImpl.deleteById(id);

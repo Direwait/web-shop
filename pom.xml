@@ -2,7 +2,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>org.example</groupId>
-    <artifactId>task_10</artifactId>
+    <artifactId>task_11</artifactId>
     <packaging>pom</packaging>
 
     <modules>
@@ -10,7 +10,7 @@
         <module>service</module>
         <module>web</module>
     </modules>
-    <name>task_10 Maven Webapp</name>
+    <name>task_11 Maven Webapp</name>
     <url>https://maven.apache.org</url>
 
     <parent>
@@ -89,7 +89,7 @@
     </dependencies>
 
     <build>
-        <finalName>task_10</finalName>
+        <finalName>task_11</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

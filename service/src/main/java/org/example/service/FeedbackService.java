@@ -2,11 +2,7 @@ package org.example.service;
 
 import lombok.Getter;
 import org.example.DAO.Impl.FeedbackDAOImpl;
-import org.example.DAO.dto.CartItemDTO;
-import org.example.DAO.dto.ClientDTO;
 import org.example.DAO.dto.FeedbackDTO;
-import org.example.model.CartItem;
-import org.example.model.Client;
 import org.example.model.Feedback;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
@@ -26,16 +22,12 @@ public class FeedbackService {
     private ModelMapper modelMapper;
 
     private FeedbackDTO convertEntityToDto(Feedback entity){
-        FeedbackDTO objectDTO = FeedbackDTO.builder().build();
-        objectDTO = modelMapper.map(entity, FeedbackDTO.class);
-        return objectDTO;
+        return modelMapper.map(entity, FeedbackDTO.class);
     }
 
     private Feedback convertDtoToEntity(FeedbackDTO objectDTO) {
         modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
-        Feedback entity = Feedback.builder().build();
-        entity = modelMapper.map(objectDTO, Feedback.class);
-        return entity;
+        return modelMapper.map(objectDTO, Feedback.class);
     }
 
     public FeedbackDTO getById(Integer id) {
@@ -44,7 +36,9 @@ public class FeedbackService {
     }
     public List<FeedbackDTO> getAll() {
         List<Feedback> all = feedbackDAOImpl.findAll();
-        return all.stream().map(this::convertEntityToDto).collect(Collectors.toList());
+        return all.stream()
+                .map(this::convertEntityToDto)
+                .collect(Collectors.toList());
     }
     public void deleteById(Integer id) {
         feedbackDAOImpl.deleteById(id);

@@ -2,12 +2,7 @@ package org.example.service;
 
 import lombok.Getter;
 import org.example.DAO.Impl.RewardClaimDAOImpl;
-import org.example.DAO.dto.CartItemDTO;
-import org.example.DAO.dto.ProductDTO;
 import org.example.DAO.dto.RewardClaimDTO;
-import org.example.DAO.dto.RewardDTO;
-import org.example.model.CartItem;
-import org.example.model.Product;
 import org.example.model.RewardClaim;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
@@ -26,16 +21,12 @@ public class RewardClaimService {
     private ModelMapper modelMapper;
 
     private RewardClaimDTO convertEntityToDto(RewardClaim entity){
-        RewardClaimDTO objectDTO = RewardClaimDTO.builder().build();
-        objectDTO = modelMapper.map(entity, RewardClaimDTO.class);
-        return objectDTO;
+        return modelMapper.map(entity, RewardClaimDTO.class);
     }
 
     private RewardClaim convertDtoToEntity(RewardClaimDTO objectDTO) {
         modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
-        RewardClaim entity = RewardClaim.builder().build();
-        entity = modelMapper.map(objectDTO, RewardClaim.class);
-        return entity;
+        return modelMapper.map(objectDTO, RewardClaim.class);
     }
 
     public RewardClaimDTO getById(Integer id) {

@@ -2,9 +2,7 @@ package org.example.service;
 
 import lombok.Getter;
 import org.example.DAO.Impl.CartItemDAOImpl;
-import org.example.DAO.dto.CartDTO;
 import org.example.DAO.dto.CartItemDTO;
-import org.example.model.Cart;
 import org.example.model.CartItem;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
@@ -25,16 +23,12 @@ public class CartItemService {
 
     private CartItemDTO convertEntityToDto(CartItem entity) {
         modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
-        CartItemDTO objectDTO = CartItemDTO.builder().build();
-        objectDTO = modelMapper.map(entity, CartItemDTO.class);
-        return objectDTO;
+        return modelMapper.map(entity, CartItemDTO.class);
     }
 
     private CartItem convertDtoToEntity(CartItemDTO objectDTO) {
         modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
-        CartItem entity = CartItem.builder().build();
-        entity = modelMapper.map(objectDTO, CartItem.class);
-        return entity;
+        return modelMapper.map(objectDTO, CartItem.class);
     }
 
     public CartItemDTO getById(Integer id) {
@@ -43,7 +37,9 @@ public class CartItemService {
     }
     public List<CartItemDTO> getAll() {
         List<CartItem> all = cartItemDAOImpl.findAll();
-        return all.stream().map(this::convertEntityToDto).collect(Collectors.toList());
+        return all.stream()
+                .map(this::convertEntityToDto)
+                .collect(Collectors.toList());
     }
     public void deleteById(Integer id) {
         cartItemDAOImpl.deleteById(id);

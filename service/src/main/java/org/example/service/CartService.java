@@ -1,18 +1,16 @@
 package org.example.service;
 
+import jakarta.transaction.Transactional;
 import lombok.Getter;
 import org.example.DAO.Impl.CartDAOImpl;
 import org.example.DAO.dto.CartDTO;
-import org.example.DAO.dto.CartItemDTO;
 import org.example.model.Cart;
-import org.example.model.CartItem;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Getter
@@ -24,15 +22,12 @@ public class CartService {
     private ModelMapper modelMapper;
 
     private CartDTO convertEntityToDto(Cart entity){
-        CartDTO objectDTO = CartDTO.builder().build();
-        objectDTO = modelMapper.map(entity, CartDTO.class);
-        return objectDTO;
+        return modelMapper.map(entity, CartDTO.class);
     }
+
     private Cart convertDtoToEntity(CartDTO objectDTO) {
         modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
-        Cart entity = Cart.builder().build();
-        entity = modelMapper.map(objectDTO, Cart.class);
-        return entity;
+        return modelMapper.map(objectDTO, Cart.class);
     }
 
 
@@ -42,16 +37,22 @@ public class CartService {
     }
     public List<CartDTO> getAll() {
         List<Cart> carts = cartDAOImpl.findAll();
-        return carts.stream().map(this::convertEntityToDto).collect(Collectors.toList());
+        return carts.stream()
+                .map(this::convertEntityToDto)
+                .collect(Collectors.toList());
     }
+
+    @Transactional
     public void deleteById(Integer id) {
         cartDAOImpl.deleteById(id);
     }
+    @Transactional
     public CartDTO createDto(CartDTO cartDTO) {
         Cart cart = convertDtoToEntity(cartDTO);
         Cart savedCart = cartDAOImpl.save(cart);
         return convertEntityToDto(savedCart);
     }
+    @Transactional
     public CartDTO updateDto(Integer id, CartDTO cartDTO) {
         cartDAOImpl.findById(id).orElseThrow();
         Cart existingCart = convertDtoToEntity(cartDTO);
