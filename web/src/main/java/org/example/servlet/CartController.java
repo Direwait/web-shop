@@ -1,7 +1,5 @@
 package org.example.servlet;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.example.DAO.dto.CartDTO;
 import org.example.service.CartService;
 import org.springframework.beans.factory.annotation.Autowired;

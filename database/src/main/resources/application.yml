@@ -23,7 +23,7 @@ spring:
   resources:
     add-mappings: false
   thymeleaf:
-    prefix: classpath:/templates
+    prefix:
     suffix: .html
     encoding: UTF-8
     mode: HTML
