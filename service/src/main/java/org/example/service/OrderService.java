@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 
 @Getter
 @Service
-@Transactional
+
 public class OrderService {
     @Autowired
     private OrderDAOImpl orderDAOImpl;

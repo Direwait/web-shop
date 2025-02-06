@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 
 @Getter
 @Service
-@Transactional
+
 public class TransactionService {
     @Autowired
     private TransactionDAOImpl transactionDAOImpl;
