@@ -1,6 +1,7 @@
 package org.example.servlet;
 
 
+import jakarta.validation.Valid;
 import org.example.DAO.dto.FeedbackDTO;
 import org.example.service.FeedbackService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,12 +26,12 @@ public class FeedbackController {
     }
 
     @PostMapping
-    public FeedbackDTO createFeedback(@RequestBody FeedbackDTO cartDTO) {
+    public FeedbackDTO createFeedback(@Valid @RequestBody FeedbackDTO cartDTO) {
         return feedbackService.createDto(cartDTO);
     }
 
     @PutMapping("/{id}")
-    public FeedbackDTO updateFeedback(@PathVariable Integer id, @RequestBody FeedbackDTO feedbackDTO) {
+    public FeedbackDTO updateFeedback(@PathVariable Integer id, @Valid @RequestBody FeedbackDTO feedbackDTO) {
         return feedbackService.updateDto(id, feedbackDTO);
     }
 

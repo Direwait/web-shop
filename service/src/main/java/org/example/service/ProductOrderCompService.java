@@ -8,6 +8,7 @@ import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -37,19 +38,23 @@ public class ProductOrderCompService {
     public List<ProductOrderCompDTO> getAll() {
         var all = productOrderCompDAOImpl.findAll();
         return all.stream()
-                .map(this::convertEntityToDto).collect(Collectors.toList());
+                .map(this::convertEntityToDto)
+                .collect(Collectors.toList());
     }
 
+    @Transactional
     public void deleteById(Integer id) {
         productOrderCompDAOImpl.deleteById(id);
     }
 
+    @Transactional
     public ProductOrderCompDTO createDto(ProductOrderCompDTO productOrderCompDTO) {
         var productOrderComp = convertDtoToEntity(productOrderCompDTO);
         var save = productOrderCompDAOImpl.save(productOrderComp);
         return convertEntityToDto(save);
     }
 
+    @Transactional
     public ProductOrderCompDTO updateDto(Integer id, ProductOrderCompDTO productOrderCompDTO) {
         productOrderCompDAOImpl.findById(id).orElseThrow();
         var productOrderComp = convertDtoToEntity(productOrderCompDTO);

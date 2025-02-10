@@ -1,5 +1,6 @@
 package org.example.servlet;
 
+import jakarta.validation.Valid;
 import org.example.DAO.dto.ProductDTO;
 import org.example.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,12 +25,12 @@ public class ProductController {
     }
 
     @PostMapping
-    public ProductDTO createProduct(@RequestBody ProductDTO productDTO) {
+    public ProductDTO createProduct(@Valid @RequestBody ProductDTO productDTO) {
         return productService.createDto(productDTO);
     }
 
     @PutMapping("/{id}")
-    public ProductDTO updateProduct(@PathVariable Integer id, @RequestBody ProductDTO productDTO) {
+    public ProductDTO updateProduct(@PathVariable Integer id, @Valid @RequestBody ProductDTO productDTO) {
         return productService.updateDto(id, productDTO);
     }
 

@@ -3,9 +3,9 @@
 package org.example.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
-import org.hibernate.validator.constraints.NotEmpty;
 
 import java.io.Serializable;
 import java.sql.Date;
@@ -28,19 +28,19 @@ public class Transaction implements Serializable {
     private int transactionId;
 
     @Column(name = "order_id")
-    @NotEmpty(message = "orderId cannot be empty")
+    @NotBlank(message = "orderId cannot be empty")
     private int orderId;
 
     @Column(name = "transaction_date")
-    @NotEmpty(message = "transactionDate cannot be empty")
+    @NotBlank(message = "transactionDate cannot be empty")
     private Date transactionDate;
 
     @Column(name = "transaction_amount")
-    @NotEmpty(message = "transactionAmount cannot be empty")
+    @NotBlank(message = "transactionAmount cannot be empty")
     private int transactionAmount;
 
     @Column(name = "transaction_points")
-    @NotEmpty(message = "transactionPoints cannot be empty")
+    @NotBlank(message = "transactionPoints cannot be empty")
     private int transactionPoints;
 
     @ManyToOne

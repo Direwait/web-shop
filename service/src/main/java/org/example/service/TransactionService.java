@@ -1,6 +1,5 @@
 package org.example.service;
 
-import jakarta.transaction.Transactional;
 import lombok.Getter;
 import org.example.DAO.Impl.TransactionDAOImpl;
 import org.example.DAO.dto.TransactionDTO;
@@ -9,16 +8,17 @@ import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Getter
 @Service
-
 public class TransactionService {
     @Autowired
     private TransactionDAOImpl transactionDAOImpl;
+
     @Autowired
     private ModelMapper modelMapper;
 
@@ -37,7 +37,9 @@ public class TransactionService {
 
     public List<TransactionDTO> getAll() {
         List<Transaction> all = transactionDAOImpl.findAll();
-        return all.stream().map(this::convertEntityToDto).collect(Collectors.toList());
+        return all.stream()
+                .map(this::convertEntityToDto)
+                .collect(Collectors.toList());
     }
 
     @Transactional

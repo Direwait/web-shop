@@ -8,6 +8,7 @@ import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -39,9 +40,11 @@ public class CategoryService {
                 .map(this::convertEntityToDto)
                 .collect(Collectors.toList());
     }
+
     public void deleteById(Integer id) {
         categoryDAOImpl.deleteById(id);
     }
+
     public CategoryDTO createDto(CategoryDTO categoryDTO) {
         Category category = convertDtoToEntity(categoryDTO);
         Category save = categoryDAOImpl.save(category);

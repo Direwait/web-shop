@@ -1,5 +1,6 @@
 package org.example.servlet;
 
+import jakarta.validation.Valid;
 import org.example.DAO.dto.OrderDTO;
 import org.example.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,12 +25,12 @@ public class OrderController {
     }
 
     @PostMapping
-    public OrderDTO createOrder(@RequestBody OrderDTO cartDTO) {
+    public OrderDTO createOrder(@Valid @RequestBody OrderDTO cartDTO) {
         return orderService.createDto(cartDTO);
     }
 
     @PutMapping("/{id}")
-    public OrderDTO updateOrder(@PathVariable Integer id, @RequestBody OrderDTO orderDTO) {
+    public OrderDTO updateOrder(@PathVariable Integer id, @Valid @RequestBody OrderDTO orderDTO) {
         return orderService.updateDto(id, orderDTO);
     }
 

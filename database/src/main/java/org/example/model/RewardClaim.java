@@ -6,6 +6,7 @@
 package org.example.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
 import java.io.Serializable;
@@ -34,15 +35,15 @@ public class RewardClaim implements Serializable {
     private int rewardClaimId;
 
     @Column(name = "client_id")
-    @NotEmpty(message = "clientId cannot be empty")
+    @NotBlank(message = "clientId cannot be empty")
     private int clientId;
 
     @Column(name = "reward_id")
-    @NotEmpty(message = "rewardId cannot be empty")
+    @NotBlank(message = "rewardId cannot be empty")
     private int rewardId;
 
     @Column(name = "reward_claim_date")
-    @NotEmpty(message = "rewardClaimDate cannot be empty")
+    @NotBlank(message = "rewardClaimDate cannot be empty")
     private Date rewardClaimDate;
 
     @OneToOne(cascade = CascadeType.DETACH)

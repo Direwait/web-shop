@@ -8,6 +8,7 @@ import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -35,16 +36,23 @@ public class ProductService {
     }
     public List<ProductDTO> getAll() {
         List<Product> all = productDAOImpl.findAll();
-        return all.stream().map(this::convertEntityToDto).collect(Collectors.toList());
+        return all.stream()
+                .map(this::convertEntityToDto)
+                .collect(Collectors.toList());
     }
+
+    @Transactional
     public void deleteById(Integer id) {
         productDAOImpl.deleteById(id);
     }
+
+    @Transactional
     public ProductDTO createDto(ProductDTO clientDTO) {
         Product product = convertDtoToEntity(clientDTO);
         Product save = productDAOImpl.save(product);
         return convertEntityToDto(save);
     }
+    @Transactional
     public ProductDTO updateDto(Integer id, ProductDTO productDTO) {
         productDAOImpl.findById(id).orElseThrow();
         Product product = convertDtoToEntity(productDTO);

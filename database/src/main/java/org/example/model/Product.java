@@ -1,11 +1,11 @@
 package org.example.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 import lombok.*;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
-import org.hibernate.validator.constraints.NotEmpty;
 
 import java.io.Serializable;
 
@@ -32,7 +32,7 @@ public class Product implements Serializable {
     private int categoryId;
 
     @Column(name = "product_name")
-    @NotEmpty(message = "product Name cannot be empty")
+    @NotBlank(message = "product Name cannot be empty")
     private String productName;
 
     @Column(name = "product_price")
@@ -40,7 +40,7 @@ public class Product implements Serializable {
     private int productPrice;
 
     @Column(name = "product_img")
-    @NotEmpty(message = "Client Id client cannot be empty")
+    @NotBlank(message = "Client Id client cannot be empty")
     private String productImg;
 
 

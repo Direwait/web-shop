@@ -2,10 +2,10 @@ package org.example.model;
 
 import jakarta.persistence.*;
 
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
-import org.hibernate.validator.constraints.NotEmpty;
 
 import java.io.Serializable;
 
@@ -27,7 +27,7 @@ public class Category implements Serializable {
     private int categoryId;
 
     @Column(name = "name")
-    @NotEmpty(message = "Name of category cannot be empty")
+    @NotBlank(message = "Name of category cannot be empty")
     private String name;
 }
 

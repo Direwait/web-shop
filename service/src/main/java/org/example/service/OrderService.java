@@ -15,7 +15,6 @@ import java.util.stream.Collectors;
 
 @Getter
 @Service
-
 public class OrderService {
     @Autowired
     private OrderDAOImpl orderDAOImpl;
@@ -42,16 +41,19 @@ public class OrderService {
                 .map(this::convertEntityToDto)
                 .collect(Collectors.toList());
     }
+
     @Transactional
     public void deleteById(Integer id) {
         orderDAOImpl.deleteById(id);
     }
+
     @Transactional
     public OrderDTO createDto(OrderDTO orderDTO) {
         Order order = convertDtoToEntity(orderDTO);
         Order save = orderDAOImpl.save(order);
         return convertEntityToDto(save);
     }
+
     @Transactional
     public OrderDTO updateDto(Integer id, OrderDTO orderDTO) {
         orderDAOImpl.findById(id).orElseThrow();

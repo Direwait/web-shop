@@ -1,5 +1,6 @@
 package org.example.servlet;
 
+import jakarta.validation.Valid;
 import org.example.DAO.dto.TransactionDTO;
 import org.example.service.TransactionService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,12 +25,12 @@ public class TransactionController {
     }
 
     @PostMapping
-    public TransactionDTO createTransaction(@RequestBody TransactionDTO transactionDTO) {
+    public TransactionDTO createTransaction(@Valid @RequestBody TransactionDTO transactionDTO) {
         return transactionService.createDto(transactionDTO);
     }
 
     @PutMapping("/{id}")
-    public TransactionDTO updateTransaction(@PathVariable Integer id, @RequestBody TransactionDTO cartDTO) {
+    public TransactionDTO updateTransaction(@PathVariable Integer id, @Valid @RequestBody TransactionDTO cartDTO) {
         return transactionService.updateDto(id, cartDTO);
     }
 

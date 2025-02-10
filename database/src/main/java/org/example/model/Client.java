@@ -35,23 +35,23 @@ public class Client implements Serializable {
     private String clientFirstName;
 
     @Column(name = "client_last_name")
-    @NotBlank(message = "Name of client cannot be empty")
+    @NotBlank(message = "Surname of client cannot be empty")
     private String clientLastName;
 
-    @NotEmpty(message = "Mail of client cannot be empty")
     @Column(name = "client_mail")
-    @NotBlank(message = "Name of client cannot be empty")
+    @NotEmpty(message = "Mail of client cannot be empty")
+    @NotBlank(message = "Mail of client cannot be empty")
     private String clientMail;
 
-    @NotEmpty(message = "Password of client cannot be empty")
     @Column(name = "client_password")
+    @NotEmpty(message = "Password of client cannot be empty")
     @NotBlank(message = "Name of client cannot be empty")
     @Size(min=4, max=12, message="password must been long between 4 and 12 charsets")
     private String clientPassword;
 
-    @NotEmpty(message = "Address client cannot be empty")
     @Column(name = "client_address")
-    @NotBlank(message = "Name of client cannot be empty")
+    @NotEmpty(message = "Address client cannot be empty")
+    @NotBlank(message = "Address of client cannot be empty")
     private String clientAddress;
 
     @Column(name = "client_points")

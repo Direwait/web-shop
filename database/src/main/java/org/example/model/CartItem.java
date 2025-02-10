@@ -3,10 +3,10 @@ package org.example.model;
 
 import jakarta.persistence.*;
 
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
-import org.hibernate.validator.constraints.NotEmpty;
 import jakarta.validation.constraints.Positive;
 
 import java.io.Serializable;
@@ -15,7 +15,6 @@ import java.io.Serializable;
 @Cache(usage = CacheConcurrencyStrategy.READ_ONLY)
 @Table(name = "cart_item")
 @Entity
-
 
 
 @NoArgsConstructor
@@ -31,18 +30,17 @@ public class CartItem implements Serializable {
     private int cartItemId;
 
     @Column(name = "cart_id")
-
-    @NotEmpty(message = "Cart ID cannot be empty")
+    @NotBlank(message = "Cart ID cannot be empty")
     @Positive(message = "Cart ID must be a positive number")
     private int cartId;
 
-    @NotEmpty(message = "Product ID cannot be empty")
-    @Positive(message = "Product ID must be a positive number")
     @Column(name = "product_id")
+    @NotBlank(message = "Product ID cannot be empty")
+    @Positive(message = "Product ID must be a positive number")
     private int productId;
 
     @Column(name = "cart_item_quantity")
-    @NotEmpty(message = "cartItemQuantity cannot be empty")
+    @NotBlank(message = "cartItemQuantity cannot be empty")
     @Positive(message = "cartItemQuantity must be a positive number")
     private int cartItemQuantity;
 }

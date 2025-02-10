@@ -1,6 +1,7 @@
 package org.example.servlet;
 
 
+import jakarta.validation.Valid;
 import org.example.DAO.dto.CategoryDTO;
 import org.example.service.CategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,17 +26,17 @@ public class CategoryController {
     }
 
     @PostMapping
-    public CategoryDTO createCart(@RequestBody CategoryDTO categoryDTO) {
+    public CategoryDTO createCategory(@Valid @RequestBody CategoryDTO categoryDTO) {
         return categoryService.createDto(categoryDTO);
     }
 
     @PutMapping("/{id}")
-    public CategoryDTO updateCart(@PathVariable Integer id, @RequestBody CategoryDTO categoryDTO) {
+    public CategoryDTO updateCategory(@PathVariable Integer id, @Valid @RequestBody CategoryDTO categoryDTO) {
         return categoryService.updateDto(id, categoryDTO);
     }
 
     @DeleteMapping("/{id}")
-    public void deleteUser(@PathVariable Integer id) {
+    public void deleteCategory(@PathVariable Integer id) {
         categoryService.deleteById(id);
     }
 }

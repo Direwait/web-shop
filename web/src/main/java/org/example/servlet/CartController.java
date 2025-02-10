@@ -1,11 +1,13 @@
 package org.example.servlet;
 
+import jakarta.validation.Valid;
 import org.example.DAO.dto.CartDTO;
 import org.example.service.CartService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+
 
 @RequestMapping("/carts")
 @RestController
@@ -25,17 +27,17 @@ public class CartController {
     }
 
     @PostMapping
-    public CartDTO createCart(@RequestBody CartDTO cartDTO) {
+    public CartDTO createCart(@Valid @RequestBody CartDTO cartDTO) {
         return cartService.createDto(cartDTO);
     }
 
     @PutMapping("/{id}")
-    public CartDTO updateCart(@PathVariable Integer id, @RequestBody CartDTO cartDTO) {
+    public CartDTO updateCart(@PathVariable Integer id, @Valid @RequestBody CartDTO cartDTO) {
         return cartService.updateDto(id, cartDTO);
     }
 
     @DeleteMapping("/{id}")
-    public void deleteUser(@PathVariable Integer id) {
+    public void deleteCart(@PathVariable Integer id) {
         cartService.deleteById(id);
     }
 }

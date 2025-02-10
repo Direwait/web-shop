@@ -1,5 +1,6 @@
 package org.example.servlet;
 
+import jakarta.validation.Valid;
 import org.example.DAO.dto.RewardDTO;
 import org.example.service.RewardService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,12 +25,12 @@ public class RewardController {
     }
 
     @PostMapping
-    public RewardDTO createReward(@RequestBody RewardDTO rewardDTO) {
+    public RewardDTO createReward(@Valid @RequestBody RewardDTO rewardDTO) {
         return rewardService.createDto(rewardDTO);
     }
 
     @PutMapping("/{id}")
-    public RewardDTO updateReward(@PathVariable Integer id, @RequestBody RewardDTO rewardDTO) {
+    public RewardDTO updateReward(@PathVariable Integer id, @Valid @RequestBody RewardDTO rewardDTO) {
         return rewardService.updateDto(id, rewardDTO);
     }
 

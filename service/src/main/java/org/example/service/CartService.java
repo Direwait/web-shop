@@ -1,6 +1,5 @@
 package org.example.service;
 
-import jakarta.transaction.Transactional;
 import lombok.Getter;
 import org.example.DAO.Impl.CartDAOImpl;
 import org.example.DAO.dto.CartDTO;
@@ -9,6 +8,7 @@ import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -31,11 +31,11 @@ public class CartService {
         return modelMapper.map(objectDTO, Cart.class);
     }
 
-
     public CartDTO getById(Integer id) {
         Cart cart = cartDAOImpl.findById(id).orElseThrow();
         return convertEntityToDto(cart);
     }
+
     public List<CartDTO> getAll() {
         List<Cart> carts = cartDAOImpl.findAll();
         return carts.stream()
@@ -47,12 +47,14 @@ public class CartService {
     public void deleteById(Integer id) {
         cartDAOImpl.deleteById(id);
     }
+
     @Transactional
     public CartDTO createDto(CartDTO cartDTO) {
         Cart cart = convertDtoToEntity(cartDTO);
         Cart savedCart = cartDAOImpl.save(cart);
         return convertEntityToDto(savedCart);
     }
+
     @Transactional
     public CartDTO updateDto(Integer id, CartDTO cartDTO) {
         cartDAOImpl.findById(id).orElseThrow();

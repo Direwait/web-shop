@@ -1,6 +1,7 @@
 package org.example.servlet;
 
 
+import jakarta.validation.Valid;
 import org.example.DAO.dto.ClientDTO;
 import org.example.service.ClientService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +26,7 @@ public class ClientController {
     }
 
     @PostMapping
-    public ClientDTO createClient(@RequestBody ClientDTO clientDTO) {
+    public ClientDTO createClient(@Valid @RequestBody ClientDTO clientDTO) {
         return clientService.createDto(clientDTO);
     }
 

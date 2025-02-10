@@ -1,6 +1,5 @@
 package org.example.service;
 
-import jakarta.transaction.Transactional;
 import lombok.Getter;
 import org.example.DAO.Impl.RewardDAOImpl;
 import org.example.DAO.dto.RewardDTO;
@@ -9,6 +8,7 @@ import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -37,18 +37,23 @@ public class RewardService {
 
     public List<RewardDTO> getAll() {
         List<Reward> all = rewardDAOImpl.findAll();
-        return all.stream().map(this::convertEntityToDto).collect(Collectors.toList());
+        return all.stream()
+                .map(this::convertEntityToDto)
+                .collect(Collectors.toList());
     }
+
     @Transactional
     public void deleteById(Integer id) {
         rewardDAOImpl.deleteById(id);
     }
+
     @Transactional
     public RewardDTO createDto(RewardDTO rewardDTO) {
         Reward reward = convertDtoToEntity(rewardDTO);
         Reward save = rewardDAOImpl.save(reward);
         return convertEntityToDto(save);
     }
+
     @Transactional
     public RewardDTO updateDto(Integer id, RewardDTO rewardDTO) {
         rewardDAOImpl.findById(id).orElseThrow();

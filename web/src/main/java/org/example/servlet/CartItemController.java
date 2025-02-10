@@ -1,5 +1,6 @@
 package org.example.servlet;
 
+import jakarta.validation.Valid;
 import org.example.DAO.dto.CartItemDTO;
 import org.example.service.CartItemService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,17 +25,17 @@ public class CartItemController {
     }
 
     @PostMapping
-    public CartItemDTO createCart(@RequestBody CartItemDTO cartItemDTO) {
+    public CartItemDTO createCartItem(@Valid @RequestBody CartItemDTO cartItemDTO) {
         return cartItemService.createDto(cartItemDTO);
     }
 
     @PutMapping("/{id}")
-    public CartItemDTO updateCart(@PathVariable Integer id, @RequestBody CartItemDTO cartItemDTO) {
+    public CartItemDTO updateCartItem(@Valid @PathVariable Integer id, @Valid @RequestBody CartItemDTO cartItemDTO) {
         return cartItemService.updateDto(id, cartItemDTO);
     }
 
     @DeleteMapping("/{id}")
-    public void deleteUser(@PathVariable Integer id) {
+    public void deleteCartItem(@PathVariable Integer id) {
         cartItemService.deleteById(id);
     }
 }

@@ -8,6 +8,7 @@ import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -33,18 +34,27 @@ public class RewardClaimService {
         RewardClaim rewardClaim = rewardClaimDAOImpl.findById(id).orElseThrow();
         return convertEntityToDto(rewardClaim);
     }
+
     public List<RewardClaimDTO> getAll() {
         List<RewardClaim> all = rewardClaimDAOImpl.findAll();
-        return all.stream().map(this::convertEntityToDto).collect(Collectors.toList());
+        return all.stream()
+                .map(this::convertEntityToDto)
+                .collect(Collectors.toList());
     }
+
+    @Transactional
     public void deleteById(Integer id) {
         rewardClaimDAOImpl.deleteById(id);
     }
+
+    @Transactional
     public RewardClaimDTO createDto(RewardClaimDTO rewardClaimDTO) {
         RewardClaim rewardClaim = convertDtoToEntity(rewardClaimDTO);
         RewardClaim save = rewardClaimDAOImpl.save(rewardClaim);
         return convertEntityToDto(save);
     }
+
+    @Transactional
     public RewardClaimDTO updateDto(Integer id, RewardClaimDTO rewardClaimDTO) {
         rewardClaimDAOImpl.findById(id).orElseThrow();
         RewardClaim rewardClaim = convertDtoToEntity(rewardClaimDTO);

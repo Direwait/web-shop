@@ -9,6 +9,7 @@ import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -36,20 +37,27 @@ public class CartItemService {
         CartItem cartItem = cartItemDAOImpl.findById(id).orElseThrow();
         return convertEntityToDto(cartItem);
     }
+
     public List<CartItemDTO> getAll() {
         List<CartItem> all = cartItemDAOImpl.findAll();
         return all.stream()
                 .map(this::convertEntityToDto)
                 .collect(Collectors.toList());
     }
+
+    @Transactional
     public void deleteById(Integer id) {
         cartItemDAOImpl.deleteById(id);
     }
+
+    @Transactional
     public CartItemDTO createDto(CartItemDTO cartItemDTO) {
         CartItem cartItem = convertDtoToEntity(cartItemDTO);
         CartItem savedCart = cartItemDAOImpl.save(cartItem);
         return convertEntityToDto(savedCart);
     }
+
+    @Transactional
     public CartItemDTO updateDto(Integer id, CartItemDTO cartItemDTO) {
         cartItemDAOImpl.findById(id).orElseThrow();
         CartItem existingCart = convertDtoToEntity(cartItemDTO);
