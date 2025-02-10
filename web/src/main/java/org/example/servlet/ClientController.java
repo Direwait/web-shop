@@ -31,7 +31,7 @@ public class ClientController {
     }
 
     @PutMapping("/{id}")
-    public ClientDTO updateClient(@PathVariable Integer id, @RequestBody ClientDTO clientDTO) {
+    public ClientDTO updateClient(@PathVariable Integer id, @Valid @RequestBody ClientDTO clientDTO) {
         return clientService.updateDto(id, clientDTO);
     }
 
