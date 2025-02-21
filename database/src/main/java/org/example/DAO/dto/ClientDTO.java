@@ -29,8 +29,6 @@ public class ClientDTO {
     @Size(min=4, max=12, message="password must been long between 4 and 12 charsets")
     private String clientPassword;
 
-    @NotEmpty(message = "Address client cannot be empty")
-    @NotBlank(message = "Address of client cannot be empty")
     private String clientAddress;
 
     private int clientPoints;

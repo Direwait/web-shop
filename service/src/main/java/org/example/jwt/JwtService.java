@@ -1,90 +1,81 @@
 package org.example.jwt;
 
 import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.UnsupportedJwtException;
+import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import lombok.Getter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.example.security.JwtAuthenticationDTO;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
+import java.security.Key;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.function.Function;
 
-@Component
+@Getter
+@Service
 public class JwtService {
     private static final Logger log = LogManager.getLogger(JwtService.class);
 
     @Value("${jwt.secret}")
-    private String jwtSecret;
+    private String JWT_SECRET;
 
-    public JwtAuthenticationDTO generateAuthToken(String mail){
-        JwtAuthenticationDTO jwtDto = new JwtAuthenticationDTO();
-        jwtDto.setToken(generateJwtToken(mail));
-        jwtDto.setToken(generateJwtRefreshToken(mail));
-        return jwtDto;
+    public boolean isTokenValid(String token, UserDetails userDetails){
+        String username = extractUsername(token);
+        return (username.equals(userDetails.getUsername()))&& !isTokenExpired(token);
     }
 
-    public JwtAuthenticationDTO refreshBaseToken(String mail, String refreshToken){
-        JwtAuthenticationDTO jwtDto = new JwtAuthenticationDTO();
-        jwtDto.setToken(generateJwtToken(mail));
-        jwtDto.setRefreshToken(refreshToken);
-        return jwtDto;
+    private boolean isTokenExpired(String token){
+        return extractExpiration(token).before(new Date());
     }
 
-    public boolean validateJwtToken(String token){
-        try{
-            Jwts.parser()
-                    .verifyWith(getSingInKey())
-                    .build()
-                    .parseSignedClaims(token)
-                    .getPayload();
-            return true;
-        } catch (ExpiredJwtException expiredJwtException) {
-            log.error("ExpiredJwtException jwtException", expiredJwtException);
-        } catch (UnsupportedJwtException unsupportedJwtException) {
-            log.error("UnsupportedJwtException unsupportedJwtException", unsupportedJwtException);
-        } catch (RuntimeException e) {
-            throw new RuntimeException(e);
-        }
-        return false;
+    private Date extractExpiration(String token){
+       return extractClaim(token, Claims::getExpiration);
     }
 
-    public String getMailFromToken(String token){
-        Claims claims = Jwts.parser()
-                .verifyWith(getSingInKey())
-                .build()
-                .parseSignedClaims(token)
-                .getPayload();
-        return claims.getSubject();
+    public String generateToken(UserDetails userDetails){
+        return generateToken(new HashMap<>(), userDetails);
     }
 
-    private String generateJwtToken(String mail){
-        Date date = Date.from(LocalDateTime.now().plusMinutes(1).atZone(ZoneId.systemDefault()).toInstant());
-        return Jwts.builder()
-                .subject(mail)
-                .expiration(date)
-                .signWith(getSingInKey())
+    public String generateToken(Map<String, Objects> extraClaims, UserDetails userDetails) {
+        return Jwts
+                .builder()
+                .setClaims(extraClaims)
+                .setSubject(userDetails.getUsername())
+                .setIssuedAt(new Date(System.currentTimeMillis()))
+                .setExpiration(new Date(System.currentTimeMillis()+1000*60*24))
+                .signWith(getSingInKey(), SignatureAlgorithm.HS256)
                 .compact();
     }
 
-    private String generateJwtRefreshToken(String mail){
-        Date date = Date.from(LocalDateTime.now().plusDays(1).atZone(ZoneId.systemDefault()).toInstant());
-        return Jwts.builder()
-                .subject(mail)
-                .expiration(date)
-                .signWith(getSingInKey())
-                .compact();
+    public <T> T extractClaim(String token, Function<Claims, T> claimsResolver){
+        Claims claims = extractAllClaims(token);
+        return claimsResolver.apply(claims);
     }
 
-    private SecretKey getSingInKey() {
-        byte[] keyBytes = Decoders.BASE64.decode(jwtSecret);
+    public String extractUsername(String token){
+        return extractClaim(token, Claims::getSubject);
+    }
+
+    private Key getSingInKey() {
+        byte[] keyBytes = Decoders.BASE64.decode(JWT_SECRET);
         return Keys.hmacShaKeyFor(keyBytes);
+    }
+
+    private Claims extractAllClaims(String token){
+        return Jwts
+                .parser()
+                .setSigningKey(getSingInKey())
+                .build()
+                .parseClaimsJws(token)
+                .getBody();
     }
 }

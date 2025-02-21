@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: dev
+  cloud:
+    config:
+      server:
+        native:
+          search-location: A:\sem3\task_13\springServer\src\java\org\example\resources\config
+
+server:
+  port: 8888

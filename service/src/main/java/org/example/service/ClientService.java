@@ -1,25 +1,33 @@
 package org.example.service;
 
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import org.example.DAO.Impl.ClientDAOImpl;
 import org.example.DAO.dto.ClientDTO;
+import org.example.jwt.JwtService;
 import org.example.model.Client;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Getter
 @Service
+@RequiredArgsConstructor
 public class ClientService {
-    @Autowired
-    private ClientDAOImpl clientDAOImpl;
-    @Autowired
-    private ModelMapper modelMapper;
+   final private ClientDAOImpl clientDAOImpl;
+   final private ModelMapper modelMapper;
+   final private JwtService jwtService;
+   final private PasswordEncoder passwordEncoder;
+
 
     private ClientDTO convertEntityToDto(Client entity){
         return modelMapper.map(entity, ClientDTO.class);
@@ -49,8 +57,9 @@ public class ClientService {
 
     @Transactional
     public ClientDTO createDto(ClientDTO clientDTO) {
-        Client category = convertDtoToEntity(clientDTO);
-        Client save = clientDAOImpl.save(category);
+        Client client = convertDtoToEntity(clientDTO);
+        client.setClientPassword(passwordEncoder.encode(client.getClientPassword()));
+        Client save = clientDAOImpl.save(client);
         return convertEntityToDto(save);
     }
 
