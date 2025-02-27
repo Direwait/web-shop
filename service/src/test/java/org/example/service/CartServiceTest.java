@@ -1,66 +1,96 @@
 package org.example.service;
 
-import lombok.Getter;
 import org.example.DAO.Impl.CartDAOImpl;
 import org.example.DAO.dto.CartDTO;
 import org.example.model.Cart;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.modelmapper.ModelMapper;
-import org.modelmapper.convention.MatchingStrategies;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Optional;
 
-@Getter
-@Service
-public class CartService {
-    @Autowired
-    private CartDAOImpl cartDAOImpl;
 
-    @Autowired
-    private ModelMapper modelMapper;
+@ExtendWith(MockitoExtension.class)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+public class CartServiceTest {
 
-    private CartDTO convertEntityToDto(Cart entity){
-        return modelMapper.map(entity, CartDTO.class);
+    @InjectMocks
+    CartService cartService;
+    @Mock
+    CartDAOImpl cartDAOImpl;
+    @Mock
+    ModelMapper modelMapper;
+
+    @BeforeAll
+    void setUp(){
+        cartService = new CartService();
     }
 
-    private Cart convertDtoToEntity(CartDTO objectDTO) {
-        modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
-        return modelMapper.map(objectDTO, Cart.class);
+    @Test
+    void testGetById() {
+        Cart entity= new Cart();
+        CartDTO dto = new CartDTO();
+
+        Mockito.when(cartDAOImpl.findById(Mockito.anyInt())).thenReturn(Optional.of(entity));
+        Mockito.when(modelMapper.map(entity, CartDTO.class)).thenReturn(dto);
+
+        CartDTO byId = cartService.getById(1);
+        Assertions.assertNotNull(byId);
     }
 
-    public CartDTO getById(Integer id) {
-        Cart cart = cartDAOImpl.findById(id).orElseThrow();
-        return convertEntityToDto(cart);
+    @Test
+    void testGetAll() {
+        Cart entity= new Cart();
+        CartDTO dto=new CartDTO();
+
+        Mockito.when(cartDAOImpl.findAll()).thenReturn(List.of(entity));
+        Mockito.when(modelMapper.map(entity, CartDTO.class)).thenReturn(dto);
+
+        List<CartDTO> all = cartService.getAll();
+        Assertions.assertFalse(all.isEmpty());
     }
 
-    public List<CartDTO> getAll() {
-        List<Cart> carts = cartDAOImpl.findAll();
-        return carts.stream()
-                .map(this::convertEntityToDto)
-                .collect(Collectors.toList());
+    @Test
+    void testDeleteById() {
+        cartService.deleteById(Mockito.anyInt());
+        Mockito.verify(cartDAOImpl).deleteById(Mockito.anyInt());
     }
 
-    @Transactional
-    public void deleteById(Integer id) {
-        cartDAOImpl.deleteById(id);
+    @Test
+    void testCreateDto() {
+        Cart entity = new Cart();
+        CartDTO dto = new CartDTO();
+
+        Mockito.when(modelMapper.map(dto, Cart.class)).thenReturn(entity);
+        Mockito.when(cartDAOImpl.save(entity)).thenReturn(entity);
+        Mockito.when(modelMapper.map(entity, CartDTO.class)).thenReturn(dto);
+
+        CartDTO result = cartService.createDto(dto);
+        Assertions.assertNotNull(result);
     }
 
-    @Transactional
-    public CartDTO createDto(CartDTO cartDTO) {
-        Cart cart = convertDtoToEntity(cartDTO);
-        Cart savedCart = cartDAOImpl.save(cart);
-        return convertEntityToDto(savedCart);
-    }
+    @Test
+    void testUpdateDto() {
+        Cart entity = new Cart();
+        CartDTO dto = new CartDTO();
 
-    @Transactional
-    public CartDTO updateDto(Integer id, CartDTO cartDTO) {
-        cartDAOImpl.findById(id).orElseThrow();
-        Cart existingCart = convertDtoToEntity(cartDTO);
-        existingCart.setCartId(id);
-        Cart updatedCart = cartDAOImpl.save(existingCart);
-        return convertEntityToDto(updatedCart);
+
+        Mockito.when(cartDAOImpl.findById(Mockito.anyInt())).thenReturn(Optional.of(entity));
+        Mockito.when(modelMapper.map(dto, Cart.class)).thenReturn(entity);
+        Mockito.when(cartDAOImpl.save(entity)).thenReturn(entity);
+        Mockito.when(modelMapper.map(entity, CartDTO.class)).thenReturn(dto);
+
+        CartDTO result = cartService.updateDto(1, dto);
+
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals(dto, result);
     }
 }

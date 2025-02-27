@@ -1,60 +1,93 @@
 package org.example.service;
 
-import lombok.Getter;
 import org.example.DAO.Impl.CategoryDAOImpl;
 import org.example.DAO.dto.CategoryDTO;
 import org.example.model.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.Spy;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.modelmapper.ModelMapper;
-import org.modelmapper.convention.MatchingStrategies;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Optional;
 
-@Getter
-@Service
-public class CategoryService {
-    @Autowired
-    private CategoryDAOImpl categoryDAOImpl;
-    @Autowired
-    private ModelMapper modelMapper;
+@ExtendWith(MockitoExtension.class)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+public class CategoryServiceTest {
 
-    private CategoryDTO convertEntityToDto(Category entity){
-        return modelMapper.map(entity, CategoryDTO.class);
+    @InjectMocks
+    CategoryService categoryService;
+    @Mock
+    CategoryDAOImpl categoryDAOImpl;
+    @Spy
+    ModelMapper modelMapper;
+
+    @BeforeAll
+    void setUp(){
+        categoryService = new CategoryService();
     }
 
-    private Category convertDtoToEntity(CategoryDTO objectDTO) {
-        modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
-        return modelMapper.map(objectDTO, Category.class);
+    @Test
+    void getById() {
+        Category entity= new Category();
+        CategoryDTO dto = new CategoryDTO();
+        Mockito.when(categoryDAOImpl.findById(Mockito.anyInt())).thenReturn(Optional.of(entity));
+        Mockito.when(modelMapper.map(entity, CategoryDTO.class)).thenReturn(dto);
+
+        CategoryDTO byId = categoryService.getById(Mockito.anyInt());
+        Assertions.assertNotNull(byId);
     }
 
-    public CategoryDTO getById(Integer id) {
-        Category category = categoryDAOImpl.findById(id).orElseThrow();
-        return convertEntityToDto(category);
-    }
-    public List<CategoryDTO> getAll() {
-        List<Category> all = categoryDAOImpl.findAll();
-        return all.stream()
-                .map(this::convertEntityToDto)
-                .collect(Collectors.toList());
+    @Test
+    void getAll() {
+        Category entity = new Category();
+        CategoryDTO dto = new CategoryDTO();
+        Mockito.when(categoryDAOImpl.findAll()).thenReturn(List.of(entity));
+        Mockito.when(modelMapper.map(entity, CategoryDTO.class)).thenReturn(dto);
+
+        List<CategoryDTO> all = categoryService.getAll();
+        Assertions.assertFalse(all.isEmpty());
     }
 
-    public void deleteById(Integer id) {
-        categoryDAOImpl.deleteById(id);
+    @Test
+    void deleteById() {
+        categoryService.deleteById(Mockito.anyInt());
+        Mockito.verify(categoryDAOImpl).deleteById(Mockito.anyInt());
     }
 
-    public CategoryDTO createDto(CategoryDTO categoryDTO) {
-        Category category = convertDtoToEntity(categoryDTO);
-        Category save = categoryDAOImpl.save(category);
-        return convertEntityToDto(save);
+    @Test
+    void createDto() {
+        Category entity = new Category();
+        CategoryDTO dto = new CategoryDTO();
+
+        Mockito.when(modelMapper.map(dto, Category.class)).thenReturn(entity);
+        Mockito.when(categoryDAOImpl.save(entity)).thenReturn(entity);
+        Mockito.when(modelMapper.map(entity, CategoryDTO.class)).thenReturn(dto);
+
+        CategoryDTO result = categoryService.createDto(dto);
+        Assertions.assertNotNull(result);
     }
-    public CategoryDTO updateDto(Integer id, CategoryDTO categoryDTO) {
-        categoryDAOImpl.findById(id).orElseThrow();
-        Category category = convertDtoToEntity(categoryDTO);
-        category.setCategoryId(id);
-        Category updatedCart = categoryDAOImpl.save(category);
-        return convertEntityToDto(updatedCart);
+
+    @Test
+    void updateDto() {
+        Category entity = new Category();
+        CategoryDTO dto = new CategoryDTO();
+
+        Mockito.when(categoryDAOImpl.findById(Mockito.anyInt())).thenReturn(Optional.of(entity));
+        Mockito.when(modelMapper.map(dto, Category.class)).thenReturn(entity);
+        Mockito.when(categoryDAOImpl.save(entity)).thenReturn(entity);
+        Mockito.when(modelMapper.map(entity, CategoryDTO.class)).thenReturn(dto);
+
+        CategoryDTO result = categoryService.updateDto(Mockito.anyInt(), dto);
+
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals(dto, result);
     }
 }

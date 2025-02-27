@@ -1,65 +1,92 @@
 package org.example.service;
 
-import lombok.Getter;
 import org.example.DAO.Impl.ProductOrderCompDAOImpl;
 import org.example.DAO.dto.ProductOrderCompDTO;
 import org.example.model.ProductOrderComp;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.modelmapper.ModelMapper;
-import org.modelmapper.convention.MatchingStrategies;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Optional;
 
-@Getter
-@Service
-public class ProductOrderCompService {
-    @Autowired
-    private ProductOrderCompDAOImpl productOrderCompDAOImpl;
-    @Autowired
-    private ModelMapper modelMapper;
+@ExtendWith(MockitoExtension.class)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+public class ProductOrderCompServiceTest {
 
-    private ProductOrderCompDTO convertEntityToDto(ProductOrderComp entity){
-        return modelMapper.map(entity, ProductOrderCompDTO.class);
+    @InjectMocks
+    ProductOrderCompService productOrderCompService;
+    @Mock
+    ProductOrderCompDAOImpl productOrderCompDAOImpl;
+    @Mock
+    ModelMapper modelMapper;
+
+    @BeforeAll
+    void setUp(){
+        productOrderCompService = new ProductOrderCompService();
     }
 
-    private ProductOrderComp convertDtoToEntity(ProductOrderCompDTO objectDTO) {
-        modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
-        return modelMapper.map(objectDTO, ProductOrderComp.class);
+    @Test
+    void testGetById() {
+        var entity= new ProductOrderComp();
+        var dto = new ProductOrderCompDTO();
+        Mockito.when(productOrderCompDAOImpl.findById(Mockito.anyInt())).thenReturn(Optional.of(entity));
+        Mockito.when(modelMapper.map(entity, ProductOrderCompDTO.class)).thenReturn(dto);
+        var byId = productOrderCompService.getById(1);
+        Assertions.assertNotNull(byId);
+        Assertions.assertEquals(new ProductOrderCompDTO(),byId);
     }
 
-    public ProductOrderCompDTO getById(Integer id) {
-        var productOrderComp = productOrderCompDAOImpl.findById(id).orElseThrow();
-        return convertEntityToDto(productOrderComp);
+    @Test
+    void testGetAll() {
+        var entity = new ProductOrderComp();
+        var dto = new ProductOrderCompDTO();
+        Mockito.when(productOrderCompDAOImpl.findAll()).thenReturn(List.of(entity));
+        Mockito.when(modelMapper.map(entity, ProductOrderCompDTO.class)).thenReturn(dto);
+
+        List<ProductOrderCompDTO> all = productOrderCompService.getAll();
+        Assertions.assertFalse(all.isEmpty());
     }
 
-    public List<ProductOrderCompDTO> getAll() {
-        var all = productOrderCompDAOImpl.findAll();
-        return all.stream()
-                .map(this::convertEntityToDto)
-                .collect(Collectors.toList());
+    @Test
+    void testDeleteById() {
+        productOrderCompService.deleteById(Mockito.anyInt());
+        Mockito.verify(productOrderCompDAOImpl).deleteById(Mockito.anyInt());
     }
 
-    @Transactional
-    public void deleteById(Integer id) {
-        productOrderCompDAOImpl.deleteById(id);
+    @Test
+    void testCreateDto() {
+        var entity = new ProductOrderComp();
+        var dto = new ProductOrderCompDTO();
+
+        Mockito.when(modelMapper.map(dto, ProductOrderComp.class)).thenReturn(entity);
+        Mockito.when(productOrderCompDAOImpl.save(entity)).thenReturn(entity);
+        Mockito.when(modelMapper.map(entity, ProductOrderCompDTO.class)).thenReturn(dto);
+
+        var result = productOrderCompService.createDto(dto);
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals(dto, result);
     }
 
-    @Transactional
-    public ProductOrderCompDTO createDto(ProductOrderCompDTO productOrderCompDTO) {
-        var productOrderComp = convertDtoToEntity(productOrderCompDTO);
-        var save = productOrderCompDAOImpl.save(productOrderComp);
-        return convertEntityToDto(save);
-    }
+    @Test
+    void testUpdateDto() {
+        var entity = new ProductOrderComp();
+        var dto = new ProductOrderCompDTO();
+        Mockito.when(productOrderCompDAOImpl.findById(Mockito.anyInt())).thenReturn(Optional.of(entity));
+        Mockito.when(modelMapper.map(dto, ProductOrderComp.class)).thenReturn(entity);
+        Mockito.when(productOrderCompDAOImpl.save(entity)).thenReturn(entity);
+        Mockito.when(modelMapper.map(entity, ProductOrderCompDTO.class)).thenReturn(dto);
 
-    @Transactional
-    public ProductOrderCompDTO updateDto(Integer id, ProductOrderCompDTO productOrderCompDTO) {
-        productOrderCompDAOImpl.findById(id).orElseThrow();
-        var productOrderComp = convertDtoToEntity(productOrderCompDTO);
-        productOrderComp.setOrderId(id);
-        var save = productOrderCompDAOImpl.save(productOrderComp);
-        return convertEntityToDto(save);
+        var result = productOrderCompService.updateDto(Mockito.anyInt(), dto);
+
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals(dto, result);
     }
 }

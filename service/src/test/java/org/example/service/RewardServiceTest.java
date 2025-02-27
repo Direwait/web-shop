@@ -1,65 +1,90 @@
 package org.example.service;
 
-import lombok.Getter;
 import org.example.DAO.Impl.RewardDAOImpl;
 import org.example.DAO.dto.RewardDTO;
 import org.example.model.Reward;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.modelmapper.ModelMapper;
-import org.modelmapper.convention.MatchingStrategies;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Optional;
 
-@Getter
-@Service
-public class RewardService {
-    @Autowired
-    private RewardDAOImpl rewardDAOImpl;
-    @Autowired
-    private ModelMapper modelMapper;
+@ExtendWith(MockitoExtension.class)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+public class RewardServiceTest {
 
-    private RewardDTO convertEntityToDto(Reward entity){
-        return modelMapper.map(entity, RewardDTO.class);
+    @InjectMocks
+    RewardService rewardService;
+    @Mock
+    RewardDAOImpl rewardDAOImpl;
+    @Mock
+    ModelMapper modelMapper;
+
+    @BeforeAll
+    void setUp(){
+        rewardService = new RewardService();
     }
 
-    private Reward convertDtoToEntity(RewardDTO objectDTO) {
-        modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
-        return modelMapper.map(objectDTO, Reward.class);
+    @Test
+    void testGetById() {
+        Reward entity= new Reward();
+        RewardDTO dto = new RewardDTO();
+        Mockito.when(rewardDAOImpl.findById(Mockito.anyInt())).thenReturn(Optional.of(entity));
+        Mockito.when(modelMapper.map(entity, RewardDTO.class)).thenReturn(dto);
+        RewardDTO byId = rewardService.getById(1);
+        Assertions.assertNotNull(byId);
     }
 
-    public RewardDTO getById(Integer id) {
-        Reward reward = rewardDAOImpl.findById(id).orElseThrow();
-        return convertEntityToDto(reward);
+    @Test
+    void testGetAll() {
+        Reward entity = new Reward();
+        RewardDTO dto = new RewardDTO();
+        Mockito.when(rewardDAOImpl.findAll()).thenReturn(List.of(entity));
+        Mockito.when(modelMapper.map(entity, RewardDTO.class)).thenReturn(dto);
+
+        List<RewardDTO> all = rewardService.getAll();
+        Assertions.assertFalse(all.isEmpty());
     }
 
-    public List<RewardDTO> getAll() {
-        List<Reward> all = rewardDAOImpl.findAll();
-        return all.stream()
-                .map(this::convertEntityToDto)
-                .collect(Collectors.toList());
+    @Test
+    void testDeleteById() {
+        rewardService.deleteById(Mockito.anyInt());
+        Mockito.verify(rewardDAOImpl).deleteById(Mockito.anyInt());
     }
 
-    @Transactional
-    public void deleteById(Integer id) {
-        rewardDAOImpl.deleteById(id);
+    @Test
+    void testCreateDto() {
+        Reward entity = new Reward();
+        RewardDTO dto = new RewardDTO();
+
+        Mockito.when(modelMapper.map(dto, Reward.class)).thenReturn(entity);
+        Mockito.when(rewardDAOImpl.save(entity)).thenReturn(entity);
+        Mockito.when(modelMapper.map(entity, RewardDTO.class)).thenReturn(dto);
+
+        RewardDTO result = rewardService.createDto(dto);
+        Assertions.assertNotNull(result);
     }
 
-    @Transactional
-    public RewardDTO createDto(RewardDTO rewardDTO) {
-        Reward reward = convertDtoToEntity(rewardDTO);
-        Reward save = rewardDAOImpl.save(reward);
-        return convertEntityToDto(save);
-    }
+    @Test
+    void testUpdateDto() {
+        Reward entity = new Reward();
+        RewardDTO dto = new RewardDTO();
+        Mockito.when(rewardDAOImpl.findById(Mockito.anyInt())).thenReturn(Optional.of(entity));
+        Mockito.when(modelMapper.map(dto, Reward.class)).thenReturn(entity);
+        Mockito.when(rewardDAOImpl.save(entity)).thenReturn(entity);
+        Mockito.when(modelMapper.map(entity, RewardDTO.class)).thenReturn(dto);
 
-    @Transactional
-    public RewardDTO updateDto(Integer id, RewardDTO rewardDTO) {
-        rewardDAOImpl.findById(id).orElseThrow();
-        Reward reward = convertDtoToEntity(rewardDTO);
-        reward.setRewardId(id);
-        Reward save = rewardDAOImpl.save(reward);
-        return convertEntityToDto(save);
+        RewardDTO result = rewardService.updateDto(Mockito.anyInt(), dto);
+
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals(dto, result);
     }
 }

@@ -26,7 +26,6 @@ public class RewardClaimService {
     }
 
     private RewardClaim convertDtoToEntity(RewardClaimDTO objectDTO) {
-        modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
         return modelMapper.map(objectDTO, RewardClaim.class);
     }
 

@@ -1,65 +1,89 @@
 package org.example.service;
 
-import jakarta.transaction.Transactional;
-import lombok.Getter;
 import org.example.DAO.Impl.OrderDAOImpl;
 import org.example.DAO.dto.OrderDTO;
 import org.example.model.Order;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.Spy;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.modelmapper.ModelMapper;
-import org.modelmapper.convention.MatchingStrategies;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Optional;
 
-@Getter
-@Service
-public class OrderService {
-    @Autowired
-    private OrderDAOImpl orderDAOImpl;
-    @Autowired
-    private ModelMapper modelMapper;
+@ExtendWith(MockitoExtension.class)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+public class OrderServiceTest {
+    @InjectMocks
+    OrderService orderService;
+    @Mock
+    OrderDAOImpl orderDAOImpl;
+    @Spy
+    ModelMapper modelMapper;
 
-    private OrderDTO convertEntityToDto(Order entity){
-        return modelMapper.map(entity, OrderDTO.class);
+    @BeforeAll
+    void setUp(){
+        orderService = new OrderService();
+    }
+    @Test
+    void testGetById() {
+        Order entity= new Order();
+        OrderDTO dto = new OrderDTO();
+        Mockito.when(orderDAOImpl.findById(Mockito.anyInt())).thenReturn(Optional.of(entity));
+        Mockito.when(modelMapper.map(entity, OrderDTO.class)).thenReturn(dto);
+        OrderDTO byId = orderService.getById(1);
+        Assertions.assertNotNull(byId);
     }
 
-    private Order convertDtoToEntity(OrderDTO objectDTO) {
-        modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
-        return modelMapper.map(objectDTO, Order.class);
+    @Test
+    void testGetAll() {
+        Order entity = new Order();
+        OrderDTO dto = new OrderDTO();
+        Mockito.when(orderDAOImpl.findAll()).thenReturn(List.of(entity));
+        Mockito.when(modelMapper.map(entity, OrderDTO.class)).thenReturn(dto);
+
+        List<OrderDTO> all = orderService.getAll();
+        Assertions.assertFalse(all.isEmpty());
     }
 
-    public OrderDTO getById(Integer id) {
-        Order order = orderDAOImpl.findById(id).orElseThrow();
-        return convertEntityToDto(order);
+    @Test
+    void testDeleteById() {
+        orderService.deleteById(Mockito.anyInt());
+        Mockito.verify(orderDAOImpl).deleteById(Mockito.anyInt());
     }
 
-    public List<OrderDTO> getAll() {
-        List<Order> all = orderDAOImpl.findAll();
-        return all.stream()
-                .map(this::convertEntityToDto)
-                .collect(Collectors.toList());
+    @Test
+    void testCreateDto() {
+        Order entity = new Order();
+        OrderDTO dto = new OrderDTO();
+
+        Mockito.when(modelMapper.map(dto, Order.class)).thenReturn(entity);
+        Mockito.when(orderDAOImpl.save(entity)).thenReturn(entity);
+        Mockito.when(modelMapper.map(entity, OrderDTO.class)).thenReturn(dto);
+
+        OrderDTO result = orderService.createDto(dto);
+        Assertions.assertNotNull(result);
     }
 
-    @Transactional
-    public void deleteById(Integer id) {
-        orderDAOImpl.deleteById(id);
-    }
+    @Test
+    void testUpdateDto() {
+        Order entity = new Order();
+        OrderDTO dto = new OrderDTO();
+        Mockito.when(orderDAOImpl.findById(Mockito.anyInt())).thenReturn(Optional.of(entity));
+        Mockito.when(modelMapper.map(dto, Order.class)).thenReturn(entity);
+        Mockito.when(orderDAOImpl.save(entity)).thenReturn(entity);
+        Mockito.when(modelMapper.map(entity, OrderDTO.class)).thenReturn(dto);
 
-    @Transactional
-    public OrderDTO createDto(OrderDTO orderDTO) {
-        Order order = convertDtoToEntity(orderDTO);
-        Order save = orderDAOImpl.save(order);
-        return convertEntityToDto(save);
-    }
+        OrderDTO result = orderService.updateDto(1, dto);
 
-    @Transactional
-    public OrderDTO updateDto(Integer id, OrderDTO orderDTO) {
-        orderDAOImpl.findById(id).orElseThrow();
-        Order order = convertDtoToEntity(orderDTO);
-        order.setClientId(id);
-        Order save = orderDAOImpl.save(order);
-        return convertEntityToDto(save);
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals(dto, result);
     }
 }

@@ -1,11 +1,12 @@
 spring:
   application:
     name: config-server
+  profiles:
+    active: native
   cloud:
     config:
       server:
         native:
-          search-location: A:\sem3\task_13\springServer\src\java\org\example\resources\config
-
+          search-location: A:\\\task_13\springServer\src\java\org\example\resources\config
 server:
   port: 8888

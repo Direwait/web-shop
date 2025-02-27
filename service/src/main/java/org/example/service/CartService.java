@@ -1,6 +1,9 @@
 package org.example.service;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import org.example.DAO.Impl.CartDAOImpl;
 import org.example.DAO.dto.CartDTO;
 import org.example.model.Cart;
@@ -13,21 +16,20 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.stream.Collectors;
 
+
 @Getter
 @Service
 public class CartService {
     @Autowired
     private CartDAOImpl cartDAOImpl;
-
     @Autowired
-    private ModelMapper modelMapper;
+    private  ModelMapper modelMapper;
 
     private CartDTO convertEntityToDto(Cart entity){
         return modelMapper.map(entity, CartDTO.class);
     }
 
     private Cart convertDtoToEntity(CartDTO objectDTO) {
-        modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
         return modelMapper.map(objectDTO, Cart.class);
     }
 

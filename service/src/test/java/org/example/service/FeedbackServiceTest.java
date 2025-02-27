@@ -1,64 +1,89 @@
 package org.example.service;
 
-import lombok.Getter;
 import org.example.DAO.Impl.FeedbackDAOImpl;
 import org.example.DAO.dto.FeedbackDTO;
 import org.example.model.Feedback;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.Spy;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.modelmapper.ModelMapper;
-import org.modelmapper.convention.MatchingStrategies;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Optional;
 
+@ExtendWith(MockitoExtension.class)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+public class FeedbackServiceTest {
+    @InjectMocks
+    FeedbackService feedbackService;
+    @Mock
+    FeedbackDAOImpl feedbackDAOImpl;
+    @Spy
+    ModelMapper modelMapper;
 
-@Getter
-@Service
-public class FeedbackService {
-    @Autowired
-    private FeedbackDAOImpl feedbackDAOImpl;
-    @Autowired
-    private ModelMapper modelMapper;
-
-    private FeedbackDTO convertEntityToDto(Feedback entity){
-        return modelMapper.map(entity, FeedbackDTO.class);
+    @BeforeAll
+    void setUp(){
+        feedbackService = new FeedbackService();
+    }
+    @Test
+    void testGetById() {
+        Feedback entity= new Feedback();
+        FeedbackDTO dto = new FeedbackDTO();
+        Mockito.when(feedbackDAOImpl.findById(Mockito.anyInt())).thenReturn(Optional.of(entity));
+        Mockito.when(modelMapper.map(entity, FeedbackDTO.class)).thenReturn(dto);
+        FeedbackDTO byId = feedbackService.getById(1);
+        Assertions.assertNotNull(byId);
     }
 
-    private Feedback convertDtoToEntity(FeedbackDTO objectDTO) {
-        modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
-        return modelMapper.map(objectDTO, Feedback.class);
+    @Test
+    void testGetAll() {
+        Feedback entity = new Feedback();
+        FeedbackDTO dto = new FeedbackDTO();
+        Mockito.when(feedbackDAOImpl.findAll()).thenReturn(List.of(entity));
+        Mockito.when(modelMapper.map(entity, FeedbackDTO.class)).thenReturn(dto);
+
+        List<FeedbackDTO> all = feedbackService.getAll();
+        Assertions.assertFalse(all.isEmpty());
     }
 
-    public FeedbackDTO getById(Integer id) {
-        Feedback feedback = feedbackDAOImpl.findById(id).orElseThrow();
-        return convertEntityToDto(feedback);
-    }
-    public List<FeedbackDTO> getAll() {
-        List<Feedback> all = feedbackDAOImpl.findAll();
-        return all.stream()
-                .map(this::convertEntityToDto)
-                .collect(Collectors.toList());
-    }
-    @Transactional
-    public void deleteById(Integer id) {
-        feedbackDAOImpl.deleteById(id);
+    @Test
+    void testDeleteById() {
+        feedbackService.deleteById(Mockito.anyInt());
+        Mockito.verify(feedbackDAOImpl).deleteById(Mockito.anyInt());
     }
 
-    @Transactional
-    public FeedbackDTO createDto(FeedbackDTO clientDTO) {
-        Feedback feedback = convertDtoToEntity(clientDTO);
-        Feedback save = feedbackDAOImpl.save(feedback);
-        return convertEntityToDto(save);
+    @Test
+    void testCreateDto() {
+        Feedback entity = new Feedback();
+        FeedbackDTO dto = new FeedbackDTO();
+
+        Mockito.when(modelMapper.map(dto, Feedback.class)).thenReturn(entity);
+        Mockito.when(feedbackDAOImpl.save(entity)).thenReturn(entity);
+        Mockito.when(modelMapper.map(entity, FeedbackDTO.class)).thenReturn(dto);
+
+        FeedbackDTO result = feedbackService.createDto(dto);
+        Assertions.assertNotNull(result);
     }
 
-    @Transactional
-    public FeedbackDTO updateDto(Integer id, FeedbackDTO feedbackDTO) {
-        feedbackDAOImpl.findById(id).orElseThrow();
-        Feedback feedback = convertDtoToEntity(feedbackDTO);
-        feedback.setClientId(id);
-        Feedback save = feedbackDAOImpl.save(feedback);
-        return convertEntityToDto(save);
+    @Test
+    void testUpdateDto() {
+        Feedback entity = new Feedback();
+        FeedbackDTO dto = new FeedbackDTO();
+        Mockito.when(feedbackDAOImpl.findById(Mockito.anyInt())).thenReturn(Optional.of(entity));
+        Mockito.when(modelMapper.map(dto, Feedback.class)).thenReturn(entity);
+        Mockito.when(feedbackDAOImpl.save(entity)).thenReturn(entity);
+        Mockito.when(modelMapper.map(entity, FeedbackDTO.class)).thenReturn(dto);
+
+        FeedbackDTO result = feedbackService.updateDto(Mockito.anyInt(), dto);
+
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals(dto, result);
     }
 }

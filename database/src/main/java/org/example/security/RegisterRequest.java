@@ -14,5 +14,5 @@ public class RegisterRequest {
     private String lastName;
     private String mail;
     private String password;
-    private String Address="default";
+    private String address = "default";
 }

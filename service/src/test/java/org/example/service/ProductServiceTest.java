@@ -1,63 +1,90 @@
 package org.example.service;
 
-import lombok.Getter;
 import org.example.DAO.Impl.ProductDAOImpl;
 import org.example.DAO.dto.ProductDTO;
 import org.example.model.Product;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.modelmapper.ModelMapper;
-import org.modelmapper.convention.MatchingStrategies;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Optional;
 
-@Getter
-@Service
-public class ProductService {
-    @Autowired
-    private ProductDAOImpl productDAOImpl;
-    @Autowired
-    private ModelMapper modelMapper;
+@ExtendWith(MockitoExtension.class)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+public class ProductServiceTest {
 
-    private ProductDTO convertEntityToDto(Product entity){
-        return modelMapper.map(entity, ProductDTO.class);
+    @InjectMocks
+    ProductService productService;
+    @Mock
+    ProductDAOImpl productDAOImpl;
+    @Mock
+    ModelMapper modelMapper;
+
+    @BeforeAll
+    void setUp(){
+        productService = new ProductService();
     }
 
-    private Product convertDtoToEntity(ProductDTO objectDTO) {
-        modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
-        return modelMapper.map(objectDTO, Product.class);
+    @Test
+    void testGetById() {
+        Product entity= new Product();
+        ProductDTO dto = new ProductDTO();
+        Mockito.when(productDAOImpl.findById(Mockito.anyInt())).thenReturn(Optional.of(entity));
+        Mockito.when(modelMapper.map(entity, ProductDTO.class)).thenReturn(dto);
+        ProductDTO byId = productService.getById(Mockito.anyInt());
+        Assertions.assertNotNull(byId);
     }
 
-    public ProductDTO getById(Integer id) {
-        Product product = productDAOImpl.findById(id).orElseThrow();
-        return convertEntityToDto(product);
-    }
-    public List<ProductDTO> getAll() {
-        List<Product> all = productDAOImpl.findAll();
-        return all.stream()
-                .map(this::convertEntityToDto)
-                .collect(Collectors.toList());
+    @Test
+    void testGetAll() {
+        Product entity = new Product();
+        ProductDTO dto = new ProductDTO();
+        Mockito.when(productDAOImpl.findAll()).thenReturn(List.of(entity));
+        Mockito.when(modelMapper.map(entity, ProductDTO.class)).thenReturn(dto);
+
+        List<ProductDTO> all = productService.getAll();
+        Assertions.assertFalse(all.isEmpty());
     }
 
-    @Transactional
-    public void deleteById(Integer id) {
-        productDAOImpl.deleteById(id);
+    @Test
+    void testDeleteById() {
+        productService.deleteById(Mockito.anyInt());
+        Mockito.verify(productDAOImpl).deleteById(Mockito.anyInt());
     }
 
-    @Transactional
-    public ProductDTO createDto(ProductDTO clientDTO) {
-        Product product = convertDtoToEntity(clientDTO);
-        Product save = productDAOImpl.save(product);
-        return convertEntityToDto(save);
+    @Test
+    void testCreateDto() {
+        Product entity = new Product();
+        ProductDTO dto = new ProductDTO();
+
+        Mockito.when(modelMapper.map(dto, Product.class)).thenReturn(entity);
+        Mockito.when(productDAOImpl.save(entity)).thenReturn(entity);
+        Mockito.when(modelMapper.map(entity, ProductDTO.class)).thenReturn(dto);
+
+        ProductDTO result = productService.createDto(dto);
+        Assertions.assertNotNull(result);
     }
-    @Transactional
-    public ProductDTO updateDto(Integer id, ProductDTO productDTO) {
-        productDAOImpl.findById(id).orElseThrow();
-        Product product = convertDtoToEntity(productDTO);
-        product.setProductId(id);
-        Product save = productDAOImpl.save(product);
-        return convertEntityToDto(save);
+
+    @Test
+    void testUpdateDto() {
+        Product entity = new Product();
+        ProductDTO dto = new ProductDTO();
+        Mockito.when(productDAOImpl.findById(1)).thenReturn(Optional.of(entity));
+        Mockito.when(modelMapper.map(dto, Product.class)).thenReturn(entity);
+        Mockito.when(productDAOImpl.save(entity)).thenReturn(entity);
+        Mockito.when(modelMapper.map(entity, ProductDTO.class)).thenReturn(dto);
+
+        ProductDTO result = productService.updateDto(1, dto);
+
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals(dto, result);
     }
 }

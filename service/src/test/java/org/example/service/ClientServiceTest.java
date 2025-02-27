@@ -1,74 +1,96 @@
 package org.example.service;
 
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import org.example.DAO.Impl.ClientDAOImpl;
 import org.example.DAO.dto.ClientDTO;
-import org.example.jwt.JwtService;
 import org.example.model.Client;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.modelmapper.ModelMapper;
-import org.modelmapper.convention.MatchingStrategies;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
-@Getter
-@Service
-@RequiredArgsConstructor
-public class ClientService {
-   final private ClientDAOImpl clientDAOImpl;
-   final private ModelMapper modelMapper;
-   final private JwtService jwtService;
-   final private PasswordEncoder passwordEncoder;
+@ExtendWith(MockitoExtension.class)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+public class ClientServiceTest {
 
+    @InjectMocks
+    ClientService clientService;
+    @Mock
+    ClientDAOImpl clientDAOImpl;
+    @Mock
+    ModelMapper modelMapper;
+    @Mock
+    PasswordEncoder passwordEncoder;
 
-    private ClientDTO convertEntityToDto(Client entity){
-        return modelMapper.map(entity, ClientDTO.class);
+    @BeforeAll
+    void setUp(){
+        clientService = new ClientService();
     }
 
-    private Client convertDtoToEntity(ClientDTO objectDTO) {
-        modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
-        return modelMapper.map(objectDTO, Client.class);
+    @Test
+    void testGetById() {
+        Client entity = new Client();
+        ClientDTO dto = new ClientDTO();
+        Mockito.when(clientDAOImpl.findById(Mockito.anyInt())).thenReturn(Optional.of(entity));
+        Mockito.when(modelMapper.map(entity, ClientDTO.class)).thenReturn(dto);
+
+        ClientDTO byId = clientService.getById(Mockito.anyInt());
+        Assertions.assertNotNull(byId);
     }
 
-    public ClientDTO getById(Integer id) {
-        Client client = clientDAOImpl.findById(id).orElseThrow();
-        return convertEntityToDto(client);
+    @Test
+    void testGetAll() {
+        Client entity = new Client();
+        ClientDTO dto = new ClientDTO();
+        Mockito.when(clientDAOImpl.findAll()).thenReturn(List.of(entity));
+        Mockito.when(modelMapper.map(entity, ClientDTO.class)).thenReturn(dto);
+
+        List<ClientDTO> all = clientService.getAll();
+        Assertions.assertFalse(all.isEmpty());
     }
 
-    public List<ClientDTO> getAll() {
-        List<Client> all = clientDAOImpl.findAll();
-        return all.stream()
-                .map(this::convertEntityToDto)
-                .collect(Collectors.toList());
+    @Test
+    void testDeleteById() {
+        clientService.deleteById(Mockito.anyInt());
+        Mockito.verify(clientDAOImpl).deleteById(Mockito.anyInt());
     }
 
-    @Transactional
-    public void deleteById(Integer id) {
-        clientDAOImpl.deleteById(id);
+    @Test
+    void testCreateDto() {
+        Client entity = new Client();
+        ClientDTO dto = new ClientDTO();
+        Mockito.when(modelMapper.map(dto, Client.class)).thenReturn(entity);
+        Mockito.when(clientDAOImpl.save(entity)).thenReturn(entity);
+        Mockito.when(modelMapper.map(entity, ClientDTO.class)).thenReturn(dto);
+
+        ClientDTO result = clientService.createDto(dto);
+
+        Assertions.assertNotNull(result);
     }
 
-    @Transactional
-    public ClientDTO createDto(ClientDTO clientDTO) {
-        Client client = convertDtoToEntity(clientDTO);
-        client.setClientPassword(passwordEncoder.encode(client.getClientPassword()));
-        Client save = clientDAOImpl.save(client);
-        return convertEntityToDto(save);
-    }
+    @Test
+    void testUpdateDto() {
+        Client entity = new Client();
+        ClientDTO dto = new ClientDTO();
 
-    @Transactional
-    public ClientDTO updateDto(Integer id, ClientDTO clientDTO) {
-        clientDAOImpl.findById(id).orElseThrow();
-        Client client = convertDtoToEntity(clientDTO);
-        client.setClientId(id);
-        Client save = clientDAOImpl.save(client);
-        return convertEntityToDto(save);
+
+        Mockito.when(clientDAOImpl.findById(Mockito.anyInt())).thenReturn(Optional.of(entity));
+        Mockito.when(modelMapper.map(dto, Client.class)).thenReturn(entity);
+        Mockito.when(clientDAOImpl.save(entity)).thenReturn(entity);
+        Mockito.when(modelMapper.map(entity, ClientDTO.class)).thenReturn(dto);
+
+        ClientDTO result = clientService.updateDto(Mockito.anyInt(), dto);
+
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals(dto, result);
     }
 }

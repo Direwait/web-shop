@@ -1,63 +1,88 @@
 package org.example.service;
 
-import lombok.Getter;
 import org.example.DAO.Impl.TransactionDAOImpl;
 import org.example.DAO.dto.TransactionDTO;
 import org.example.model.Transaction;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.Spy;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.modelmapper.ModelMapper;
-import org.modelmapper.convention.MatchingStrategies;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Optional;
 
-@Getter
-@Service
-public class TransactionService {
-    @Autowired
-    private TransactionDAOImpl transactionDAOImpl;
+@ExtendWith(MockitoExtension.class)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+public class TransactionServiceTest {
+    @InjectMocks
+    TransactionService transactionService;
+    @Mock
+    TransactionDAOImpl transactionDAOImpl;
+    @Spy
+    ModelMapper modelMapper;
 
-    @Autowired
-    private ModelMapper modelMapper;
-
-    private TransactionDTO convertEntityToDto(Transaction entity){
-        return modelMapper.map(entity, TransactionDTO.class);
-    }
-    private Transaction convertDtoToEntity(TransactionDTO objectDTO) {
-        modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
-        return modelMapper.map(objectDTO, Transaction.class);
+    @BeforeAll
+    void setUp(){
+        transactionService = new TransactionService();
     }
 
-    public TransactionDTO getById(Integer id) {
-        Transaction transaction = transactionDAOImpl.findById(id).orElseThrow();
-        return convertEntityToDto(transaction);
+    @Test
+    void testGetById() {
+        Transaction entity= new Transaction();
+        TransactionDTO dto = new TransactionDTO();
+        Mockito.when(transactionDAOImpl.findById(Mockito.anyInt())).thenReturn(Optional.of(entity));
+        Mockito.when(modelMapper.map(entity, TransactionDTO.class)).thenReturn(dto);
+        TransactionDTO byId = transactionService.getById(Mockito.anyInt());
+        Assertions.assertNotNull(byId);
     }
 
-    public List<TransactionDTO> getAll() {
-        List<Transaction> all = transactionDAOImpl.findAll();
-        return all.stream()
-                .map(this::convertEntityToDto)
-                .collect(Collectors.toList());
+    @Test
+    void testGetAll() {
+        Transaction entity = new Transaction();
+        TransactionDTO dto = new TransactionDTO();
+        Mockito.when(transactionDAOImpl.findAll()).thenReturn(List.of(entity));
+        Mockito.when(modelMapper.map(entity, TransactionDTO.class)).thenReturn(dto);
+
+        List<TransactionDTO> all = transactionService.getAll();
+        Assertions.assertFalse(all.isEmpty());
     }
 
-    @Transactional
-    public void deleteById(Integer id) {
-        transactionDAOImpl.deleteById(id);
+    @Test
+    void testDeleteById() {
+        transactionService.deleteById(Mockito.anyInt());
+        Mockito.verify(transactionDAOImpl).deleteById(Mockito.anyInt());
     }
-    @Transactional
-    public TransactionDTO createDto(TransactionDTO transactionDTO) {
-        Transaction transaction = convertDtoToEntity(transactionDTO);
-        Transaction save = transactionDAOImpl.save(transaction);
-        return convertEntityToDto(save);
+
+    @Test
+    void testCreateDto() {
+        Transaction entity = new Transaction();
+        TransactionDTO dto = new TransactionDTO();
+        Mockito.when(transactionDAOImpl.findAll()).thenReturn(List.of(entity));
+        Mockito.when(modelMapper.map(entity, TransactionDTO.class)).thenReturn(dto);
+
+        List<TransactionDTO> all = transactionService.getAll();
+        Assertions.assertFalse(all.isEmpty());
     }
-    @Transactional
-    public TransactionDTO updateDto(Integer id, TransactionDTO transactionDTO) {
-        transactionDAOImpl.findById(id).orElseThrow();
-        Transaction transaction = convertDtoToEntity(transactionDTO);
-        transaction.setTransactionId(id);
-        Transaction save = transactionDAOImpl.save(transaction);
-        return convertEntityToDto(save);
+
+    @Test
+    void testUpdateDto() {
+        Transaction entity = new Transaction();
+        TransactionDTO dto = new TransactionDTO();
+        Mockito.when(transactionDAOImpl.findById(1)).thenReturn(Optional.of(entity));
+        Mockito.when(modelMapper.map(dto, Transaction.class)).thenReturn(entity);
+        Mockito.when(transactionDAOImpl.save(entity)).thenReturn(entity);
+        Mockito.when(modelMapper.map(entity, TransactionDTO.class)).thenReturn(dto);
+
+        TransactionDTO result = transactionService.updateDto(Mockito.anyInt(), dto);
+
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals(dto, result);
     }
 }

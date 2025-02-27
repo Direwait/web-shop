@@ -5,7 +5,6 @@ import org.example.DAO.Impl.ProductOrderCompDAOImpl;
 import org.example.DAO.dto.ProductOrderCompDTO;
 import org.example.model.ProductOrderComp;
 import org.modelmapper.ModelMapper;
-import org.modelmapper.convention.MatchingStrategies;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,7 +25,6 @@ public class ProductOrderCompService {
     }
 
     private ProductOrderComp convertDtoToEntity(ProductOrderCompDTO objectDTO) {
-        modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
         return modelMapper.map(objectDTO, ProductOrderComp.class);
     }
 

@@ -8,6 +8,7 @@ import org.example.jwt.JwtService;
 import org.example.model.Client;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -21,20 +22,21 @@ import java.util.stream.Collectors;
 
 @Getter
 @Service
-@RequiredArgsConstructor
 public class ClientService {
-   final private ClientDAOImpl clientDAOImpl;
-   final private ModelMapper modelMapper;
-   final private JwtService jwtService;
-   final private PasswordEncoder passwordEncoder;
-
+    @Autowired
+   private ClientDAOImpl clientDAOImpl;
+    @Autowired
+    private ModelMapper modelMapper;
+    @Autowired
+    private JwtService jwtService;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     private ClientDTO convertEntityToDto(Client entity){
         return modelMapper.map(entity, ClientDTO.class);
     }
 
     private Client convertDtoToEntity(ClientDTO objectDTO) {
-        modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
         return modelMapper.map(objectDTO, Client.class);
     }
 
