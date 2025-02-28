@@ -39,7 +39,6 @@ public class Feedback implements Serializable {
     private String feedbackComment;
 
     @Column(name = "feedback_date")
-    @Future(message = "Date cannot be future")
     private Date feedbackDate;
 
     @Column(name = "feedback_rating")

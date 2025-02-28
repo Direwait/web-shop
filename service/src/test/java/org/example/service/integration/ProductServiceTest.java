@@ -1,12 +1,11 @@
-package org.example.service;
+package org.example.service.integration;
 
 import org.example.DAO.Impl.ProductDAOImpl;
 import org.example.DAO.dto.ProductDTO;
 import org.example.model.Product;
+import org.example.service.ProductService;
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -18,7 +17,6 @@ import java.util.List;
 import java.util.Optional;
 
 @ExtendWith(MockitoExtension.class)
-@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class ProductServiceTest {
 
     @InjectMocks
@@ -27,11 +25,6 @@ public class ProductServiceTest {
     ProductDAOImpl productDAOImpl;
     @Mock
     ModelMapper modelMapper;
-
-    @BeforeAll
-    void setUp(){
-        productService = new ProductService();
-    }
 
     @Test
     void testGetById() {

@@ -1,12 +1,11 @@
-package org.example.service;
+package org.example.service.integration;
 
 import org.example.DAO.Impl.RewardClaimDAOImpl;
 import org.example.DAO.dto.RewardClaimDTO;
 import org.example.model.RewardClaim;
+import org.example.service.RewardClaimService;
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -18,7 +17,6 @@ import java.util.List;
 import java.util.Optional;
 
 @ExtendWith(MockitoExtension.class)
-@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class RewardClaimServiceTest {
     @InjectMocks
     RewardClaimService rewardClaimService;
@@ -26,11 +24,6 @@ public class RewardClaimServiceTest {
     RewardClaimDAOImpl rewardClaimDAOImpl;
     @Mock
     ModelMapper modelMapper;
-
-    @BeforeAll
-    void setUp(){
-        rewardClaimService = new RewardClaimService();
-    }
 
     @Test
     void testGetById() {

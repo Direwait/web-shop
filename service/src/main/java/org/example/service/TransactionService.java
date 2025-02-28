@@ -26,7 +26,6 @@ public class TransactionService {
         return modelMapper.map(entity, TransactionDTO.class);
     }
     private Transaction convertDtoToEntity(TransactionDTO objectDTO) {
-        modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
         return modelMapper.map(objectDTO, Transaction.class);
     }
 

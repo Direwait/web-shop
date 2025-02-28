@@ -1,20 +1,20 @@
 spring:
   application:
-    name: task_12
+    name: task_14
   datasource:
-    driver-class-name: org.postgresql.Driver
-    username: postgres
-    password: 22666
-    url: jdbc:postgresql://localhost:5432/postgres
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+    url: jdbc:h2:mem:testdb
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: create-drop
       show-sql: true
       format-sql: true
       use_sql_comments: false
       properties:
-        hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
-        hibernate.cache.use_second_level_cache: true
+        hibernate.dialect: org.hibernate.dialect.H2Dialect
+        hibernate.cache.use_second_level_cache: false
         hibernate.cache.region.factory_class: org.hibernate.cache.jcache.internal.JCacheRegionFactory
         hibernate.javax.cache.provider: com.hazelcast.cache.HazelcastCachingProvider
   mvc:

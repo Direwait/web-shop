@@ -1,12 +1,11 @@
-package org.example.service;
+package org.example.service.integration;
 
 import org.example.DAO.Impl.OrderDAOImpl;
 import org.example.DAO.dto.OrderDTO;
 import org.example.model.Order;
+import org.example.service.OrderService;
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -19,7 +18,6 @@ import java.util.List;
 import java.util.Optional;
 
 @ExtendWith(MockitoExtension.class)
-@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class OrderServiceTest {
     @InjectMocks
     OrderService orderService;
@@ -28,10 +26,7 @@ public class OrderServiceTest {
     @Spy
     ModelMapper modelMapper;
 
-    @BeforeAll
-    void setUp(){
-        orderService = new OrderService();
-    }
+
     @Test
     void testGetById() {
         Order entity= new Order();

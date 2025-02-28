@@ -1,12 +1,11 @@
-package org.example.service;
+package org.example.service.unit;
 
 import org.example.DAO.Impl.FeedbackDAOImpl;
 import org.example.DAO.dto.FeedbackDTO;
 import org.example.model.Feedback;
+import org.example.service.FeedbackService;
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -19,7 +18,6 @@ import java.util.List;
 import java.util.Optional;
 
 @ExtendWith(MockitoExtension.class)
-@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class FeedbackServiceTest {
     @InjectMocks
     FeedbackService feedbackService;
@@ -28,10 +26,7 @@ public class FeedbackServiceTest {
     @Spy
     ModelMapper modelMapper;
 
-    @BeforeAll
-    void setUp(){
-        feedbackService = new FeedbackService();
-    }
+
     @Test
     void testGetById() {
         Feedback entity= new Feedback();
