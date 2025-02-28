@@ -26,7 +26,7 @@ public class ClientServiceTest {
     @BeforeEach
     void setUp() {
         clientDTO = ClientDTO.builder()
-                .clientId(100)
+                .clientId(1)
                 .clientAddress("address")
                 .clientFirstName("name")
                 .clientLastName("surname")
@@ -66,7 +66,7 @@ public class ClientServiceTest {
 
     @Test
     void testUpdateDto() {
-        ClientDTO result = clientService.updateDto(100, clientDTO);
+        ClientDTO result = clientService.updateDto(1, clientDTO);
         Assertions.assertNotNull(result);
         Assertions.assertEquals(clientDTO, result);
     }

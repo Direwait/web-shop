@@ -30,11 +30,6 @@ public class ClientServiceTest {
     @Mock
     PasswordEncoder passwordEncoder;
 
-    @BeforeAll
-    void setUp(){
-        clientService = new ClientService();
-    }
-
     @Test
     void testGetById() {
         Client entity = new Client();

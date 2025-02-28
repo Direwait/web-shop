@@ -26,7 +26,6 @@ public class ProductService {
     }
 
     private Product convertDtoToEntity(ProductDTO objectDTO) {
-        modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
         return modelMapper.map(objectDTO, Product.class);
     }
 

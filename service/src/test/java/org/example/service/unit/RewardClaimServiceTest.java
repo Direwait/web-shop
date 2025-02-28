@@ -74,7 +74,7 @@ public class RewardClaimServiceTest {
         Mockito.when(rewardClaimDAOImpl.save(entity)).thenReturn(entity);
         Mockito.when(modelMapper.map(entity, RewardClaimDTO.class)).thenReturn(dto);
 
-        RewardClaimDTO result = rewardClaimService.updateDto(Mockito.anyInt(), dto);
+        RewardClaimDTO result = rewardClaimService.updateDto(1, dto);
 
         Assertions.assertNotNull(result);
         Assertions.assertEquals(dto, result);

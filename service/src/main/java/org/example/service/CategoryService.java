@@ -24,7 +24,6 @@ public class CategoryService {
     private CategoryDTO convertEntityToDto(Category entity){
         return modelMapper.map(entity, CategoryDTO.class);
     }
-
     private Category convertDtoToEntity(CategoryDTO objectDTO) {
         modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
         return modelMapper.map(objectDTO, Category.class);
