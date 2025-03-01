@@ -17,7 +17,7 @@ import java.util.NoSuchElementException;
 
 @SpringBootTest(classes = BootStarter.class)
 @Transactional
-public class FeedbackServiceTest {
+public class F_FeedbackServiceTest {
 
     @Autowired
     private FeedbackService feedbackService;

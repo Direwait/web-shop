@@ -5,6 +5,10 @@ spring:
   application:
     name: application
   config:
-    import: "optional:configserver:http://localhost:8888/"
+    enabled: false
+    #import: "optional:configserver:http://localhost:8888/"
+  sql:
+    init:
+      mode: always
   profiles:
-    active: dev
+    active: test

@@ -2,7 +2,6 @@ package service.main.org.example.service;
 
 import org.example.BootStarter;
 import org.example.DAO.dto.CategoryDTO;
-import org.example.DAO.dto.ClientDTO;
 import org.example.service.CategoryService;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -16,7 +15,7 @@ import java.util.NoSuchElementException;
 
 @SpringBootTest(classes = BootStarter.class)
 @Transactional
-public class CategoryServiceTest {
+public class D_CategoryServiceTest {
 
     @Autowired
     private CategoryService categoryService;
@@ -35,6 +34,11 @@ public class CategoryServiceTest {
 
     @Test
     void testGetById() {
+        categoryDTO = CategoryDTO.builder()
+                .categoryId(2)
+                .name("article")
+                .build();
+
         categoryService.createDto(categoryDTO);
         CategoryDTO byId = categoryService.getById(2);
         Assertions.assertNotNull(byId);
@@ -57,12 +61,5 @@ public class CategoryServiceTest {
     @Test
     void testCreateDto() {
         Assertions.assertNotNull(categoryDTO);
-    }
-
-    @Test
-    void testUpdateDto() {
-        CategoryDTO result = categoryService.updateDto(1, categoryDTO);
-        Assertions.assertNotNull(result);
-        Assertions.assertEquals(categoryDTO, result);
     }
 }

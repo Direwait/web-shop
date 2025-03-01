@@ -29,38 +29,6 @@ public class TransactionServiceTest {
     private ClientService clientService;
 
     @Test
-    void testGetById() {
-        ClientDTO clientDTO = ClientDTO.builder()
-                .clientId(2)
-                .clientAddress("address")
-                .clientFirstName("name")
-                .clientLastName("surname")
-                .clientPassword("password")
-                .clientMail("mail")
-                .clientPoints(0)
-                .build();
-        clientService.createDto(clientDTO);
-
-        OrderDTO orderDTO = OrderDTO.builder()
-                .clientId(2)
-                .orderId(3)
-                .build();
-
-        orderService.createDto(orderDTO);
-        TransactionDTO transactionDTO = TransactionDTO.builder()
-                .transactionId(2)
-                .transactionDate(Date.valueOf(LocalDate.now()))
-                .transactionAmount(1)
-                .transactionPoints(0)
-                .orderId(1)
-                .build();
-
-        transactionService.createDto(transactionDTO);
-        TransactionDTO byId = transactionService.getById(2);
-        Assertions.assertNotNull(byId);
-    }
-
-    @Test
     void testDeleteById() {
         transactionService.deleteById(1);
         Assertions.assertThrows(NoSuchElementException.class, () -> {

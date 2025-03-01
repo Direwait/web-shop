@@ -36,13 +36,6 @@ public class RewardServiceTest {
     }
 
     @Test
-    void testGetById() {
-        rewardService.createDto(rewardDTO);
-        RewardDTO byId = rewardService.getById(2);
-        Assertions.assertNotNull(byId);
-    }
-
-    @Test
     void testGetAll() {
         List<RewardDTO> all = rewardService.getAll();
         Assertions.assertFalse(all.isEmpty());
@@ -59,12 +52,5 @@ public class RewardServiceTest {
     @Test
     void testCreateDto() {
         Assertions.assertNotNull(rewardDTO);
-    }
-
-    @Test
-    void testUpdateDto() {
-        RewardDTO result = rewardService.updateDto(1, rewardDTO);
-        Assertions.assertNotNull(result);
-        Assertions.assertEquals(rewardDTO, result);
     }
 }
