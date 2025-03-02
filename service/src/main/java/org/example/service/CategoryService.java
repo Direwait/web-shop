@@ -39,16 +39,17 @@ public class CategoryService {
                 .map(this::convertEntityToDto)
                 .collect(Collectors.toList());
     }
-
+    @Transactional
     public void deleteById(Integer id) {
         categoryDAOImpl.deleteById(id);
     }
-
+    @Transactional
     public CategoryDTO createDto(CategoryDTO categoryDTO) {
         Category category = convertDtoToEntity(categoryDTO);
         Category save = categoryDAOImpl.save(category);
         return convertEntityToDto(save);
     }
+    @Transactional
     public CategoryDTO updateDto(Integer id, CategoryDTO categoryDTO) {
         categoryDAOImpl.findById(id).orElseThrow();
         Category category = convertDtoToEntity(categoryDTO);

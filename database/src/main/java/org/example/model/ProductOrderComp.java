@@ -36,7 +36,7 @@ public class ProductOrderComp {
     @JoinColumn(name = "product_id", referencedColumnName = "product_id",insertable=false, updatable=false)
     private Product product;
 
-    @ManyToOne
+    @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "order_id", referencedColumnName = "order_id", insertable = false, updatable = false)
     private Order order; // Связь с Order
 }

@@ -1,13 +1,16 @@
 package service.main.org.example.service;
 
 import org.example.BootStarter;
+import org.example.DAO.Impl.FeedbackDAOImpl;
 import org.example.DAO.dto.FeedbackDTO;
 import org.example.service.FeedbackService;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Date;
@@ -15,14 +18,17 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.NoSuchElementException;
 
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
 @SpringBootTest(classes = BootStarter.class)
 @Transactional
-public class F_FeedbackServiceTest {
+public class FeedbackServiceTest {
 
     @Autowired
     private FeedbackService feedbackService;
+    @Autowired
+    private FeedbackDAOImpl feedbackDAO;
 
-    static FeedbackDTO feedbackDTO;
+    FeedbackDTO feedbackDTO;
 
     @BeforeEach
     void setUp() {
@@ -37,10 +43,16 @@ public class F_FeedbackServiceTest {
         feedbackService.createDto(feedbackDTO);
     }
 
+    @AfterEach
+    void cleanUp() {
+        feedbackDAO.deleteAll();
+    }
+
     @Test
     void testGetById() {
-        feedbackService.createDto(feedbackDTO);
-        FeedbackDTO byId = feedbackService.getById(2);
+        var dto = feedbackService.createDto(feedbackDTO);
+
+        var byId = feedbackService.getById(dto.getFeedbackId());
         Assertions.assertNotNull(byId);
     }
 
@@ -60,7 +72,7 @@ public class F_FeedbackServiceTest {
 
     @Test
     void testCreateDto() {
-        Assertions.assertNotNull(feedbackDTO);
+        Assertions.assertNotNull(feedbackService.createDto(feedbackDTO));
     }
 
     @Test

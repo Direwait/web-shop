@@ -1,26 +1,32 @@
 package service.main.org.example.service;
 
 import org.example.BootStarter;
+import org.example.DAO.Impl.CategoryDAOImpl;
 import org.example.DAO.dto.CategoryDTO;
 import org.example.service.CategoryService;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.NoSuchElementException;
 
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
 @SpringBootTest(classes = BootStarter.class)
 @Transactional
-public class D_CategoryServiceTest {
+public class CategoryServiceTest {
 
     @Autowired
     private CategoryService categoryService;
+    @Autowired
+    private CategoryDAOImpl categoryDAO;
 
-    static CategoryDTO categoryDTO;
+    CategoryDTO categoryDTO;
 
     @BeforeEach
     void setUp() {
@@ -32,15 +38,14 @@ public class D_CategoryServiceTest {
         categoryService.createDto(categoryDTO);
     }
 
+    @AfterEach
+    void cleanUp() {
+        categoryDAO.deleteAll();
+    }
+
     @Test
     void testGetById() {
-        categoryDTO = CategoryDTO.builder()
-                .categoryId(2)
-                .name("article")
-                .build();
-
-        categoryService.createDto(categoryDTO);
-        CategoryDTO byId = categoryService.getById(2);
+        CategoryDTO byId = categoryService.getById(1);
         Assertions.assertNotNull(byId);
     }
 
@@ -60,6 +65,13 @@ public class D_CategoryServiceTest {
 
     @Test
     void testCreateDto() {
-        Assertions.assertNotNull(categoryDTO);
+        Assertions.assertNotNull(categoryService.createDto(categoryDTO));
+    }
+
+    @Test
+    void testUpdateDto() {
+        CategoryDTO result = categoryService.updateDto(1, categoryDTO);
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals(categoryDTO, result);
     }
 }

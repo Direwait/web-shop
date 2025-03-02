@@ -32,6 +32,5 @@ public class Reward implements Serializable {
     private String rewardDescription;
 
     @Column(name = "reward_points_required")
-    @Positive(message = "RewardPointsRequired cannot be negative")
     private int RewardPointsRequired;
 }

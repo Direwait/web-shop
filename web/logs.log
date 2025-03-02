@@ -1,204 +1,68 @@
-2025-03-01T10:21:54.248+03:00 ERROR 13668 --- [application] [main] o.s.b.d.LoggingFailureAnalysisReporter   : 
-
-***************************
-APPLICATION FAILED TO START
-***************************
-
-Description:
-
-Parameter 0 of method setFilterChains in org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration required a bean of type 'org.springframework.security.oauth2.client.registration.ClientRegistrationRepository' that could not be found.
-
-
-Action:
-
-Consider defining a bean of type 'org.springframework.security.oauth2.client.registration.ClientRegistrationRepository' in your configuration.
-
-2025-03-01T10:22:48.840+03:00 ERROR 2556 --- [application] [main] o.s.b.d.LoggingFailureAnalysisReporter   : 
-
-***************************
-APPLICATION FAILED TO START
-***************************
-
-Description:
-
-Parameter 0 of method setFilterChains in org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration required a bean of type 'org.springframework.security.oauth2.client.registration.ClientRegistrationRepository' that could not be found.
-
-
-Action:
-
-Consider defining a bean of type 'org.springframework.security.oauth2.client.registration.ClientRegistrationRepository' in your configuration.
-
-2025-03-01T10:25:25.269+03:00 ERROR 11416 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
+2025-03-03T00:27:39.789+03:00 ERROR 15124 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
 Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
 insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T10:25:25.304+03:00 ERROR 11416 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T10:37:20.153+03:00 ERROR 14948 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
+2025-03-03T00:27:39.820+03:00 ERROR 15124 --- [application] [main] org.hibernate.AssertionFailure           : HHH000099: an assertion failure occurred (this may indicate a bug in Hibernate, but is more likely due to unsafe use of the session): org.hibernate.AssertionFailure: null id in org.example.model.Product entry (don't flush the Session after an exception occurs)
+2025-03-03T00:27:39.899+03:00 ERROR 15124 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
 Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
 insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T10:37:20.216+03:00 ERROR 14948 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T10:39:10.804+03:00 ERROR 1764 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
+2025-03-03T00:27:39.899+03:00 ERROR 15124 --- [application] [main] org.hibernate.AssertionFailure           : HHH000099: an assertion failure occurred (this may indicate a bug in Hibernate, but is more likely due to unsafe use of the session): org.hibernate.AssertionFailure: null id in org.example.model.Product entry (don't flush the Session after an exception occurs)
+2025-03-03T00:27:39.978+03:00 ERROR 15124 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
 Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
 insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T10:39:10.824+03:00 ERROR 1764 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T10:40:09.220+03:00 ERROR 8184 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
+2025-03-03T00:27:39.978+03:00 ERROR 15124 --- [application] [main] org.hibernate.AssertionFailure           : HHH000099: an assertion failure occurred (this may indicate a bug in Hibernate, but is more likely due to unsafe use of the session): org.hibernate.AssertionFailure: null id in org.example.model.Product entry (don't flush the Session after an exception occurs)
+2025-03-03T00:27:40.056+03:00 ERROR 15124 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
 Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
 insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T10:40:09.236+03:00 ERROR 8184 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T10:53:54.772+03:00 ERROR 2920 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
+2025-03-03T00:27:40.056+03:00 ERROR 15124 --- [application] [main] org.hibernate.AssertionFailure           : HHH000099: an assertion failure occurred (this may indicate a bug in Hibernate, but is more likely due to unsafe use of the session): org.hibernate.AssertionFailure: null id in org.example.model.Product entry (don't flush the Session after an exception occurs)
+2025-03-03T00:27:40.135+03:00 ERROR 15124 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
 Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
 insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T10:53:54.787+03:00 ERROR 2920 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:02:11.440+03:00 ERROR 15980 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
+2025-03-03T00:27:40.135+03:00 ERROR 15124 --- [application] [main] org.hibernate.AssertionFailure           : HHH000099: an assertion failure occurred (this may indicate a bug in Hibernate, but is more likely due to unsafe use of the session): org.hibernate.AssertionFailure: null id in org.example.model.Product entry (don't flush the Session after an exception occurs)
+2025-03-03T00:28:06.204+03:00 ERROR 12880 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
 Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
 insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:02:11.456+03:00 ERROR 15980 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:02:43.011+03:00 ERROR 4076 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
+2025-03-03T00:28:06.204+03:00 ERROR 12880 --- [application] [main] org.hibernate.AssertionFailure           : HHH000099: an assertion failure occurred (this may indicate a bug in Hibernate, but is more likely due to unsafe use of the session): org.hibernate.AssertionFailure: null id in org.example.model.Product entry (don't flush the Session after an exception occurs)
+2025-03-03T00:28:06.298+03:00 ERROR 12880 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
 Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
 insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:02:43.027+03:00 ERROR 4076 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:03:29.885+03:00 ERROR 1088 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
+2025-03-03T00:28:06.298+03:00 ERROR 12880 --- [application] [main] org.hibernate.AssertionFailure           : HHH000099: an assertion failure occurred (this may indicate a bug in Hibernate, but is more likely due to unsafe use of the session): org.hibernate.AssertionFailure: null id in org.example.model.Product entry (don't flush the Session after an exception occurs)
+2025-03-03T00:28:06.377+03:00 ERROR 12880 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
 Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
 insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:03:29.916+03:00 ERROR 1088 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:05:10.385+03:00 ERROR 11624 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
+2025-03-03T00:28:06.377+03:00 ERROR 12880 --- [application] [main] org.hibernate.AssertionFailure           : HHH000099: an assertion failure occurred (this may indicate a bug in Hibernate, but is more likely due to unsafe use of the session): org.hibernate.AssertionFailure: null id in org.example.model.Product entry (don't flush the Session after an exception occurs)
+2025-03-03T00:28:06.455+03:00 ERROR 12880 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
 Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
 insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:05:10.417+03:00 ERROR 11624 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:05:34.430+03:00 ERROR 15752 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
+2025-03-03T00:28:06.455+03:00 ERROR 12880 --- [application] [main] org.hibernate.AssertionFailure           : HHH000099: an assertion failure occurred (this may indicate a bug in Hibernate, but is more likely due to unsafe use of the session): org.hibernate.AssertionFailure: null id in org.example.model.Product entry (don't flush the Session after an exception occurs)
+2025-03-03T00:29:23.532+03:00 ERROR 10016 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
 Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
 insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:05:34.461+03:00 ERROR 15752 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:06:04.459+03:00 ERROR 12364 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
+2025-03-03T00:29:23.547+03:00 ERROR 10016 --- [application] [main] org.hibernate.AssertionFailure           : HHH000099: an assertion failure occurred (this may indicate a bug in Hibernate, but is more likely due to unsafe use of the session): org.hibernate.AssertionFailure: null id in org.example.model.Product entry (don't flush the Session after an exception occurs)
+2025-03-03T00:29:23.625+03:00 ERROR 10016 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
 Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
 insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:06:04.475+03:00 ERROR 12364 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:06:42.245+03:00 ERROR 13444 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
+2025-03-03T00:29:23.625+03:00 ERROR 10016 --- [application] [main] org.hibernate.AssertionFailure           : HHH000099: an assertion failure occurred (this may indicate a bug in Hibernate, but is more likely due to unsafe use of the session): org.hibernate.AssertionFailure: null id in org.example.model.Product entry (don't flush the Session after an exception occurs)
+2025-03-03T00:29:23.707+03:00 ERROR 10016 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
 Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
 insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:06:42.276+03:00 ERROR 13444 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:09:31.862+03:00 ERROR 3080 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
+2025-03-03T00:29:23.707+03:00 ERROR 10016 --- [application] [main] org.hibernate.AssertionFailure           : HHH000099: an assertion failure occurred (this may indicate a bug in Hibernate, but is more likely due to unsafe use of the session): org.hibernate.AssertionFailure: null id in org.example.model.Product entry (don't flush the Session after an exception occurs)
+2025-03-03T00:29:23.786+03:00 ERROR 10016 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
 Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
 insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:09:31.893+03:00 ERROR 3080 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:10:03.358+03:00 ERROR 13980 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
+2025-03-03T00:29:23.786+03:00 ERROR 10016 --- [application] [main] org.hibernate.AssertionFailure           : HHH000099: an assertion failure occurred (this may indicate a bug in Hibernate, but is more likely due to unsafe use of the session): org.hibernate.AssertionFailure: null id in org.example.model.Product entry (don't flush the Session after an exception occurs)
+2025-03-03T00:33:20.535+03:00 ERROR 17140 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
 Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
 insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:10:03.390+03:00 ERROR 13980 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:10:27.769+03:00 ERROR 11508 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
+2025-03-03T00:33:20.551+03:00 ERROR 17140 --- [application] [main] org.hibernate.AssertionFailure           : HHH000099: an assertion failure occurred (this may indicate a bug in Hibernate, but is more likely due to unsafe use of the session): org.hibernate.AssertionFailure: null id in org.example.model.Product entry (don't flush the Session after an exception occurs)
+2025-03-03T00:33:20.629+03:00 ERROR 17140 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
 Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
 insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:10:27.800+03:00 ERROR 11508 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:11:14.039+03:00 ERROR 7124 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
+2025-03-03T00:33:20.645+03:00 ERROR 17140 --- [application] [main] org.hibernate.AssertionFailure           : HHH000099: an assertion failure occurred (this may indicate a bug in Hibernate, but is more likely due to unsafe use of the session): org.hibernate.AssertionFailure: null id in org.example.model.Product entry (don't flush the Session after an exception occurs)
+2025-03-03T00:33:20.724+03:00 ERROR 17140 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
 Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
 insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:11:14.070+03:00 ERROR 7124 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:11:59.161+03:00 ERROR 5220 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
+2025-03-03T00:33:20.724+03:00 ERROR 17140 --- [application] [main] org.hibernate.AssertionFailure           : HHH000099: an assertion failure occurred (this may indicate a bug in Hibernate, but is more likely due to unsafe use of the session): org.hibernate.AssertionFailure: null id in org.example.model.Product entry (don't flush the Session after an exception occurs)
+2025-03-03T00:33:20.802+03:00 ERROR 17140 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
 Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
 insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:11:59.192+03:00 ERROR 5220 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:13:00.553+03:00 ERROR 3300 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:13:00.569+03:00 ERROR 3300 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:13:37.609+03:00 ERROR 2568 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:13:37.640+03:00 ERROR 2568 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:14:41.773+03:00 ERROR 7756 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:14:41.805+03:00 ERROR 7756 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:15:21.768+03:00 ERROR 12276 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:15:21.799+03:00 ERROR 12276 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:18:49.699+03:00 ERROR 3500 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:18:49.730+03:00 ERROR 3500 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:19:46.468+03:00 ERROR 12720 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:19:46.499+03:00 ERROR 12720 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:20:37.085+03:00 ERROR 15776 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:20:37.116+03:00 ERROR 15776 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:21:24.524+03:00 ERROR 7364 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:21:24.555+03:00 ERROR 7364 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:22:29.346+03:00 ERROR 3708 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (1)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:22:29.393+03:00 ERROR 3708 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:24:26.395+03:00 ERROR 9212 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:24:26.427+03:00 ERROR 9212 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (5)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (5)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:24:49.647+03:00 ERROR 7076 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:24:49.694+03:00 ERROR 7076 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:25:21.703+03:00 ERROR 2620 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
-2025-03-01T11:26:26.437+03:00 ERROR 15408 --- [application] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Нарушение ссылочной целостности: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"
-Referential integrity constraint violation: "FK1MTSBUR82FRN64DE7BALYMQ9S: PUBLIC.PRODUCT FOREIGN KEY(CATEGORY_ID) REFERENCES PUBLIC.CATEGORY(CATEGORY_ID) (2)"; SQL statement:
-insert into product (category_id,product_img,product_name,product_price,product_id) values (?,?,?,?,default) [23506-224]
+2025-03-03T00:33:20.802+03:00 ERROR 17140 --- [application] [main] org.hibernate.AssertionFailure           : HHH000099: an assertion failure occurred (this may indicate a bug in Hibernate, but is more likely due to unsafe use of the session): org.hibernate.AssertionFailure: null id in org.example.model.Product entry (don't flush the Session after an exception occurs)

@@ -40,6 +40,7 @@ public class ClientService {
         return modelMapper.map(objectDTO, Client.class);
     }
 
+    @Transactional
     public ClientDTO getById(Integer id) {
         Client client = clientDAOImpl.findById(id).orElseThrow();
         return convertEntityToDto(client);
@@ -57,7 +58,6 @@ public class ClientService {
         clientDAOImpl.deleteById(id);
     }
 
-    @Transactional
     public ClientDTO createDto(ClientDTO clientDTO) {
         Client client = convertDtoToEntity(clientDTO);
         client.setClientPassword(passwordEncoder.encode(client.getClientPassword()));
